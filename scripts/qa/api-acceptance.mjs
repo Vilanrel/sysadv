@@ -34,7 +34,7 @@ try {
   await check('API health e versao', async () => {
     assert.equal((await request('/health')).status, 200);
     const v = await request('/system/version');
-    assert.equal(v.status, 200); assert.equal(v.data.version, '2026110701');
+    assert.equal(v.status, 200); assert.equal(v.data.version, '2026112101');
   });
   await check('Leitura protegida sem sessao', async () => {
     const r = await request('/finance/entries', { auth: false }); assert.equal(r.status, 401);
@@ -57,7 +57,9 @@ try {
   });
   if (!ids.person) throw new Error('CLIENT_FAILED: impedindo registros associados sem cliente');
   await check('Processo judicial ficticio e detalhes por API', async () => {
-    const npu = `${String(Math.floor(Math.random() * 9999999)).padStart(7, '0')}-00.2026.8.26.0001`;
+    const sequential = String(1 + Math.floor(Math.random() * 9999999)).padStart(7, '0');
+    const checkDigits = String(98n - BigInt(`${sequential}2026826000100`) % 97n).padStart(2, '0');
+    const npu = `${sequential}-${checkDigits}.2026.8.26.0001`;
     const r = await request('/processes', { method: 'POST', body: { npu, claimant: 'Parte Ficticia QA', defendant: 'Empresa Ficticia QA', proceduralPhase: 'Conhecimento' } });
     assert.equal(r.status, 201, JSON.stringify(r.data)); ids.process = r.data.id;
     const detail = await request(`/processes/${ids.process}`); assert.equal(detail.status, 200);

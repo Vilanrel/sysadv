@@ -13,7 +13,22 @@ case "$dns_server" in
   *:*) dns_server="[$dns_server]" ;;
 esac
 
-sed "s|__DNS_RESOLVER__|$dns_server|g" \
+api_host="${SYSADV_API_HOST:-sysadvapi.railway.internal}"
+api_port="${SYSADV_API_PORT:-8080}"
+case "$api_host" in
+  *[!A-Za-z0-9.-]*) echo "sysadv-web: invalid API host" >&2; exit 1 ;;
+esac
+case "$api_port" in
+  *[!0-9]*|??????*) echo "sysadv-web: invalid API port" >&2; exit 1 ;;
+esac
+if [ "$api_port" -lt 1 ] || [ "$api_port" -gt 65535 ]; then
+  echo "sysadv-web: invalid API port" >&2
+  exit 1
+fi
+
+sed -e "s|__DNS_RESOLVER__|$dns_server|g" \
+  -e "s|__API_HOST__|$api_host|g" \
+  -e "s|__API_PORT__|$api_port|g" \
   /etc/nginx/conf.d/default.conf.template \
   > /etc/nginx/conf.d/default.conf
 

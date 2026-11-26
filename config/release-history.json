@@ -4,5 +4,11 @@
     "date": "2026-11-07",
     "sequence": 1,
     "note": "Finalizacao da linha 0.10.1-qa6, sem mudanca de schema"
+  },
+  {
+    "release": "2026112101",
+    "date": "2026-11-21",
+    "sequence": 1,
+    "note": "Entrega local: validacao CNJ, datas DJEN, MFA e impacto de calendarios em prazos aprovados."
   }
 ]

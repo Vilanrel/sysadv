@@ -1,9 +1,9 @@
 # SysADV - Gestao de escritorio de advocacia
 
-**Release vigente: 2026110701** (mascara `AAAAMMDDNN`, `NN` comeca em `01` em cada dia).
+**Release vigente: 2026112101** (mascara `AAAAMMDDNN`, `NN` comeca em `01` em cada dia).
 
 Base consolidada: SysADV v0.10.1-qa6, reportada como operacional no Windows do usuario.
-Esta entrega unifica correcoes da interface, CRM juridico, processos, agenda, prazos, financeiro, contratos, timesheet, documentos, permissoes e integracoes configuraveis.
+Esta entrega parte do commit `d2238e696f42a72f87547061afee76dcd0148f3a` e acrescenta validacao CNJ, preservacao das datas civis do DJEN, MFA e reavaliacao de prazos afetados por mudancas no calendario judicial. As demais implementacoes da base sao preservadas. O escopo e os limites estao em `docs/releases/2026112101.md`.
 
 ## Ambientes Docker
 
@@ -13,7 +13,7 @@ Esta entrega unifica correcoes da interface, CRM juridico, processos, agenda, pr
 
 ## Remocao segura do QA legado
 
-Abra PowerShell em `C:\Temp\Sistemas\SysADV` e execute:
+Abra PowerShell em `D:\Sistemas\SysADV` e execute:
 
 ```powershell
 .\REMOVER_AMBIENTE_QA.ps1          # pre-visualizacao sem alteracoes
@@ -27,17 +27,27 @@ A limpeza usa **labels exatas** de projeto Docker Compose, nao altera `sysadv`, 
 
 Use `.\HIGIENIZAR_ARQUIVOS_LOCAIS.ps1` para listar, e `.\HIGIENIZAR_ARQUIVOS_LOCAIS.bat` para **mover** arquivos de instalacao legados para `docs/historico/instalacao-...`, sem exclusao e sem mexer no codigo ativo, no .env ou nos volumes.
 
-## Publicar apenas esta release no sistema que ja funciona
+## Atualizar o localhost existente
 
-1. Faca copia de seguranca da pasta, preserve `.env`, `backups/`, `qa_evidencias/` e os volumes Docker.
-2. Extraia o pacote **mesclando** arquivos na pasta `C:\Temp\Sistemas\SysADV`.
-3. Rode `.\TESTAR_BUILD_SEM_INSTALAR.bat`.
-4. Rode `.\PUBLICAR_VERSAO.bat` apenas se o build estiver aprovado.
-5. Confira `.\VERIFICAR_VERSAO.bat`; API `/api/system/version` deve responder `2026110701`.
+Para a instalacao confirmada em `D:\Sistemas\SysADV`, extraia o ZIP incremental em uma pasta separada. No PowerShell, entre nessa pasta e execute:
 
-**PUBLICAR_VERSAO.bat nao executa `prisma db push`, seed ou migracoes**. Recria so API, worker e Web do projeto sysadv, com o mesmo PostgreSQL/volumes.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\APLICAR_ATUALIZACAO.ps1 -Destino "D:\Sistemas\SysADV" -Publicar
+```
 
-`ATUALIZAR_SISTEMA.bat` foi preservado para evolucoes futuras de schema, mas nao deve ser usado para simples troca do identificador de release.
+O instalador confere todos os arquivos antes de copiar, aceita as quebras de linha CRLF do Windows, bloqueia alteracoes locais divergentes e salva os originais em `backups/arquivos_2026112101_*`. O pacote nao altera `.env`, historico local de releases ou dados do usuario. Se o codigo ja estiver atualizado, a copia e ignorada e a publicacao pode ser repetida.
+
+Na pasta do projeto, `ATUALIZAR_LOCAL.ps1` (tambem chamado por `PUBLICAR_VERSAO.bat` e `ATUALIZAR_SISTEMA.bat`) compila API, worker e Web, verifica o schema existente, faz `pg_dump`, aplica as migracoes aditivas reconhecidas e recria esses tres servicos. O PostgreSQL, os volumes e as credenciais existentes sao reutilizados. Docker precisa estar em execucao com o banco do projeto `sysadv`.
+
+```powershell
+cd D:\Sistemas\SysADV
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ATUALIZAR_LOCAL.ps1
+Invoke-RestMethod http://localhost:3001/api/system/version
+```
+
+A versao esperada e `2026112101`. O atualizador interrompe o processo antes da migracao se o schema, o historico ou o backup nao forem reconhecidos; ele nao usa seed nem `prisma db push`. A migracao desta release adiciona os campos de MFA. Sessoes anteriores precisam de novo login. Para ativar o segundo fator, abra **Configuracoes > Seguranca da minha conta**, confirme a senha e o codigo do autenticador e guarde os codigos de recuperacao exibidos uma unica vez.
+
+O ZIP completo serve como copia do codigo desta release. Para atualizar a instalacao existente, prefira o incremental com conferencia da base.
 
 ## Geracao de novas versoes
 
@@ -46,7 +56,7 @@ Use `.\HIGIENIZAR_ARQUIVOS_LOCAIS.ps1` para listar, e `.\HIGIENIZAR_ARQUIVOS_LOC
 .\GERAR_NOVA_VERSAO.bat          # grava proxima versao
 ```
 
-A primeira gerada em 07/11/2026 e `2026110701`. A segunda sera `2026110702`; no dia seguinte, `2026110801`. O gerador sincroniza frontend, API, indice HTML, testes e `config/release.json`/`config/release-history.json`. O arquivo local `config/release-history.local.json` registra sequencias geradas e deve ser preservado quando voce extrair um ZIP novo.
+O gerador sincroniza frontend, API, indice HTML, testes e `config/release.json`/`config/release-history.json`. O arquivo local `config/release-history.local.json` registra sequencias geradas e deve ser preservado quando voce extrair um ZIP novo. O atualizador local e o manifesto desta entrega foram revisados para `2026112101`; uma futura release com novas migracoes exige atualizar e revisar esses controles.
 
 A propriedade `version` interna do `package.json` permanece no padrao SemVer do npm; `sysadvRelease` e a identificacao publica e oficial do produto.
 

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { processSchema } from '@sysadv/contracts';
+import { isValidCnjNpu, processSchema } from '@sysadv/contracts';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import { ProcessesService } from './processes.service.js';
@@ -15,8 +15,8 @@ export async function processesRoutes(app: FastifyInstance) {
   app.get('/processes/datajud/search', {
     preHandler: [authenticate, requirePermission('process.read')]
   }, async (req: any, reply) => {
-    const npu = String(req.query?.npu ?? '');
-    if (!/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(npu)) {
+    const npu = req.query?.npu;
+    if (!isValidCnjNpu(npu)) {
       return reply.code(400).send({ error: 'INVALID_NPU' });
     }
 
@@ -137,6 +137,7 @@ export async function processesRoutes(app: FastifyInstance) {
     } catch (error: any) {
       req.log.warn({ code: error?.message }, 'DataJud refresh refused/failed');
       if (error?.message === 'DATAJUD_POLICY_BLOCKED' || error?.message === 'DATAJUD_USE_AUTHORIZED_CONNECTION') return reply.code(403).send({ error: error.message });
+      if (error?.message === 'INVALID_NPU') return reply.code(400).send({ error: 'INVALID_NPU' });
       if (error?.message === 'NOT_FOUND') return reply.code(404).send({ error: 'NOT_FOUND' });
       if (error?.message === 'DATAJUD_POLICY_BLOCKED' || error?.message === 'DATAJUD_USE_AUTHORIZED_CONNECTION') return reply.code(403).send({ error: error.message, details: 'Utilize a conexao judicial com finalidade autorizada.' });
       if (error?.message === 'DATAJUD_NOT_CONFIGURED') return reply.code(503).send({ error: 'DATAJUD_NOT_CONFIGURED' });

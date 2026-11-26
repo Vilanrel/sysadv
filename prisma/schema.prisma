@@ -281,6 +281,12 @@ model User {
   lockedUntil             DateTime?
   passwordResetTokenHash  String?
   passwordResetExpiresAt  DateTime?
+  mfaLastStep             Int?
+  mfaChallengeHash        String?
+  mfaChallengeExpiresAt   DateTime?
+  mfaChallengeAttempts    Int        @default(0)
+  mfaPendingSecret        String?
+  mfaRecoveryHashes       String[]   @default([])
   mfaSecretEncrypted      String?
   mfaEnabled              Boolean    @default(false)
   mfaRequired             Boolean    @default(false)
@@ -345,6 +351,8 @@ model RolePermission {
 }
 
 model Session {
+  authVersion      Int      @default(0)
+  mfaVerifiedAt    DateTime?
   id               String   @id @default(cuid())
   userId           String
   refreshTokenHash String   @unique

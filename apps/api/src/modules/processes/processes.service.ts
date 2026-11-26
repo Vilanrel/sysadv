@@ -1,7 +1,7 @@
 import { prisma } from '../../db/prisma.js';
 import type { ProcessInput } from '@sysadv/contracts';
 import type { DataJudSearchResult, NormalizedDataJudProcess } from './datajud.js';
-import { isValidNpu } from './npu.js';
+import { formatCnjNpu } from './npu.js';
 import { ProcessIntegrationService } from './process-integration.service.js';
 import { decideProcessCreateAction } from './process-create-policy.js';
 
@@ -39,10 +39,11 @@ export class ProcessesService {
   }
 
   async create(org: string, userId: string, input: ProcessInput, official?: NormalizedDataJudProcess, sourceResult?: DataJudSearchResult) {
-    if (!isValidNpu(input.npu)) throw new Error('INVALID_NPU');
+    const npu = formatCnjNpu(input.npu);
+    if (!npu) throw new Error('INVALID_NPU');
 
     const existing = await prisma.legalProcess.findFirst({
-      where: { organizationId: org, npu: input.npu }
+      where: { organizationId: org, npu }
     });
     const action = decideProcessCreateAction(existing ? { deletedAt: existing.deletedAt } : undefined);
     if (action === 'CONFLICT') {
@@ -51,7 +52,7 @@ export class ProcessesService {
       throw error;
     }
 
-    const merged = this.integration.mergeForCreate(input, official);
+    const merged = this.integration.mergeForCreate({ ...input, npu }, official);
     if (action === 'REACTIVATE' && existing) {
       const process = await prisma.legalProcess.update({
         where: { id: existing.id },
@@ -77,8 +78,10 @@ export class ProcessesService {
   }
 
   async update(id: string, org: string, userId: string, input: Partial<ProcessInput>) {
+    const npu = input.npu === undefined ? undefined : formatCnjNpu(input.npu);
+    if (input.npu !== undefined && npu === undefined) throw new Error('INVALID_NPU');
     const existing = await prisma.legalProcess.findFirst({ where: { id, organizationId: org, deletedAt: null } }); if (!existing) throw new Error('NOT_FOUND');
-    const p = await prisma.legalProcess.update({ where: { id }, data: toData(input) }); await this.writeManualEvidence(p.id, userId, input); return p;
+    const p = await prisma.legalProcess.update({ where: { id }, data: toData({ ...input, npu }) }); await this.writeManualEvidence(p.id, userId, input); return p;
   }
 
   async softDelete(id: string, org: string, userId: string, reason?: string) {

@@ -1,7 +1,20 @@
 import { z } from 'zod';
 export const npuRegex = /^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/;
+
+export function isValidCnjNpu(npu: string): boolean {
+  if (typeof npu !== 'string' || (!npuRegex.test(npu) && !/^\d{20}$/.test(npu))) return false;
+  const digits = npu.replace(/[.-]/g, '');
+  const checkDigitBase = digits.slice(0, 7) + digits.slice(9) + '00';
+  return 98n - BigInt(checkDigitBase) % 97n === BigInt(digits.slice(7, 9));
+}
+
+export function cnjNpuDigits(value: unknown): string | undefined {
+  return typeof value === 'string' && isValidCnjNpu(value) ? value.replace(/[.-]/g, '') : undefined;
+}
+
+export const cnjNpuSchema = z.string().refine(isValidCnjNpu, 'NPU inválido');
 export const processSchema = z.object({
-  npu: z.string().regex(npuRegex, 'NPU inválido'), claimant: z.string().optional(), defendant: z.string().optional(),
+  npu: cnjNpuSchema, claimant: z.string().optional(), defendant: z.string().optional(),
   claimantDocument: z.string().optional(), defendantDocument: z.string().optional(), court: z.string().optional(), trt: z.string().optional(),
   judicialSegment: z.string().optional(), judicialSegmentCode: z.string().optional(), tribunalCode: z.string().optional(), datajudAlias: z.string().optional(), judgingBody: z.string().optional(),
   laborCourt: z.string().optional(), municipality: z.string().optional(), responsibleLawyer: z.string().optional(), filingDate: z.string().optional(),

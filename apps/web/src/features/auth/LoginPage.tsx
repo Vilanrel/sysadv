@@ -3,6 +3,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from 'react-router-dom';
+import type { MfaChallenge } from '@sysadv/contracts';
+import { MfaChallengeForm } from './MfaChallengeForm';
 import { useAuth } from './AuthProvider';
 
 const schema = z.object({
@@ -20,6 +22,7 @@ const features = [
 
 export function LoginPage() {
   const { login } = useAuth();
+  const [challenge, setChallenge] = useState<MfaChallenge | null>(null);
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -27,7 +30,8 @@ export function LoginPage() {
   const submit = handleSubmit(async credentials => {
     setError('');
     try {
-      await login(credentials.email, credentials.password);
+      const next = await login(credentials.email, credentials.password);
+      if (next) { setChallenge(next); return; }
       navigate('/');
     } catch {
       setError('Usuário ou senha inválidos.');
@@ -60,7 +64,7 @@ export function LoginPage() {
           <path d="M24 118h56c0 25-12 40-28 40s-28-15-28-40ZM160 118h56c0 25-12 40-28 40s-28-15-28-40ZM82 214h76M64 236h112"/>
         </g>
       </svg>
-      <form className="login-card login-card-ds" onSubmit={submit}>
+      {challenge ? <MfaChallengeForm challenge={challenge} onDone={() => navigate('/')} onCancel={() => setChallenge(null)}/> : <form className="login-card login-card-ds" onSubmit={submit}>
         <div className="login-card-identity">
           <img src="/brand/ds-logo.webp" alt="DS Advocacia Especializada" width="82" height="82" />
           <strong>Sys<span>ADV</span></strong>
@@ -82,7 +86,7 @@ export function LoginPage() {
         <div className="login-actions login-actions-ds"><span>Solicite recuperação de acesso ao administrador.</span></div>
         <button className="primary login-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Entrando...' : 'Entrar'}</button>
         <p className="privacy">Acesso protegido. As atividades podem ser registradas para segurança e auditoria.</p>
-      </form>
+      </form>}
       <p className="login-copyright">DS Advocacia Especializada · SysADV</p>
     </section>
   </main>;

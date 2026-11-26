@@ -1,11 +1,14 @@
 import type { FastifyInstance } from 'fastify';
 import { prisma } from '../../db/prisma.js';
+import {findActiveHoliday,recordHolidayCalendarChange,withDeadlineCalendar} from '../deadlines/calendar-coverage-validity.js';
 import { safeOperationError } from '../operations/operation-errors.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import { validateCalendarEvent, validateCalendarRange } from './agenda-policy.js';
 
-function fail(reply:any,error:unknown){const result=safeOperationError(error);return reply.code(result.status).send({error:result.error});}
+function fail(reply:any,error:unknown){
+  if(error instanceof Error&&error.message==='CALENDAR_BUSY')return reply.code(503).send({error:'CALENDAR_BUSY'});
+  const result=safeOperationError(error);return reply.code(result.status).send({error:result.error});}
 async function checkLinks(organizationId:string,input:{processId?:string|null;responsibleId?:string|null}) {
   if(input.processId&&!await prisma.legalProcess.findFirst({where:{id:input.processId,organizationId,deletedAt:null}}))throw new Error('INVALID_PROCESS');
   if(input.responsibleId&&!await prisma.user.findFirst({where:{id:input.responsibleId,organizationId,status:'ACTIVE'}}))throw new Error('INVALID_RESPONSIBLE');
@@ -84,23 +87,30 @@ export async function agendaRoutes(app:FastifyInstance){
       const d=new Date(date);
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==date)throw new Error('INVALID_DATE');
       const tribunalCode=typeof req.body?.tribunalCode==='string'?req.body.tribunalCode.trim().slice(0,20).toUpperCase():null;
-      const city=typeof req.body?.city==='string'?req.body.city.trim().slice(0,100):null;
+      const city=typeof req.body?.city==='string'?req.body.city.trim().slice(0,100).toLocaleUpperCase('pt-BR'):null;
       const state=typeof req.body?.state==='string'?req.body.state.trim().slice(0,2).toUpperCase():null;
-      const existing=await prisma.courtHoliday.findFirst({where:{organizationId:req.auth.organizationId,name,date:new Date(date),tribunalCode:tribunalCode||null,city:city||null,active:true}});
-      if(existing)throw new Error('HOLIDAY_ALREADY_EXISTS');
-      const holiday=await prisma.$transaction(async tx=>{
-        const h=await tx.courtHoliday.create({data:{organizationId:req.auth.organizationId,name,date:new Date(date),tribunalCode:tribunalCode||null,city:city||null,state:state||null}});
-        await tx.auditEvent.create({data:{organizationId:req.auth.organizationId,userId:req.auth.userId,action:'COURT_HOLIDAY_CREATED',entityType:'CourtHoliday',entityId:h.id,newValue:{name,date,tribunalCode,city},source:'WEB'}});
+      const identity={organizationId:req.auth.organizationId,name,date:d,tribunalCode:tribunalCode||null,city:city||null,state:state||null};
+      const holiday=await withDeadlineCalendar(identity.organizationId,async tx=>{
+        if(await findActiveHoliday(tx,identity))throw new Error('HOLIDAY_ALREADY_EXISTS');
+        const h=await tx.courtHoliday.create({data:identity});
+        await recordHolidayCalendarChange(tx,req.auth.userId,h,'Cadastro na Agenda: '+name);
+        await tx.auditEvent.create({data:{organizationId:req.auth.organizationId,userId:req.auth.userId,action:'COURT_HOLIDAY_CREATED',entityType:'CourtHoliday',entityId:h.id,newValue:{name,date,tribunalCode,city,state},source:'WEB'}});
         return h;
       });return reply.code(201).send(holiday);
     }catch(e){return fail(reply,e);}
   });
   app.delete('/agenda/holidays/:id',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
-    const holiday=await prisma.courtHoliday.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId,active:true}});
-    if(!holiday)return reply.code(404).send({error:'NOT_FOUND'});
-    await prisma.$transaction(async tx=>{
-      await tx.courtHoliday.update({where:{id:holiday.id},data:{active:false}});
-      await tx.auditEvent.create({data:{organizationId:req.auth.organizationId,userId:req.auth.userId,action:'COURT_HOLIDAY_INACTIVATED',entityType:'CourtHoliday',entityId:holiday.id,previousValue:{active:true},newValue:{active:false},source:'WEB'}});
-    });return {inactive:true};
+    try{
+      await withDeadlineCalendar(req.auth.organizationId,async tx=>{
+        const holiday=await tx.courtHoliday.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId,active:true}});
+        if(!holiday)throw new Error('NOT_FOUND');
+        await tx.courtHoliday.update({where:{id:holiday.id},data:{active:false}});
+        await recordHolidayCalendarChange(tx,req.auth.userId,holiday,'Desativação na Agenda: '+holiday.name);
+        await tx.auditEvent.create({data:{organizationId:req.auth.organizationId,userId:req.auth.userId,
+          action:'COURT_HOLIDAY_INACTIVATED',entityType:'CourtHoliday',entityId:holiday.id,
+          previousValue:{active:true},newValue:{active:false},source:'WEB'}});
+      });
+      return {inactive:true};
+    }catch(e){return fail(reply,e);}
   });
 }

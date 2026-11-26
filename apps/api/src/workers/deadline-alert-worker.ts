@@ -1,3 +1,4 @@
+import {withDeadlineCalendar} from '../modules/deadlines/calendar-coverage-validity.js';
 import {prisma} from '../db/prisma.js';
 import {env} from '../config/env.js';
 
@@ -44,7 +45,7 @@ export async function processDueDeadlineAlerts(
       select:{id:true,emailNotificationsOptIn:true},
     });
     for(const recipient of recipients){
-      const result=await prisma.$transaction(async tx=>{
+      const result=await withDeadlineCalendar(org,async tx=>{
         // Re-check after taking the transaction, to avoid alerting revoked deadlines.
         const current=await tx.deadlineAlert.findFirst({
           where:{id:alert.id,organizationId:org,acknowledgedAt:null,deadline:{status:'APPROVED'}},

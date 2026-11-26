@@ -1,10 +1,30 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { cnjNpuDigits, cnjNpuSchema } from '@sysadv/contracts';
 import { requestJudicialJson, JudicialUpstreamError } from './http.js';
 import { resolveJudicialSegment } from '../processes/judicial-segment.js';
 
-export const dateString=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v=>{const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;},'INVALID_DATE');
-export const djenFilterSchema=z.object({from:dateString,to:dateString,tribunal:z.string().regex(/^[A-Z0-9-]{2,12}$/).optional(),oabNumber:z.string().trim().regex(/^[A-Za-z0-9.\-/]{1,25}$/).optional(),oabState:z.string().regex(/^[A-Z]{2}$/).optional(),npu:z.string().regex(/^\d{20}$/).optional(),pageSize:z.number().int().min(1).max(100).default(50)}).strict().refine(v=>v.from<=v.to,{message:'INVALID_DATE_RANGE'}).refine(v=>!!v.oabNumber===!!v.oabState,{message:'OAB_UF_REQUIRED'});
+export const dateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
+  const date = new Date(`${value}T12:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}, 'INVALID_DATE');
+
+const djenDateTime = z.string().datetime({ offset: true, local: true }).refine(value => {
+  const offset = /([+-]\d{2}):?(\d{2})$/.exec(value);
+  return !offset || (Math.abs(Number(offset[1])) <= 23 && Number(offset[2]) <= 59);
+}, 'INVALID_DATE_OFFSET');
+
+export const djenFilterSchema = z.object({
+  from: dateString,
+  to: dateString,
+  tribunal: z.string().regex(/^[A-Z0-9-]{2,12}$/).optional(),
+  oabNumber: z.string().trim().regex(/^[A-Za-z0-9.\-/]{1,25}$/).optional(),
+  oabState: z.string().regex(/^[A-Z]{2}$/).optional(),
+  npu: cnjNpuSchema.transform(npu => npu.replace(/[.-]/g, '')).optional(),
+  pageSize: z.number().int().min(1).max(100).default(50)
+}).strict()
+  .refine(value => value.from <= value.to, { message: 'INVALID_DATE_RANGE' })
+  .refine(value => Boolean(value.oabNumber) === Boolean(value.oabState), { message: 'OAB_UF_REQUIRED' });
 export type DjenFilters=z.infer<typeof djenFilterSchema>;
 export type DjenItem={externalId:string;processNumber:string;body:string;tribunal:string|null;actType:string;title:string|null;availableOn:string|null;publishedOn:string|null;original:Record<string,unknown>;providerVersion:string|null;sourceUrl:string|null};
 export type DjenPage={items:DjenItem[];totalPages:number;page:number};
@@ -15,18 +35,26 @@ export function readMappedPath(value:unknown,path:string):unknown {
   return path.split('.').reduce<unknown>((acc,key)=>asRecord(acc)[key],value);
 }
 function safeText(v:unknown,max=250_000){return typeof v==='string'?v.trim().slice(0,max):typeof v==='number'?String(v):'';}
-function localDate(v:unknown):string|null {const raw=safeText(v,50);return /^\d{4}-\d{2}-\d{2}$/.test(raw)?raw:/^\d{4}-\d{2}-\d{2}T/.test(raw)?raw.slice(0,10):null;}
-export function validCnjNumber(digits:string):boolean {
-  if(!/^\d{20}$/.test(digits))return false;
-  const value=BigInt(digits.slice(0,7)+digits.slice(9)+'00');
-  return 98n-(value%97n)===BigInt(digits.slice(7,9));
+function localDate(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  if (dateString.safeParse(raw).success) return raw;
+  if (!djenDateTime.safeParse(raw).success) return null;
+  const civilDay = raw.slice(0, 10);
+  return dateString.safeParse(civilDay).success ? civilDay : null;
 }
-function normalizeNpu(v:unknown):string {const digits=safeText(v,50).replace(/\D/g,'');return validCnjNumber(digits)?digits:'';}
+
+export function djenCivilDateToTime(date: string | null): Date | null {
+  if (!dateString.safeParse(date).success) return null;
+  // O DJEN fornece uma data civil. Meio-dia UTC preserva o dia em São Paulo.
+  return new Date(`${date}T12:00:00Z`);
+}
+
 export function normalizeDjenItem(raw:unknown,mapping:Record<string,string>={}):DjenItem {
   const item=asRecord(raw);
   function field(key:string,fallback:string){return readMappedPath(item,mapping[key]??fallback);}
   const externalId=safeText(field('externalId','hash'),128)||safeText(item.id,128);
-  const processNumber=normalizeNpu(field('npu','numeroProcesso'));
+  const processNumber=cnjNpuDigits(field('npu','numeroProcesso'))??'';
   const body=safeText(field('content','texto'));
   if(!externalId||!body)throw new JudicialUpstreamError('DJEN_REQUIRED_FIELD_MISSING');
   return {externalId,processNumber,body,tribunal:safeText(field('tribunal','siglaTribunal'),30)||null,
@@ -45,8 +73,9 @@ export function parseDjenPage(raw:unknown,page:number,pageSize:number,config:Dje
   try{return {items:items.map(item=>normalizeDjenItem(item,config.fieldMapping)),totalPages,page};}
   catch(error){if(error instanceof JudicialUpstreamError)throw new JudicialUpstreamError(error.code,error.httpStatus,undefined,raw);throw error;}
 }
-export async function fetchDjenPage(filters:DjenFilters,page:number,config:DjenMapping,fetchImpl:typeof fetch=fetch,environment:'PRODUCTION'|'HOMOLOGATION'='PRODUCTION'):Promise<DjenPage>{
+export async function fetchDjenPage(input:z.input<typeof djenFilterSchema>,page:number,config:DjenMapping,fetchImpl:typeof fetch=fetch,environment:'PRODUCTION'|'HOMOLOGATION'='PRODUCTION'):Promise<DjenPage>{
   if(!Number.isInteger(page)||page<1||page>2000)throw new JudicialUpstreamError('DJEN_PAGE_LIMIT');
+  const filters=djenFilterSchema.parse(input);
   const params=new URLSearchParams({dataDisponibilizacaoInicio:filters.from,dataDisponibilizacaoFim:filters.to,pagina:String(page),itensPorPagina:String(filters.pageSize)});
   if(filters.tribunal)params.set('siglaTribunal',filters.tribunal);
   if(filters.oabNumber)params.set('numeroOab',filters.oabNumber);
@@ -77,7 +106,7 @@ export function sha256(value:unknown):string {return createHash('sha256').update
 const confirmedAliases=new Set(['api_publica_stj','api_publica_trf1','api_publica_trt3','api_publica_tst','api_publica_tse']);
 // 27 aliases estaduais documentados em F05; nenhum endpoint e inferido de sigla livre.
 export async function searchAuthorizedDataJud(npu:string,apiKey:string,fetchImpl:typeof fetch=fetch){
-  const digits=npu.replace(/\D/g,'');if(!validCnjNumber(digits))throw new JudicialUpstreamError('INVALID_NPU');
+  const digits=cnjNpuDigits(npu);if(!digits)throw new JudicialUpstreamError('INVALID_NPU');
   const routing=resolveJudicialSegment(digits);const alias=`api_publica_${routing.datajudAlias}`;
   if(routing.segmentCode==='8'){ /* fonte estadual coberta pelo catalogo documental */ }
   else if(!confirmedAliases.has(alias))throw new JudicialUpstreamError('DATAJUD_ALIAS_NOT_VERIFIED');
@@ -85,6 +114,6 @@ export async function searchAuthorizedDataJud(npu:string,apiKey:string,fetchImpl
   const raw=asRecord(await requestJudicialJson('DATAJUD',`/${alias}/_search`,{method:'POST',headers:{authorization:`APIKey ${apiKey}`,'content-type':'application/json'},body:JSON.stringify(body)},fetchImpl));
   const hits=asRecord(raw.hits);
   if(!Array.isArray(hits.hits))throw new JudicialUpstreamError('DATAJUD_SCHEMA_CHANGED');
-  const matching=(hits.hits as unknown[]).map(asRecord).filter(row=>String(asRecord(row._source).numeroProcesso??'').replace(/\D/g,'')===digits);
+  const matching=(hits.hits as unknown[]).map(asRecord).filter(row=>cnjNpuDigits(asRecord(row._source).numeroProcesso)===digits);
   return {source:'CNJ/DataJud',provider:'DATAJUD',alias,found:matching.length>0,records:matching,complete:matching.length<100,notice:'Dados podem estar incompletos. Uso somente nao comercial autorizado.'};
 }

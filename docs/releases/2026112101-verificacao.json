@@ -1,0 +1,145 @@
+{
+  "release": "2026112101",
+  "base_commit": "d2238e696f42a72f87547061afee76dcd0148f3a",
+  "date": "2026-11-21",
+  "environment": {
+    "node": "24.22.3",
+    "prisma": "6.19.3",
+    "vitest": "3.2.7",
+    "postgresql": "18.7",
+    "powershell": "7.6.6",
+    "platform": "Linux"
+  },
+  "counts": {
+    "api_tests": 159,
+    "api_files": 34,
+    "web_tests": 11,
+    "web_files": 6,
+    "deadline_engine": 22,
+    "http_smokes": 4,
+    "api_acceptance": 20,
+    "release_policy_proxy_tests": 10,
+    "deploy_mock_scenarios": 15,
+    "bat_wrapper_checks": 2
+  },
+  "verification_commands": [
+    {
+      "name": "schema",
+      "command": [
+        "node",
+        "node_modules/prisma/build/index.js",
+        "validate"
+      ],
+      "exit_code": 0,
+      "seconds": 1.23
+    },
+    {
+      "name": "suite",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 11.11
+    },
+    {
+      "name": "esm",
+      "command": [
+        "npm",
+        "run",
+        "test:esm"
+      ],
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "deadline-engine",
+      "command": [
+        "npm",
+        "run",
+        "test:deadlines"
+      ],
+      "exit_code": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "http-publications",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "scripts/qa/deadline-publication-http-smoke.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 1.08
+    },
+    {
+      "name": "http-holidays",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "scripts/qa/court-holidays-http-smoke.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 1.02
+    },
+    {
+      "name": "http-suspensions",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "scripts/qa/suspensions-alerts-http-smoke.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 1.03
+    },
+    {
+      "name": "http-legal-ai",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "scripts/qa/legal-ai-http-smoke.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 0.96
+    }
+  ],
+  "migration_scenarios": [
+    "main_without_history_preserves_data",
+    "legacy_without_history_preserves_data",
+    "history_prefix_recovery_and_reject_gaps_order_duplicates"
+  ],
+  "reviews": {
+    "npu_djen": "PASS after task rounds 1–3",
+    "mfa": "PASS after fix round 1",
+    "calendar": "PASS including Agenda",
+    "local_delivery": "PASS after fix round 1",
+    "integrated": "PASS after fix rounds 1–2"
+  },
+  "limitations": [
+    "Windows PowerShell5.1 and DockerDesktop not executed",
+    "No physical TOTP authenticator used",
+    "Judicial, AI and email providers simulated",
+    "Historical intermediate schema after interrupted pre-Fenalaw migration requires assisted recovery"
+  ],
+  "deployment": {
+    "user_machine_changed": false,
+    "github_published": false,
+    "remote_deployed": false
+  },
+  "package_verification": {
+    "status": "passed",
+    "source_files": 491,
+    "payload_files": 95,
+    "existing_files_tested_with_crlf": 60,
+    "new_files": 35,
+    "original_file_backups_verified": 60,
+    "sentinels_preserved": 4,
+    "reapplication_changed_files": 0,
+    "reapplication_new_backups": 0,
+    "docker_publication_executed": false
+  }
+}

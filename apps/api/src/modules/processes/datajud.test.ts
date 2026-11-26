@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DataJudClient, dataJudEndpointForNpu, normalizeDataJudProcess } from './datajud.js';
 import { resolveJudicialSegment } from './judicial-segment.js';
 
@@ -10,8 +10,8 @@ describe('Judicial segment resolver', () => {
   });
 
   it('maps labor and federal NPUs without confusing the tribunal code', () => {
-    expect(dataJudEndpointForNpu('0001234-56.2025.5.02.0030')).toBe('https://api-publica.datajud.cnj.jus.br/api_publica_trt2/_search');
-    expect(dataJudEndpointForNpu('0001234-56.2025.4.03.0000')).toBe('https://api-publica.datajud.cnj.jus.br/api_publica_trf3/_search');
+    expect(dataJudEndpointForNpu('0001234-71.2025.5.02.0030')).toBe('https://api-publica.datajud.cnj.jus.br/api_publica_trt2/_search');
+    expect(dataJudEndpointForNpu('0001234-21.2025.4.03.0000')).toBe('https://api-publica.datajud.cnj.jus.br/api_publica_trf3/_search');
   });
 });
 
@@ -41,7 +41,41 @@ describe('DataJud integration', () => {
   });
 
   it('keeps labor-specific TRT compatibility for labor cases', () => {
-    const normalized = normalizeDataJudProcess('0001234-56.2025.5.02.0030', { tribunal: 'TRT2', orgaoJulgador: { nome: '30ª Vara do Trabalho de São Paulo' } });
+    const normalized = normalizeDataJudProcess('0001234-71.2025.5.02.0030', { tribunal: 'TRT2', orgaoJulgador: { nome: '30ª Vara do Trabalho de São Paulo' } });
     expect(normalized).toMatchObject({ trt: 'TRT 2', judicialSegment: 'Justiça do Trabalho', datajudAlias: 'trt2', judgingBody: '30ª Vara do Trabalho de São Paulo', laborCourt: '30ª Vara do Trabalho de São Paulo' });
+  });
+});
+
+it.each(['10515285620248260053', '1051528-56.2024.8.26.0053', 'X10515285720248260053'])(
+  'rejects an invalid NPU in the legacy client before sending %s',
+  async npu => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({ hits: { hits: [] } })));
+    const result = new DataJudClient({ apiKey: 'test-key', fetchImpl }).searchByNpu(npu);
+    await expect(result).rejects.toThrow('INVALID_NPU');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  }
+);
+
+describe('Legacy DataJud result identity', () => {
+  it.each(['00012347120255020030', 'X10515285720248260053', undefined])(
+    'does not attribute an unconfirmed hit for %s to the requested case',
+    async numeroProcesso => {
+      const fetchImpl: typeof fetch = async () => Response.json({
+        hits: { hits: [{ _source: { numeroProcesso, orgaoJulgador: { nome: 'Outro juízo' } } }] }
+      });
+      const result = await new DataJudClient({ apiKey: 'test-key', fetchImpl }).searchByNpu('1051528-57.2024.8.26.0053');
+      expect(result).toMatchObject({ found: false, process: undefined, normalized: undefined });
+    }
+  );
+
+  it('uses a validated matching hit when the response contains another process first', async () => {
+    const fetchImpl: typeof fetch = async () => Response.json({
+      hits: { hits: [
+        { _source: { numeroProcesso: '00012347120255020030', orgaoJulgador: { nome: 'Outro juízo' } } },
+        { _source: { numeroProcesso: '1051528-57.2024.8.26.0053', orgaoJulgador: { nome: 'Juízo confirmado' } } }
+      ] }
+    });
+    const result = await new DataJudClient({ apiKey: 'test-key', fetchImpl }).searchByNpu('10515285720248260053');
+    expect(result).toMatchObject({ found: true, normalized: { judgingBody: 'Juízo confirmado' } });
   });
 });

@@ -1,3 +1,5 @@
+import { cnjNpuDigits } from '@sysadv/contracts';
+
 const DATAJUD_BASE_URL = 'https://api-publica.datajud.cnj.jus.br';
 
 export type JudicialSegment = 'SUPERIOR' | 'FEDERAL' | 'LABOR' | 'ELECTORAL' | 'MILITARY_UNION' | 'STATE' | 'MILITARY_STATE';
@@ -23,8 +25,8 @@ const stateTribunals: TribunalEntry[] = [
 const electoralAliases = ['ac','al','ap','am','ba','ce','dft','es','go','ma','mt','ms','mg','pa','pb','pr','pe','pi','rj','rn','rs','ro','rr','sc','se','sp','to'];
 
 function parseNpu(npu: string): { segmentCode: string; tribunalCode: string } {
-  const digits = npu.replace(/\D/g, '');
-  if (digits.length !== 20) throw new Error('INVALID_NPU');
+  const digits = cnjNpuDigits(npu);
+  if (!digits) throw new Error('INVALID_NPU');
   return { segmentCode: digits.slice(13, 14), tribunalCode: digits.slice(14, 16) };
 }
 

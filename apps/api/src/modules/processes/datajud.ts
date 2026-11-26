@@ -1,4 +1,4 @@
-import type { ProcessInput } from '@sysadv/contracts';
+import { cnjNpuDigits, type ProcessInput } from '@sysadv/contracts';
 import { resolveJudicialSegment, type JudicialResolution } from './judicial-segment.js';
 
 export type DataJudSource = Record<string, unknown>;
@@ -91,13 +91,20 @@ export class DataJudClient {
   private readonly apiKey: string; private readonly fetchImpl: typeof fetch;
   constructor(options: DataJudClientOptions) { if (!options.apiKey.trim()) throw new Error('DATAJUD_API_KEY_NOT_CONFIGURED'); this.apiKey = options.apiKey.trim(); this.fetchImpl = options.fetchImpl ?? fetch; }
   async searchByNpu(npu: string): Promise<DataJudSearchResult> {
-    const resolution = resolveJudicialSegment(npu); const endpoint = resolution.endpoint; const numeroProcesso = npu.replace(/\D/g, ''); const startedAt = Date.now();
+    const resolution = resolveJudicialSegment(npu);
+    const endpoint = resolution.endpoint;
+    const numeroProcesso = npu.replace(/[.-]/g, '');
+    const startedAt = Date.now();
     const response = await this.fetchImpl(endpoint, { method: 'POST', headers: { authorization: `APIKey ${this.apiKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ size: 1, query: { match: { numeroProcesso } } }) });
     if (!response.ok) {
       const body = await response.text(); const error = new Error(`DATAJUD_HTTP_${response.status}`) as Error & { statusCode?: number; responseBody?: string; endpoint?: string; durationMs?: number };
       error.statusCode = response.status; error.responseBody = body.slice(0, 2000); error.endpoint = endpoint; error.durationMs = Date.now() - startedAt; throw error;
     }
-    const raw = await response.json() as { hits?: { hits?: Array<{ _source?: DataJudSource }> } }; const source = raw?.hits?.hits?.[0]?._source;
+    const raw = await response.json() as { hits?: { hits?: Array<{ _source?: DataJudSource }> } };
+    const hits = raw?.hits?.hits;
+    const source = Array.isArray(hits)
+      ? hits.find(hit => cnjNpuDigits(hit?._source?.numeroProcesso) === numeroProcesso)?._source
+      : undefined;
     return { found: Boolean(source), endpoint, source: 'DATAJUD', sourceStatus: 'OFFICIAL', queriedAt: new Date().toISOString(), resolution, process: source, normalized: source ? normalizeDataJudProcess(npu, source) : undefined, raw, httpStatus: response.status, durationMs: Date.now() - startedAt };
   }
 }

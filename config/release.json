@@ -1,8 +1,9 @@
 {
   "product": "SysADV",
-  "release": "2026110701",
-  "date": "2026-11-07",
+  "release": "2026112101",
+  "date": "2026-11-21",
   "sequence": 1,
-  "sourceBaseline": "0.10.1-qa6",
-  "schemaChange": false
+  "sourceBaseline": "d2238e696f42a72f87547061afee76dcd0148f3a",
+  "schemaChange": true,
+  "deploymentTarget": "local"
 }

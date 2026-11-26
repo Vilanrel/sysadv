@@ -1,3 +1,4 @@
+import type {Prisma,DeadlineCase} from '@prisma/client';
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
@@ -7,7 +8,7 @@ import { requirePermission } from '../../security/authorize.js';
 import { dateOnly, dayString, validated } from '../office/office-policy.js';
 import { addCalendarDays, calculateDeadline, DeadlineRuleError, type CalendarInfo, type LegalRule, type PreviewInput } from './deadline-engine.js';
 import { DEFAULT_DEADLINE_RULES, getDefaultRule } from './deadline-presets.js';
-import {annotateCalendarCoverage,recordCalendarChange} from './calendar-coverage-validity.js';
+import {annotateCalendarCoverage,withDeadlineCalendar,findActiveHoliday,recordCalendarChange,recordHolidayCalendarChange} from './calendar-coverage-validity.js';
 
 const courtCode = z.string().trim().min(2).max(24).transform(s=>s.toUpperCase());
 const stateCode = z.string().trim().length(2).transform(s=>s.toUpperCase());
@@ -55,11 +56,17 @@ const normalizeScope=(scope:{tribunalCode:string;state:string;city:string}) => (
 function apiError(reply:any,e:unknown){
   if(e instanceof DeadlineRuleError)return reply.code(422).send({error:e.code});
   const msg=e instanceof Error?e.message:'INTERNAL_ERROR';
-  const mapped:Record<string,number>={RULE_NOT_FOUND:404,RULE_NOT_APPROVED:409,PROCESS_NOT_FOUND:404,NOT_FOUND:404,CALENDAR_NOT_VERIFIED:409,
+  const mapped:Record<string,number>={CALENDAR_BUSY:503,RULE_NOT_FOUND:404,RULE_NOT_APPROVED:409,PROCESS_NOT_FOUND:404,NOT_FOUND:404,CALENDAR_NOT_VERIFIED:409,
     STALE_CALCULATION:409,ALREADY_REVIEWED:409,INVALID_STATE:409,DIFFERENT_REVIEWER_REQUIRED:403};
   return reply.code(mapped[msg]??500).send({error:mapped[msg]?msg:'INTERNAL_ERROR'});
 }
-function hashCalculation(rule:LegalRule,input:PreviewInput,calendar:CalendarInfo){return createHash('sha256').update(JSON.stringify({rule,input,holidays:[...calendar.holidays].sort(),suspensions:calendar.suspensions,years:calendar.verifiedYears})).digest('hex');}
+function hashCalculation(rule:LegalRule,input:PreviewInput,calendar:CalendarInfo,customRule:boolean){
+ const preset=customRule?undefined:getDefaultRule(rule.code);
+ // PostgreSQL JSONB reorders keys; reproduce the original serializer for both kinds of stored rules.
+ const orderedRule=preset?Object.fromEntries(Object.keys(preset).map(key=>[key,rule[key as keyof LegalRule]])):fromRecord(rule);
+ return createHash('sha256').update(JSON.stringify({rule:orderedRule,input,holidays:[...calendar.holidays].sort(),
+   suspensions:calendar.suspensions,years:calendar.verifiedYears})).digest('hex');
+}
 function fromRecord(x:any):LegalRule{return {code:x.code,version:x.version,label:x.label,branch:x.branch,nature:x.nature,countMode:x.countMode,quantity:x.quantity,
   endRoll:x.endRoll,recess:x.recess,doubleEligible:x.doubleEligible,trigger:x.trigger,sourceUrl:x.sourceUrl,caveat:x.caveat,active:x.active};}
 async function resolveRule(org:string,code:string){
@@ -70,35 +77,35 @@ async function resolveRule(org:string,code:string){
  const builtin=getDefaultRule(code);if(!builtin)throw new Error('RULE_NOT_FOUND');
  return {rule:builtin,record:null};
 }
-async function checkProcess(org:string,id:string|null|undefined){
+async function checkProcess(org:string,id:string|null|undefined,db:Prisma.TransactionClient=prisma){
  if(!id)return;
- const found=await prisma.legalProcess.findFirst({where:{id,organizationId:org,deletedAt:null},select:{id:true}});
+ const found=await db.legalProcess.findFirst({where:{id,organizationId:org,deletedAt:null},select:{id:true}});
  if(!found)throw new Error('PROCESS_NOT_FOUND');
 }
 const scoped = (h:{tribunalCode:string|null;state:string|null;city:string|null},scope:{tribunalCode:string;state:string;city:string}) =>
   (!h.tribunalCode||h.tribunalCode.toUpperCase()===scope.tribunalCode) &&
   (!h.state||h.state.toUpperCase()===scope.state) &&
   (!h.city||h.city.toLocaleUpperCase('pt-BR')===scope.city);
-async function loadCalendar(org:string,anchor:string,scope:{tribunalCode:string;state:string;city:string}):Promise<CalendarInfo>{
+async function loadCalendar(org:string,anchor:string,scope:{tribunalCode:string;state:string;city:string},db:Prisma.TransactionClient=prisma):Promise<CalendarInfo>{
  // Enough horizon for the longest preset and two-year material terms; capped by rule quantity validation.
  const from=addCalendarDays(anchor,-90),to=addCalendarDays(anchor,5500);
  const [holidays,suspensions,coverage]=await Promise.all([
-  prisma.courtHoliday.findMany({where:{organizationId:org,active:true,date:{gte:dateOnly(from),lte:dateOnly(to)}}}),
-  prisma.courtSuspension.findMany({where:{organizationId:org,from:{lte:dateOnly(to)},to:{gte:dateOnly(from)}}}),
-  prisma.courtCalendarCoverage.findMany({where:{organizationId:org,...scope}}),
+  db.courtHoliday.findMany({where:{organizationId:org,active:true,date:{gte:dateOnly(from),lte:dateOnly(to)}}}),
+  db.courtSuspension.findMany({where:{organizationId:org,from:{lte:dateOnly(to)},to:{gte:dateOnly(from)}}}),
+  db.courtCalendarCoverage.findMany({where:{organizationId:org,...scope}}),
  ]);
  const [revocations,coverageStatus]=await Promise.all([
-  suspensions.length?prisma.auditEvent.findMany({where:{
+  suspensions.length?db.auditEvent.findMany({where:{
    organizationId:org,entityType:'CourtSuspension',action:'DEADLINE_SUSPENSION_REVOKED',
    entityId:{in:suspensions.map(item=>item.id)},
   },select:{entityId:true}}):Promise.resolve([]),
-  annotateCalendarCoverage(org,coverage),
+  annotateCalendarCoverage(org,coverage,db),
  ]);
  const revokedIds=new Set(revocations.map(item=>item.entityId));
  return {holidays:holidays.filter(h=>scoped(h,scope)).map(h=>h.date.toISOString().slice(0,10)),
   suspensions:suspensions.filter(s=>!revokedIds.has(s.id)&&scoped(s,scope))
     .map(s=>({from:s.from.toISOString().slice(0,10),to:s.to.toISOString().slice(0,10)}))
-    .sort((a,b)=>a.from.localeCompare(b.from)),
+    .sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)),
   verifiedYears:coverageStatus.filter(item=>item.verified).map(y=>y.year).sort((a,b)=>a-b)};
 }
 async function prepare(auth:any,data:z.infer<typeof previewSchema>){
@@ -110,7 +117,23 @@ async function prepare(auth:any,data:z.infer<typeof previewSchema>){
    fileFormat:data.fileFormat,doubleBasis:data.doubleBasis,doubleJustification:data.doubleJustification,fixedDueAt:data.fixedDueAt,internalBusinessDays:data.internalBusinessDays};
  const result=calculateDeadline(rule,calcInput,calendar);
  if(record&&!record.approvedAt)result.warnings.push('CUSTOM_RULE_NOT_APPROVED');
- return {rule,record,calendar,calcInput,result,hash:hashCalculation(rule,calcInput,calendar)};
+ return {rule,record,calendar,calcInput,result,hash:hashCalculation(rule,calcInput,calendar,Boolean(record))};
+}
+async function calculateStored(tx:Prisma.TransactionClient,item:DeadlineCase){
+   await checkProcess(item.organizationId,item.processId,tx);
+   if(item.ruleId){
+    const savedRule=await tx.deadlineRule.findFirst({where:{id:item.ruleId,organizationId:item.organizationId,approvedAt:{not:null},active:true}});
+    if(!savedRule)throw new Error('RULE_NOT_APPROVED');
+  }
+   const scope={tribunalCode:item.tribunalCode,state:item.state,city:item.city};
+   const anchor=item.anchorDate.toISOString().slice(0,10);
+   const input:PreviewInput={anchorDate:anchor,anchorEvidence:item.anchorEvidence,court:item.tribunalCode,state:item.state,city:item.city,
+    fileFormat:item.fileFormat as any,doubleBasis:item.doubleBasis as any,doubleJustification:item.doubleJustification??undefined,
+    fixedDueAt:item.fixedDueAtRaw??undefined,internalBusinessDays:item.internalBusinessDays};
+   const calendar=await loadCalendar(item.organizationId,anchor,scope,tx);
+   const rule=item.ruleSnapshot as unknown as LegalRule;
+   const recheck=calculateDeadline(rule,input,calendar);
+   return {recheck,hash:hashCalculation(rule,input,calendar,Boolean(item.ruleId))};
 }
 async function audit(tx:any,auth:any,action:string,type:string,id:string,newValue:unknown,processId?:string|null){
  await tx.auditEvent.create({data:{organizationId:auth.organizationId,userId:auth.userId,processId:processId??undefined,action,entityType:type,entityId:id,newValue:newValue as any,source:'WEB'}});
@@ -152,13 +175,13 @@ export async function deadlineRoutes(app:FastifyInstance){
  });
  app.post('/deadlines/calendar-coverage',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
   const data=validated(reply,coverageSchema,req.body);if(!data)return;
-  const entry=await prisma.$transaction(async tx=>{
+  const entry=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
    // Zod accepts an omitted municipality for broad calendar coverage, while the
    // database always requires a stable string scope ('' = no city specified).
    const city = data.city ?? '';
    const {reviewAcknowledged:_,...record}=data;
    const result=await tx.courtCalendarCoverage.upsert({where:{organizationId_tribunalCode_state_city_year:{organizationId:req.auth.organizationId,tribunalCode:data.tribunalCode,state:data.state,city,year:data.year}},
-    create:{...record,city,organizationId:req.auth.organizationId,verifiedById:req.auth.userId},update:{sourceUrl:data.sourceUrl,evidence:data.evidence,verifiedAt:new Date(),verifiedById:req.auth.userId}});
+    create:{...record,city,verifiedAt:new Date(),organizationId:req.auth.organizationId,verifiedById:req.auth.userId},update:{sourceUrl:data.sourceUrl,evidence:data.evidence,verifiedAt:new Date(),verifiedById:req.auth.userId}});
    await audit(tx,req.auth,'DEADLINE_CALENDAR_VERIFIED','CourtCalendarCoverage',result.id,{tribunalCode:result.tribunalCode,state:result.state,city:result.city,year:result.year});return result;
   });return reply.code(201).send(entry);
  });
@@ -190,9 +213,9 @@ export async function deadlineRoutes(app:FastifyInstance){
    city:data.scope==='CITY'?data.city!:null,
   };
   const identity={organizationId:req.auth.organizationId,date:dateOnly(data.date),name:data.name,...scope};
-  const existing=await prisma.courtHoliday.findFirst({where:{...identity,active:true},select:{id:true}});
-  if(existing)return reply.code(409).send({error:'HOLIDAY_ALREADY_EXISTS'});
-  const item=await prisma.$transaction(async tx=>{
+  const item=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
+   const existing=await findActiveHoliday(tx,identity);
+   if(existing)return null;
    const created=await tx.courtHoliday.create({data:{
     ...identity,active:true,
     notes:JSON.stringify({scope:data.scope,sourceUrl:data.sourceUrl,evidence:data.evidence}),
@@ -201,11 +224,10 @@ export async function deadlineRoutes(app:FastifyInstance){
     name:data.name,date:data.date,scope:data.scope,tribunalCode:created.tribunalCode,
     state:created.state,city:created.city,sourceUrl:data.sourceUrl,evidence:data.evidence,
    });
-   await recordCalendarChange(tx,calendarChangeAuth(req),'CourtHoliday',created.id,{
-    from:data.date,to:data.date,state:created.state,tribunalCode:created.tribunalCode,city:created.city,
-   });
+   await recordHolidayCalendarChange(tx,req.auth.userId,created,data.name+' — '+data.evidence);
    return created;
   });
+  if(!item)return reply.code(409).send({error:'HOLIDAY_ALREADY_EXISTS'});
   return reply.code(201).send({id:item.id,active:item.active,date:data.date,scope:data.scope});
  });
  app.post('/deadlines/holidays/:id/deactivate',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
@@ -214,7 +236,7 @@ export async function deadlineRoutes(app:FastifyInstance){
   const id=z.string().trim().min(1).max(120).safeParse(req.params?.id);
   if(!id.success)return reply.code(400).send({error:'INVALID_INPUT'});
   try{
-   const updated=await prisma.$transaction(async tx=>{
+   const updated=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
     const row=await tx.courtHoliday.findFirst({
      where:{id:id.data,organizationId:req.auth.organizationId},select:{
       id:true,active:true,name:true,date:true,tribunalCode:true,state:true,city:true,
@@ -230,10 +252,7 @@ export async function deadlineRoutes(app:FastifyInstance){
      name:row.name,date:row.date.toISOString().slice(0,10),
      tribunalCode:row.tribunalCode,state:row.state,city:row.city,reason:parsed.data.reason,
     });
-    await recordCalendarChange(tx,calendarChangeAuth(req),'CourtHoliday',row.id,{
-     from:row.date.toISOString().slice(0,10),to:row.date.toISOString().slice(0,10),
-     state:row.state,tribunalCode:row.tribunalCode,city:row.city,
-    });
+    await recordHolidayCalendarChange(tx,req.auth.userId,{...row,organizationId:req.auth.organizationId},parsed.data.reason);
     return {result:'OK'};
    });
    if(updated.result==='NOT_FOUND')return reply.code(404).send({error:'NOT_FOUND'});
@@ -268,7 +287,7 @@ export async function deadlineRoutes(app:FastifyInstance){
  app.post('/deadlines/suspensions',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
   const data=validated(reply,suspensionSchema,req.body);if(!data)return;
   try{
-   const result=await prisma.$transaction(async tx=>{
+   const result=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
     const {sourceUrl,...record}=data;
     const entry=await tx.courtSuspension.create({data:{
      ...record,city:data.city??'',from:dateOnly(data.from),to:dateOnly(data.to),
@@ -280,7 +299,7 @@ export async function deadlineRoutes(app:FastifyInstance){
      from:data.from,to:data.to,reason:data.reason,sourceUrl,evidence:data.evidence,
     });
     await recordCalendarChange(tx,calendarChangeAuth(req),'CourtSuspension',entry.id,{
-     from:data.from,to:data.to,state:data.state,tribunalCode:data.tribunalCode,city:data.city??null,
+     reason:data.reason,from:data.from,to:data.to,state:data.state,tribunalCode:data.tribunalCode,city:data.city??null,
     });
     return entry;
    });
@@ -294,7 +313,7 @@ export async function deadlineRoutes(app:FastifyInstance){
   const id=z.string().trim().min(1).max(120).safeParse(req.params?.id);
   if(!id.success)return reply.code(400).send({error:'INVALID_INPUT'});
   try{
-   const result=await prisma.$transaction(async tx=>{
+   const result=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
     // Serialise concurrent revocation attempts, avoiding duplicate audit events.
     await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtext(${id.data}))`;
     const row=await tx.courtSuspension.findFirst({
@@ -311,7 +330,7 @@ export async function deadlineRoutes(app:FastifyInstance){
      to:row.to.toISOString().slice(0,10),tribunalCode:row.tribunalCode,
      state:row.state,city:row.city,
     });
-    await recordCalendarChange(tx,calendarChangeAuth(req),'CourtSuspension',row.id,{
+    await recordCalendarChange(tx,calendarChangeAuth(req),'CourtSuspension',row.id,{reason:payload.reason,
      from:row.from.toISOString().slice(0,10),to:row.to.toISOString().slice(0,10),
      tribunalCode:row.tribunalCode,state:row.state,city:row.city||null,
     });
@@ -379,34 +398,43 @@ export async function deadlineRoutes(app:FastifyInstance){
   }catch(e){return apiError(reply,e);}
  });
  app.get('/deadlines',{preHandler:[authenticate,requirePermission('calendar.read')]},async(req:any)=>{
-  const status=typeof req.query?.status==='string'&&['PENDING_REVIEW','APPROVED','CANCELLED'].includes(req.query.status)?req.query.status:undefined;
+  const status=typeof req.query?.status==='string'&&['NEEDS_REVIEW','PENDING_REVIEW','APPROVED','CANCELLED'].includes(req.query.status)?req.query.status:undefined;
   const items=await prisma.deadlineCase.findMany({where:{organizationId:req.auth.organizationId,...(status?{status}:{})},include:{process:{select:{id:true,npu:true}}},take:200,orderBy:{legalDueOn:'asc'}});
   return {items,total:items.length};
+ });
+ app.post('/deadlines/:id/recalculate',{preHandler:[authenticate,requirePermission('calendar.write')]},async(req:any,reply)=>{
+  try{
+   return await withDeadlineCalendar(req.auth.organizationId,async tx=>{
+    const item=await tx.deadlineCase.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId}});
+    if(!item)throw new Error('NOT_FOUND');
+    if(!['NEEDS_REVIEW','PENDING_REVIEW'].includes(item.status))throw new Error('INVALID_STATE');
+    const {recheck,hash}=await calculateStored(tx,item);
+    if(recheck.calendarCoverage!=='VERIFIED')throw new Error('CALENDAR_NOT_VERIFIED');
+    await tx.deadlineCase.update({where:{id:item.id},data:{status:'PENDING_REVIEW',legalDueOn:dateOnly(recheck.dueDate!),
+      internalDueOn:dateOnly(recheck.internalDate!),warnings:recheck.warnings,calendarVerified:true,calculationHash:hash}});
+    await tx.auditEvent.create({data:{organizationId:item.organizationId,userId:req.auth.userId,processId:item.processId,
+      action:'DEADLINE_RECALCULATED',entityType:'DeadlineCase',entityId:item.id,source:'WEB',createdAt:new Date(),
+      previousValue:JSON.parse(JSON.stringify(item)),newValue:{preview:recheck as any,calculationHash:hash}}});
+    return {id:item.id,status:'PENDING_REVIEW',preview:recheck};
+   });
+  }catch(e){return apiError(reply,e);}
  });
  app.post('/deadlines/:id/approve',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
   const note=z.object({reviewNotes:z.string().trim().min(12).max(2000)}).strict().safeParse(req.body);
   if(!note.success)return reply.code(400).send({error:'REVIEW_NOTES_REQUIRED'});
   try{
-   const item=await prisma.deadlineCase.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId,status:'PENDING_REVIEW'}});
+   return await withDeadlineCalendar(req.auth.organizationId,async tx=>{
+   const item=await tx.deadlineCase.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId,status:'PENDING_REVIEW'}});
    if(!item)throw new Error('NOT_FOUND');
    if(item.createdById===req.auth.userId)throw new Error('DIFFERENT_REVIEWER_REQUIRED');
-   await checkProcess(req.auth.organizationId,item.processId);
-   if(item.ruleId){
-    const savedRule=await prisma.deadlineRule.findFirst({where:{id:item.ruleId,organizationId:req.auth.organizationId,approvedAt:{not:null},active:true}});
-    if(!savedRule)throw new Error('RULE_NOT_APPROVED');
-  }
-   const scope={tribunalCode:item.tribunalCode,state:item.state,city:item.city};
-   const anchor=item.anchorDate.toISOString().slice(0,10);
-   const input:PreviewInput={anchorDate:anchor,anchorEvidence:item.anchorEvidence,court:item.tribunalCode,state:item.state,city:item.city,
-    fileFormat:item.fileFormat as any,doubleBasis:item.doubleBasis as any,doubleJustification:item.doubleJustification??undefined,
-    fixedDueAt:item.fixedDueAtRaw??undefined,internalBusinessDays:item.internalBusinessDays};
-   const calendar=await loadCalendar(req.auth.organizationId,anchor,scope);
-   const rule=item.ruleSnapshot as unknown as LegalRule;
-   const recheck=calculateDeadline(rule,input,calendar);
+   const latest=await tx.auditEvent.findFirst({where:{organizationId:item.organizationId,entityType:'DeadlineCase',
+    entityId:item.id,action:'DEADLINE_RECALCULATED'},orderBy:[{createdAt:'desc'},{id:'desc'}],select:{userId:true}});
+   if(latest?.userId===req.auth.userId)throw new Error('DIFFERENT_REVIEWER_REQUIRED');
+   const {recheck,hash}=await calculateStored(tx,item);
    if(recheck.calendarCoverage!=='VERIFIED')throw new Error('CALENDAR_NOT_VERIFIED');
-   if(hashCalculation(rule,input,calendar)!==item.calculationHash)throw new Error('STALE_CALCULATION');
-   if(recheck.dueDate!==item.legalDueOn.toISOString().slice(0,10))throw new Error('STALE_CALCULATION');
-   const done=await prisma.$transaction(async tx=>{
+   if(hash!==item.calculationHash)throw new Error('STALE_CALCULATION');
+   if(recheck.dueDate!==item.legalDueOn.toISOString().slice(0,10)||recheck.internalDate!==item.internalDueOn.toISOString().slice(0,10))throw new Error('STALE_CALCULATION');
+
     const updated=await tx.deadlineCase.updateMany({where:{id:item.id,organizationId:req.auth.organizationId,status:'PENDING_REVIEW'},data:{status:'APPROVED',reviewerId:req.auth.userId,reviewedAt:new Date(),reviewNotes:note.data.reviewNotes}});
     if(updated.count!==1)throw new Error('ALREADY_REVIEWED');
     for(const alert of recheck.alertDates){
@@ -414,7 +442,7 @@ export async function deadlineRoutes(app:FastifyInstance){
     }
     await audit(tx,req.auth,'DEADLINE_APPROVED','DeadlineCase',item.id,{legalDueOn:recheck.dueDate,reviewNotes:note.data.reviewNotes},item.processId);
     return {id:item.id,status:'APPROVED',legalDueOn:recheck.dueDate};
-   });return done;
+   });
   }catch(e){return apiError(reply,e);}
  });
  app.post('/deadlines/:id/cancel',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
@@ -422,7 +450,7 @@ export async function deadlineRoutes(app:FastifyInstance){
   if(!parsed.success)return reply.code(400).send({error:'CANCELLATION_REASON_REQUIRED'});
   const item=await prisma.deadlineCase.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId,status:{not:'CANCELLED'}}});
   if(!item)return reply.code(404).send({error:'NOT_FOUND'});
-  await prisma.$transaction(async tx=>{
+  await withDeadlineCalendar(req.auth.organizationId,async tx=>{
    await tx.deadlineCase.update({where:{id:item.id},data:{status:'CANCELLED'}});
    await audit(tx,req.auth,'DEADLINE_CANCELLED','DeadlineCase',item.id,{reason:parsed.data.reason},item.processId);
   });return {id:item.id,status:'CANCELLED'};
@@ -436,7 +464,7 @@ export async function deadlineRoutes(app:FastifyInstance){
  app.post('/deadlines/alerts/:id/ack',{preHandler:[authenticate,requirePermission('calendar.write')]},async(req:any,reply)=>{
   const id=z.string().trim().min(1).max(120).safeParse(req.params?.id);
   if(!id.success)return reply.code(400).send({error:'INVALID_INPUT'});
-  const updated=await prisma.$transaction(async tx=>{
+  const updated=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
    const item=await tx.deadlineAlert.updateMany({
     where:{id:id.data,organizationId:req.auth.organizationId,
       acknowledgedAt:null,deadline:{status:'APPROVED'}},

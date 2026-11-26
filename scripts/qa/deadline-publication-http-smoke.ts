@@ -60,8 +60,15 @@ try{
     fingerprint:prefix+'-other',content:'Nao deve aparecer',
   }});
   app=await buildApp();await app.ready();
-  const tokenA=app.jwt.sign({sub:userA.id,organizationId:a});
-  const tokenB=app.jwt.sign({sub:userB.id,organizationId:b});
+  const login=async(email:string)=>{
+    const response=await app!.inject({method:'POST',url:'/api/auth/login',
+      payload:{email,password:'Only-A-Synthetic-QA-Password-123!'}});
+    assert.equal(response.statusCode,200,response.body);
+    assert.equal(typeof response.json().accessToken,'string');
+    return response.json().accessToken as string;
+  };
+  const tokenA=await login(userA.email);
+  const tokenB=await login(userB.email);
   const path='/api/deadlines/publications?processId='+encodeURIComponent(processA.id);
   const anon=await app.inject({method:'GET',url:path});
   assert.equal(anon.statusCode,401);
@@ -88,7 +95,8 @@ try{
   const invalid=await app.inject({method:'GET',url:'/api/deadlines/publications',
     headers:{authorization:'Bearer '+tokenA}});
   assert.equal(invalid.statusCode,400);
-  const allowedButForeign=app.jwt.sign({sub:userA.id,organizationId:b});
+  const original=app.jwt.decode<{sid:string;generation:string}>(tokenA)!;
+  const allowedButForeign=app.jwt.sign({purpose:'access',sub:userA.id,sid:original.sid,generation:original.generation,organizationId:b});
   const forged=await app.inject({method:'GET',url:path,headers:{authorization:'Bearer '+allowedButForeign}});
   assert.equal(forged.statusCode,401,'Cross-organization forged JWT must be rejected');
   const deadlineCount=await prisma.deadlineCase.count({where:{organizationId:a}});

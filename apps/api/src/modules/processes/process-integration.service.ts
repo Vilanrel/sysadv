@@ -1,4 +1,4 @@
-import type { ProcessInput } from '@sysadv/contracts';
+import { isValidCnjNpu, type ProcessInput } from '@sysadv/contracts';
 import { prisma } from '../../db/prisma.js';
 import { env } from '../../config/env.js';
 import { dataJudResolutionForNpu, normalizeDataJudMovements, type DataJudSearchResult, type NormalizedDataJudProcess, type OfficialProcessField } from './datajud.js';
@@ -14,7 +14,11 @@ function toComparable(value: unknown): string | undefined { if (!hasValue(value)
 function officialValue(data: NormalizedDataJudProcess, field: OfficialProcessField): unknown { return data[field]; }
 
 export class ProcessIntegrationService {
-  async lookup(npu: string, apiKey?: string): Promise<DataJudSearchResult> { assertDataJudLegalGate(); throw Object.assign(new Error('DATAJUD_USE_AUTHORIZED_CONNECTION'), { statusCode: 403 }); }
+  async lookup(npu: string, apiKey?: string): Promise<DataJudSearchResult> {
+    if (!isValidCnjNpu(npu)) throw new Error('INVALID_NPU');
+    assertDataJudLegalGate();
+    throw Object.assign(new Error('DATAJUD_USE_AUTHORIZED_CONNECTION'), { statusCode: 403 });
+  }
 
   private async recordTelemetrySafe(input: Parameters<IntegrationRequestService['record']>[0]): Promise<void> {
     try { await telemetry.record(input); } catch (error) { console.warn('[SysADV] integration telemetry failed', error instanceof Error ? error.message : 'UNKNOWN'); }

@@ -1,5 +1,6 @@
 import { useEffect,useState,type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { MfaSettings } from '../auth/MfaSettings';
 import { useAuth } from '../auth/AuthProvider';
 import { OfficeHeading,OfficeNotice,centsFromInput,moneyInput,officeRequest,readableError } from './OfficeShared';
 
@@ -38,6 +39,7 @@ export function SettingsPage(){
  }
  async function save(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{await officeRequest('/office/settings',{method:'PATCH',body:JSON.stringify({name:form.name,officeEmail:form.officeEmail||null,officePhone:form.officePhone||null,timezone:form.timezone,defaultHourlyRateCents:centsFromInput(form.rate)})});setSuccess('Configurações do escritório atualizadas.');}catch(e){setError(readableError(e));}finally{setBusy(false);}}
  return <><OfficeHeading eyebrow="Administração · parâmetros" title="Configurações do escritório" description="Identificação, contatos e parâmetros internos por organização, com alteração restrita ao administrador."/><OfficeNotice error={error} success={success}/>
+ <MfaSettings/>
  {loading?<p className="muted">Carregando parâmetros…</p>:<section className="panel office-edit-panel"><h2>Dados do escritório</h2><form className="office-form" onSubmit={e=>void save(e)}><label className="office-span-2">Nome do escritório *<input required minLength={3} disabled={!has('settings.manage')} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>E-mail corporativo<input type="email" disabled={!has('settings.manage')} value={form.officeEmail} onChange={e=>setForm({...form,officeEmail:e.target.value})}/></label><label>Telefone<input type="tel" disabled={!has('settings.manage')} value={form.officePhone} onChange={e=>setForm({...form,officePhone:e.target.value})}/></label><label>Fuso horário<select disabled={!has('settings.manage')} value={form.timezone} onChange={e=>setForm({...form,timezone:e.target.value})}>{['America/Sao_Paulo','America/Manaus','America/Cuiaba','America/Recife','America/Belem','America/Rio_Branco','UTC'].map(v=><option key={v} value={v}>{v.replace('America/','')}</option>)}</select></label><label>Valor/hora sugerido (R$)<input inputMode="decimal" disabled={!has('settings.manage')} value={form.rate} onChange={e=>setForm({...form,rate:e.target.value})}/></label><div className="office-span-2 office-form-actions">{has('settings.manage')&&<button type="submit" className="primary" disabled={busy}>{busy?'Salvando…':'Salvar parâmetros'}</button>}</div></form></section>}
  <section className="panel office-edit-panel" aria-label="Configuração da inteligência artificial">
   <h2>Inteligência artificial jurídica — OpenAI</h2>

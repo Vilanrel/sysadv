@@ -58,6 +58,9 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+    environment:
+      SYSADV_API_HOST: sysadv-api
+      SYSADV_API_PORT: '3001'
     depends_on:
       - sysadv-api
     ports:

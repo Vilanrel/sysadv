@@ -8,8 +8,9 @@
 import { PrismaClient } from '@prisma/client';
 
 const expected = {
-  'User': ['id','organizationId','emailNotificationsOptIn'],
+  'User': ['id','organizationId','emailNotificationsOptIn','mfaLastStep','mfaChallengeHash','mfaRecoveryHashes'],
   'Organization': ['id'],
+  'Session': ['id','mfaVerifiedAt','authVersion'],
   'OfficeIntake': ['id','organizationId'],
   'LegalAiSettings': ['organizationId','enabled','model','encryptedApiKey'],
   'CrmOpportunity': ['id','organizationId'],
@@ -40,6 +41,7 @@ const releases = [
     '_citation_human_review',
     '_legal_ai_settings',
   ][i]),
+  '20261121140000_mfa',
 ];
 
 const prisma=new PrismaClient();

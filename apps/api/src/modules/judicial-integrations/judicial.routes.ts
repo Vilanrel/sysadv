@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
+import { cnjNpuDigits, cnjNpuSchema } from '@sysadv/contracts';
 import { prisma } from '../../db/prisma.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
@@ -18,7 +19,7 @@ const connectionCreate=z.object({sourceCode:z.string().refine(v=>codeList.includ
 const activateSchema=z.object({termsAccepted:z.literal(true),legalBasis:z.string().trim().min(8).max(250),authorizationReference:z.string().trim().min(8).max(250),contractHash:z.string().regex(/^[a-fA-F0-9]{64}$/),config:z.record(z.unknown()).optional()}).strict();
 const syncSchema=z.object({connectionId:z.string().min(1),filters:djenFilterSchema});
 const researchSchema=tjdftSearchSchema.extend({connectionId:z.string().min(1)});
-const dataJudSearchSchema=z.object({connectionId:z.string().min(1),npu:z.string().trim().min(20).max(30)}).strict();
+const dataJudSearchSchema=z.object({connectionId:z.string().min(1),npu:cnjNpuSchema}).strict();
 const secretFields=/(^|_)(api.?key|password|secret|token|credential|private.?key)($|_)/i;
 function containsSecrets(value:unknown,depth=0):boolean{if(depth>8)return true;if(Array.isArray(value))return value.some(v=>containsSecrets(v,depth+1));if(value&&typeof value==='object')return Object.entries(value).some(([k,v])=>secretFields.test(k)||containsSecrets(v,depth+1));return false;}
 const safeConfig=(obj:unknown)=>{if(!obj)return undefined;const serialized=JSON.stringify(obj);if(serialized.length>6000||containsSecrets(obj))throw new JudicialPolicyError('CONFIG_CONTAINS_SECRET_OR_TOO_LARGE',400);return obj as Prisma.InputJsonValue;};
@@ -102,7 +103,8 @@ export async function judicialIntegrationRoutes(app:FastifyInstance){
     try{const body=z.object({processId:z.string().min(1),expectedUpdatedAt:z.string().datetime()}).strict().parse(req.body);
       const [process,publication]=await Promise.all([prisma.legalProcess.findFirst({where:{id:body.processId,organizationId:req.auth.organizationId,deletedAt:null}}),prisma.officialPublication.findFirst({where:{id:req.params.id,organizationId:req.auth.organizationId}})]);
       if(!process||!publication)throw new JudicialPolicyError('NOT_FOUND',404);
-      if(process.npu.replace(/\D/g,'')!==publication.npu.replace(/\D/g,''))throw new JudicialPolicyError('PROCESS_NUMBER_MISMATCH',409);
+      const number=cnjNpuDigits(process.npu);
+      if(!number||number!==cnjNpuDigits(publication.npu))throw new JudicialPolicyError('PROCESS_NUMBER_MISMATCH',409);
       const updated=await prisma.officialPublication.updateMany({where:{id:publication.id,organizationId:req.auth.organizationId,updatedAt:new Date(body.expectedUpdatedAt)},data:{processId:process.id}});
       if(updated.count!==1)throw new JudicialPolicyError('PUBLICATION_VERSION_CONFLICT',409);
       await audit.record({organizationId:req.auth.organizationId,userId:req.auth.userId,processId:process.id,action:'JUDICIAL_PUBLICATION_LINKED',entityType:'OfficialPublication',entityId:publication.id,source:'JUDICIAL'});

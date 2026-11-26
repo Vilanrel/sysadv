@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { cnjNpuSchema } from './process.js';
 
 export const dataSourceTypeSchema = z.enum(['REST_API','PUBLIC_PORTAL','SERVICE','MANUAL']);
 export const dataSourceStatusSchema = z.enum(['ACTIVE','INACTIVE','ERROR']);
@@ -29,7 +30,7 @@ export const dataSourceSchema = z.object({
 });
 export const sourceSecretSchema = z.object({ secretType: z.string().min(2).max(80), value: z.string().min(1).max(10000) });
 export const publicationSchema = z.object({
-  npu: z.string().min(10), externalId: z.string().optional(), tribunal: z.string().optional(), judgingBody: z.string().optional(),
+  npu: cnjNpuSchema, externalId: z.string().optional(), tribunal: z.string().optional(), judgingBody: z.string().optional(),
   actType: z.string().min(2), availableAt: z.string().datetime().optional(), publishedAt: z.string().datetime().optional(), title: z.string().optional(), content: z.string().min(1), sourceUrl: z.string().url().optional(),
   parties: z.array(z.object({ pole: z.string().optional(), name: z.string().min(1), documentMasked: z.string().optional() })).default([]),
   lawyers: z.array(z.object({ name: z.string().min(1), oabNumber: z.string().optional(), oabState: z.string().optional() })).default([]),

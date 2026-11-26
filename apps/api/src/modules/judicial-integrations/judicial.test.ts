@@ -1,8 +1,8 @@
-import { describe, expect, it, afterEach } from 'vitest';
+import { describe, expect, it, afterEach, vi } from 'vitest';
 import { STATE_COURTS } from './tribunals.js';
 import { JUDICIAL_SOURCES } from './catalog.js';
 import { assertDataJudLegalGate, canActivateJudicialSource, requireReadyConnection } from './policy.js';
-import { djenFilterSchema, parseDjenPage, normalizeDjenItem, fetchDjenPage, searchTjdft, searchStjCatalog, searchAuthorizedDataJud, validCnjNumber } from './adapters.js';
+import { djenFilterSchema, parseDjenPage, normalizeDjenItem, fetchDjenPage, searchTjdft, searchStjCatalog, searchAuthorizedDataJud } from './adapters.js';
 import { requestJudicialJson } from './http.js';
 
 const json = (body:unknown, status=200, extra:Record<string,string>={}) => new Response(JSON.stringify(body), {status,headers:{'content-type':'application/json',...extra}});
@@ -30,7 +30,6 @@ describe('INT JUD: catalogo e politica',()=>{
 describe('INT JUD: DJEN',()=>{
   const mapping={itemsPath:'items' as const,totalPath:'totalPages' as const};
   const item={hash:'hash-0001',numeroProcesso:'1051528-57.2024.8.26.0053',texto:'Publicação para teste',siglaTribunal:'TJSP',dataDisponibilizacao:'2026-11-06'};
-  it('valida digito verificador CNJ sem coagir o identificador numerico',()=>{expect(validCnjNumber('10515285720248260053')).toBe(true);expect(validCnjNumber('10515285620248260053')).toBe(false);});
   it('preserva OAB alfanumerica e UF para evitar colisao',()=>{const parsed=djenFilterSchema.parse({from:'2026-11-05',to:'2026-11-06',oabNumber:'12345-A',oabState:'SP'});expect(parsed.oabNumber).toBe('12345-A');expect(()=>djenFilterSchema.parse({from:'2026-11-05',to:'2026-11-06',oabNumber:'12345-A'})).toThrow();});
   it('nao aceita uma data civil inexistente',()=>expect(()=>djenFilterSchema.parse({from:'2026-02-30',to:'2026-03-01'})).toThrow());
   it('normaliza uma publicacao com NPU e preserva data civil literal',()=>{const out=normalizeDjenItem(item);expect(out.processNumber).toBe('10515285720248260053');expect(out.availableOn).toBe('2026-11-06');expect(out.externalId).toBe('hash-0001');});
@@ -44,4 +43,56 @@ describe('INT JUD: jurisprudencia e DataJud',()=>{
   it('TJDFT faz POST documentado e valida envelope',async()=>{let body:any;const r=await searchTjdft({query:'dano moral',pagina:0,tamanho:10},async(url,init)=>{expect(String(url)).toBe('https://jurisdf.tjdft.jus.br/api/v1/pesquisa');body=JSON.parse(String(init?.body));return json({hits:1,registros:[{uuid:'u-1',processo:'0001',ementa:'Teste'}]});});expect(body).toEqual({query:'dano moral',pagina:0,tamanho:10});expect(r.registros).toHaveLength(1);});
   it('STJ rejeita CKAN success false mesmo quando HTTP 200',async()=>await expect(searchStjCatalog({q:'acordaos',rows:5},async()=>json({success:false,error:{}}))).rejects.toThrow('STJ_CKAN_UNSUCCESSFUL'));
   it('DataJud exige alias oficialmente documentado e confere NPU retornado',async()=>{const r=await searchAuthorizedDataJud('1051528-57.2024.8.26.0053','key-test',async(_u,init)=>{expect(new Headers(init?.headers).get('authorization')).toBe('APIKey key-test');return json({hits:{hits:[{_source:{numeroProcesso:'10515285720248260053'}},{_source:{numeroProcesso:'99999999999999999999'}}]}});});expect(r.records).toHaveLength(1);expect(r.alias).toBe('api_publica_tjsp');});
+});
+
+describe('INT JUD: ingressos diretos', () => {
+  const mapping = { itemsPath: 'items' as const, totalPath: 'totalPages' as const };
+  const filters = { from: '2028-02-29', to: '2028-03-01', pageSize: 20 };
+  const item = { hash: 'civil-date', numeroProcesso: '1051528-57.2024.8.26.0053', texto: 'Publicação' };
+
+  it.each(['10515285620248260053', '1051528-56.2024.8.26.0053', 'X10515285720248260053'])('rejeita o filtro DJEN %s antes de consultar o provedor', async npu => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => json({ items: [], totalPages: 0 }));
+    expect(djenFilterSchema.safeParse({ ...filters, npu }).success).toBe(false);
+    await expect(fetchDjenPage({ ...filters, npu }, 1, mapping, fetchImpl)).rejects.toThrow();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each(['1051528-57.2024.8.26.0053', '10515285720248260053'])('envia o filtro DJEN válido %s como 20 dígitos', async npu => {
+    const parsed = djenFilterSchema.parse({ ...filters, npu });
+    expect(parsed.npu).toBe('10515285720248260053');
+    const fetchImpl = vi.fn<typeof fetch>(async () => json({ items: [], totalPages: 0 }));
+    await fetchDjenPage({ ...filters, npu }, 1, mapping, fetchImpl);
+    expect(new URL(String(fetchImpl.mock.calls[0]?.[0])).searchParams.get('numeroProcesso')).toBe('10515285720248260053');
+  });
+
+  it.each(['10515285620248260053', '1051528-56.2024.8.26.0053', 'X10515285720248260053'])('rejeita a consulta DataJud autorizada para o NPU inválido %s', async npu => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => json({ hits: { hits: [] } }));
+    await expect(searchAuthorizedDataJud(npu, 'key-test', fetchImpl)).rejects.toThrow('INVALID_NPU');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('descarta um NPU malformado no retorno do DJEN', () => {
+    expect(normalizeDjenItem({ ...item, numeroProcesso: 'X10515285720248260053' }).processNumber).toBe('');
+  });
+
+  it('ignora um hit DataJud malformado mesmo que contenha os dígitos consultados', async () => {
+    const response = { hits: { hits: [{ _source: { numeroProcesso: 'X10515285720248260053' } }] } };
+    const result = await searchAuthorizedDataJud(item.numeroProcesso, 'key-test', async () => json(response));
+    expect(result.found).toBe(false);
+  });
+
+  it.each([
+    ['2028-02-29', '2028-02-29'],
+    ['2028-02-29T23:55:00-03:00', '2028-02-29'],
+    ['2028-02-29T23:55:00-0300', '2028-02-29'],
+    ['2028-02-29T23:55:00+99:99', null],
+    ['2028-02-29T23:55:00+24:00', null],
+    ['2028-02-29T23:55:00-03:60', null],
+    ['2026-02-29', null],
+    ['2028-02-30T12:00:00Z', null],
+    ['2028-02-29Tgarbage', null],
+    ['29/02/2028', null]
+  ])('normaliza a data civil DJEN %s para %s', (date, expected) => {
+    expect(normalizeDjenItem({ ...item, dataDisponibilizacao: date }).availableOn).toBe(expected);
+  });
 });

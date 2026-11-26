@@ -42,13 +42,13 @@ const display=(d:string|null|undefined)=>d?d.slice(0,10).split('-').reverse().jo
 const labels:Record<string,string>={CIVIL:'Cível',BUSINESS:'Empresarial',CRIMINAL:'Penal',LABOR:'Trabalhista',SOCIAL_SECURITY_ADMIN:'Previdenciário administrativo',INSOLVENCY:'Recuperação e falência',
   PROCESSUAL:'Processual',MATERIAL:'Material',ADMINISTRATIVE:'Administrativo',
   HARD_D5:'D-5',HARD_D3:'D-3',HARD_D1:'D-1',INTERNAL_DUE:'Prazo interno',
-  PENDING_REVIEW:'Aguardando revisão',APPROVED:'Aprovado',CANCELLED:'Cancelado'};
+  NEEDS_REVIEW:'Recalcular após alteração de calendário',PENDING_REVIEW:'Aguardando revisão',APPROVED:'Aprovado',CANCELLED:'Cancelado'};
 const explain:Record<string,string>={LEGAL_REVIEW_MANDATORY:'Conferência jurídica humana obrigatória.',TRIGGER_AND_INTIMATION_MUST_BE_VERIFIED:'Confira a validade e o marco de ciência/intimação.',
   VERIFY_LOCAL_RECESS_EXCEPTIONS:'Verifique exceções ao recesso ou suspensões no tribunal.',MATERIAL_PERIOD_REQUIRES_INDIVIDUAL_REVIEW:'Natureza material exige análise do caso concreto.',
   COURT_AND_STATE_SCOPE_INCOMPLETE:'Tribunal/UF incompletos.',MUNICIPAL_CALENDAR_SCOPE_NOT_VERIFIED:'Informe a cidade do foro e valide os feriados municipais antes de aprovar o prazo.',DOUBLE_TIME_REQUIRES_DOCUMENTED_ELIGIBILITY:'Prazo em dobro depende de comprovação documental.',
   HEARING_TIME_AND_TIMEZONE_REQUIRE_REVIEW:'Confirme horário e fuso da audiência.',CUSTOM_RULE_NOT_APPROVED:'Regra customizada não aprovada.'};
-const errorText=(s:string)=>({CALENDAR_NOT_VERIFIED:'Valide o calendário do tribunal para os anos aplicáveis antes de aprovar.',
-  STALE_CALCULATION:'O calendário/regra mudou; cancele este rascunho e gere um novo cálculo.',ARTICLE_229_EXCLUDES_ELECTRONIC_CASES:'Art. 229 §2º CPC: sem prazo em dobro por procuradores distintos em autos eletrônicos.',
+const errorText=(s:string)=>({CALENDAR_BUSY:'O calendário está ocupado por outra operação. Aguarde e tente novamente.',CALENDAR_NOT_VERIFIED:'Valide a cobertura do calendário do tribunal e município para todos os anos da contagem.',
+  STALE_CALCULATION:'O cálculo mudou. Confira a cobertura do calendário e use Recalcular antes da revisão.',ARTICLE_229_EXCLUDES_ELECTRONIC_CASES:'Art. 229 §2º CPC: sem prazo em dobro por procuradores distintos em autos eletrônicos.',
   DIFFERENT_REVIEWER_REQUIRED:'A revisão precisa ser realizada por outro usuário autorizado.',RULE_NOT_APPROVED:'Uma regra customizada precisa da aprovação do gestor.',
   DOUBLE_NOT_APPLICABLE_TO_THIS_RULE:'Prazo em dobro não permitido automaticamente para esta regra.',
   NATURE_MISMATCH_RULE:'A natureza informada não corresponde à regra. Selecione uma regra adequada ou cadastre uma versão específica.',
@@ -59,12 +59,12 @@ const encodeBody=(v:unknown)=>JSON.stringify(v);
 async function jsonRequest(path:string,method='GET',body?:unknown){
   const response=await apiFetch(path,{method,...(body?{body:encodeBody(body)}:{})});
   const data=await response.json().catch(()=>({error:'FALHA_DE_COMUNICACAO'}));
-  if(!response.ok)throw new Error(errorText(data.error??'ERRO_NA_REQUISICAO'));
+  if(!response.ok)throw new Error(errorText(data.message==='CALENDAR_BUSY'?'CALENDAR_BUSY':data.error??'ERRO_NA_REQUISICAO'));
   return data;
 }
 export function DeadlinesPage(){const fb=useFeedback();
  const {has}=useAuth();const [tab,setTab]=useState<'calculate'|'cases'|'rules'|'alerts'>('calculate');
- const [rules,setRules]=useState<Rule[]>([]);const [processes,setProcesses]=useState<Process[]>([]);const [cases,setCases]=useState<Deadline[]>([]);
+ const [rules,setRules]=useState<Rule[]>([]);const [processes,setProcesses]=useState<Process[]>([]);const [caseStatus,setCaseStatus]=useState('');const [cases,setCases]=useState<Deadline[]>([]);
  const [alerts,setAlerts]=useState<Alert[]>([]);const [form,setForm]=useState<Form>(defaultForm);const [preview,setPreview]=useState<Preview|null>(null);
  const [holidayYear,setHolidayYear]=useState(new Date().getFullYear());
  const [holidays,setHolidays]=useState<Holiday[]>([]);
@@ -88,7 +88,7 @@ export function DeadlinesPage(){const fb=useFeedback();
  const selected=useMemo(()=>rules.find(r=>r.code===form.ruleCode&&r.approved)||rules.find(r=>r.code===form.ruleCode),[rules,form.ruleCode]);
  const reload=useCallback(async()=>{
    const requests=[
-     jsonRequest('/deadlines/rules'),jsonRequest('/deadlines'),jsonRequest('/deadlines/alerts'),
+     jsonRequest('/deadlines/rules'),jsonRequest('/deadlines'+(caseStatus?'?status='+caseStatus:'')),jsonRequest('/deadlines/alerts'),
      has('process.read')?jsonRequest('/processes'):Promise.resolve([]),
      jsonRequest('/deadlines/holidays?year='+holidayYear),
      jsonRequest('/deadlines/suspensions?year='+suspensionYear),
@@ -100,7 +100,7 @@ export function DeadlinesPage(){const fb=useFeedback();
    setHolidays(h.items??[]);
    setSuspensions(susp.items??[]);
    setCalendarCoverages(calendar.items??[]);
- },[has,holidayYear,suspensionYear]);
+ },[has,holidayYear,suspensionYear,caseStatus]);
  useEffect(()=>{void reload().catch(e=>setError(e instanceof Error?e.message:'Não foi possível carregar os prazos.'));},[reload]);
  useEffect(()=>{
    let active=true;
@@ -121,6 +121,8 @@ export function DeadlinesPage(){const fb=useFeedback();
  async function perform(task:()=>Promise<unknown>,success:string){setBusy(true);setError('');setNotice('');try{await task();setNotice(success);await reload();}catch(e){setError(e instanceof Error?e.message:'Falha na operação.');}finally{setBusy(false);}}
  const calculate=(e:FormEvent)=>{e.preventDefault();void perform(async()=>{const out=await jsonRequest('/deadlines/preview','POST',payload());setPreview(out.preview);},'Prévia gerada. Confira todos os avisos antes de salvar.');};
  const store=()=>void perform(async()=>{await jsonRequest('/deadlines','POST',payload());setTab('cases');setPreview(null);},'Rascunho salvo. Outra pessoa com permissão de gestão deve aprovar.');
+ const recalculate=(item:Deadline)=>void perform(()=>jsonRequest(`/deadlines/${item.id}/recalculate`,'POST'),
+   'Recálculo registrado. Outra pessoa deve revisar as datas antes da retomada dos alertas.');
  const approve=async(item:Deadline)=>{const text=(await fb.prompt({title:`Validação jurídica — ${item.ruleCode}. Informe a evidência revisada (mínimo 12 caracteres).`,input:{label:'Texto',required:true}}));if(!text)return;void perform(()=>jsonRequest(`/deadlines/${item.id}/approve`,'POST',{reviewNotes:text}), 'Prazo validado; alertas internos registrados.');};
  const cancel=async(item:Deadline)=>{const text=(await fb.prompt({title:'Motivo do cancelamento (mínimo 12 caracteres):',input:{label:'Texto',required:true}}));if(!text)return;void perform(()=>jsonRequest(`/deadlines/${item.id}/cancel`,'POST',{reason:text}), 'Prazo cancelado; histórico preservado.');};
  const approveRule=async(rule:Rule)=>{if(!rule.id||!(await fb.confirm({title:`Homologar versão ${rule.version} de ${rule.code}?`,tone:'danger'})))return;void perform(()=>jsonRequest(`/deadlines/rules/${rule.id}/approve`,'POST'), 'Regra aprovada para uso no escritório.');};
@@ -195,7 +197,7 @@ export function DeadlinesPage(){const fb=useFeedback();
    {selected?.countMode==='FIXED_EVENT'&&<><label>Data e horário do ato *<input type="datetime-local" required value={form.fixedDueAt} onChange={e=>update('fixedDueAt',e.target.value)}/></label><label>Fuso do horário<select value={form.fixedOffset} onChange={e=>update('fixedOffset',e.target.value)}><option value="-03:00">Brasília (UTC-03)</option><option value="-04:00">Manaus/Cuiabá (UTC-04)</option><option value="-05:00">Rio Branco (UTC-05)</option><option value="+00:00">UTC</option></select></label></>}
    <div className="actions span-full"><button type="submit" className="primary" disabled={busy}>Calcular prévia</button>{preview&&has('calendar.write')&&<button className="ghost" type="button" disabled={busy} onClick={store}>Salvar para revisão</button>}</div>
   </form></section><section className="panel deadline-preview"><div className="panel-head"><h2>Prévia e pontos de atenção</h2></div>{!preview?<div className="deadline-empty">Escolha a regra, confirme o início da contagem e clique em <strong>Calcular prévia</strong>.</div>:<><span className="deadline-pending">{preview.state==='PENDING_REVIEW'?'Aguardando validação jurídica':preview.state}</span><div className="deadline-dates"><div><small>Prazo fatal calculado</small><strong>{display(preview.dueDate)}</strong></div><div><small>Prazo interno</small><strong>{display(preview.internalDate)}</strong></div></div><h3>Alertas planejados</h3><div className="deadline-alert-chips">{preview.alertDates.map(x=><span key={x.kind}>{labels[x.kind]??x.kind}: <strong>{display(x.on)}</strong></span>)}</div><h3>Atenções</h3><ul className="deadline-warnings">{preview.warnings.map(w=><li key={w}>{w.startsWith('CALENDAR_COVERAGE_NOT_VERIFIED')?`Calendário local ainda não validado para ${w.split(':')[1]}.`:explain[w]??w}</li>)}</ul><p className="muted">Calendário: <strong>{preview.calendarCoverage==='VERIFIED'?'verificado pelo escritório':'pendente de verificação'}</strong>. Mesmo após a verificação, uma segunda pessoa deve validar o cálculo.</p></>}</section></div>}
-  {tab==='cases'&&<section className="panel"><div className="panel-head"><div><h2>Prazos cadastrados</h2><p>O prazo só entra na agenda e nos alertas após aprovação.</p></div><button className="ghost" onClick={()=>void reload()}>Atualizar</button></div>{!cases.length?<p className="muted">Ainda não há prazos cadastrados.</p>:<div className="table-wrap"><table><thead><tr><th>Regra / Processo</th><th>Fatal</th><th>Interno</th><th>Status</th><th>Ações</th></tr></thead><tbody>{cases.map(item=><tr key={item.id}><td><strong>{item.ruleCode}</strong><br/>{item.process?<Link to={`/processes/${item.process.id}`}>{item.process.npu}</Link>:<small>Sem processo</small>}</td><td>{display(item.legalDueOn)}</td><td>{display(item.internalDueOn)}</td><td><span className={`deadline-status deadline-${item.status.toLowerCase()}`}>{labels[item.status]??item.status}</span></td><td className="actions">{item.status==='PENDING_REVIEW'&&has('calendar.manage')&&<button className="ghost" disabled={busy} onClick={()=>approve(item)}>Revisar</button>}{item.status!=='CANCELLED'&&has('calendar.manage')&&<button className="ghost" disabled={busy} onClick={()=>cancel(item)}>Cancelar</button>}</td></tr>)}</tbody></table></div>}</section>}
+  {tab==='cases'&&<section className="panel"><div className="panel-head"><div><h2>Prazos cadastrados</h2><p>Após uma alteração de calendário, confira a cobertura, recalcule e solicite nova aprovação.</p><label>Fila de prazos<select value={caseStatus} onChange={e=>setCaseStatus(e.target.value)}><option value="">Todos os prazos</option><option value="NEEDS_REVIEW">Impactados pelo calendário</option><option value="PENDING_REVIEW">Aguardando revisão</option></select></label></div><button className="ghost" onClick={()=>void reload()}>Atualizar</button></div>{!cases.length?<p className="muted">Nenhum prazo nesta fila.</p>:<div className="table-wrap"><table><thead><tr><th>Regra / Processo</th><th>Fatal</th><th>Interno</th><th>Status</th><th>Ações</th></tr></thead><tbody>{cases.map(item=><tr key={item.id}><td><strong>{item.ruleCode}</strong><br/>{item.process?<Link to={`/processes/${item.process.id}`}>{item.process.npu}</Link>:<small>Sem processo</small>}</td><td>{display(item.legalDueOn)}</td><td>{display(item.internalDueOn)}</td><td><span className={`deadline-status deadline-${item.status.toLowerCase()}`}>{labels[item.status]??item.status}</span></td><td className="actions">{['NEEDS_REVIEW','PENDING_REVIEW'].includes(item.status)&&has('calendar.write')&&<button className="ghost" disabled={busy} onClick={()=>recalculate(item)}>Recalcular</button>}{item.status==='PENDING_REVIEW'&&has('calendar.manage')&&<button className="ghost" disabled={busy} onClick={()=>approve(item)}>Revisar</button>}{item.status!=='CANCELLED'&&has('calendar.manage')&&<button className="ghost" disabled={busy} onClick={()=>cancel(item)}>Cancelar</button>}</td></tr>)}</tbody></table></div>}</section>}
   {tab==='rules'&&<><section className="panel"><div className="panel-head"><div><h2>Regras de contagem</h2><p>Modelos legais e regras internas customizadas, com versões e aprovação.</p></div>{has('calendar.manage')&&<button className="primary" onClick={()=>setNewRule(v=>!v)}>{newRule?'Fechar':'Criar regra'}</button>}</div>{newRule&&<form className="entity-form" onSubmit={e=>{e.preventDefault();void perform(()=>jsonRequest('/deadlines/rules','POST',ruleForm),'Versão da regra criada. Ela precisa ser aprovada antes de uso.');setNewRule(false);}}>
     {([['code','Código (letras e underscore)'],['label','Título'],['trigger','Evento que inicia o prazo'],['sourceUrl','URL da fonte legal'],['caveat','Exceções / observações']] as const).map(([key,label])=><label key={key} className="span-full">{label}<input required value={ruleForm[key]} onChange={e=>setRuleForm(v=>({...v,[key]:key==='code'?e.target.value.toUpperCase():e.target.value}))}/></label>)}
     <label>Ramo<select value={ruleForm.branch} onChange={e=>setRuleForm(v=>({...v,branch:e.target.value}))}>{['CIVIL','BUSINESS','CRIMINAL','LABOR','SOCIAL_SECURITY_ADMIN','INSOLVENCY'].map(k=><option value={k} key={k}>{labels[k]}</option>)}</select></label><label>Natureza<select value={ruleForm.nature} onChange={e=>setRuleForm(v=>({...v,nature:e.target.value}))}>{['PROCESSUAL','MATERIAL','ADMINISTRATIVE'].map(k=><option key={k} value={k}>{labels[k]}</option>)}</select></label>

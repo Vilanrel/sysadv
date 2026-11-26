@@ -39,7 +39,12 @@ import { env } from './config/env.js';
 import { deadlineRoutes } from './modules/deadlines/deadlines.routes.js';
 import { invalidateOrganizationDashboard } from './modules/dashboard/file-cache.js';
 export async function buildApp() {
-  const app = Fastify({ logger: { redact: ['req.headers.authorization','req.headers.cookie','body.password','body.refreshToken','req.body.apiKey','body.apiKey'] }, genReqId: req => (req.headers['x-request-id'] as string | undefined) ?? randomUUID() });
+  const sensitiveFields = ['password', 'currentPassword', 'refreshToken', 'apiKey', 'code', 'currentCode',
+    'challengeToken', 'recoveryCode', 'recoveryCodes', 'setupKey', 'mfaSecretEncrypted',
+    'mfaPendingSecret', 'mfaRecoveryHashes', 'mfaChallengeHash'];
+  const app = Fastify({ logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
+    ...sensitiveFields.flatMap(field => [`req.body.${field}`, `body.${field}`])] },
+    genReqId: req => (req.headers['x-request-id'] as string | undefined) ?? randomUUID() });
   await registerSecurity(app); await registerOpenApi(app); registerErrors(app);
   app.addHook('onSend', async (req, reply, payload) => { reply.header('x-request-id', req.id); return payload; });
   // Invalida as visoes precalculadas apos mutacoes bem-sucedidas;

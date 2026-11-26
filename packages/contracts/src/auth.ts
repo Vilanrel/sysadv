@@ -6,3 +6,11 @@ export const updateUserSchema = z.object({ name: z.string().min(2).optional(), e
 export const userStatusActionSchema = z.object({ reason: z.string().min(3).max(500) });
 export type LoginInput = z.infer<typeof loginSchema>;
 export type AuthContext = { userId: string; organizationId: string; roleCodes: string[]; permissionCodes: string[] };
+
+export const mfaChallengeSchema = z.object({
+  challengeToken: z.string().min(1),
+  stage: z.enum(['verify', 'enroll']),
+  setupKey: z.string().optional(),
+});
+export type MfaChallenge = z.infer<typeof mfaChallengeSchema>;
+export const mfaProofSchema = z.object({ challengeToken: z.string().min(1).max(4096), code: z.string().trim().min(6).max(32) });

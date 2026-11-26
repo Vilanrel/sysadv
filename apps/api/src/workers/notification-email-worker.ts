@@ -1,3 +1,4 @@
+import {withDeadlineCalendar} from '../modules/deadlines/calendar-coverage-validity.js';
 import {prisma} from '../db/prisma.js';
 import {env} from '../config/env.js';
 import {sendGenericEmail} from '../modules/notifications/email-provider.js';
@@ -38,27 +39,34 @@ export async function processNotificationEmailBatch(limit=10):Promise<{processed
       where:{id:item.id,organizationId:item.organizationId,recipientId:item.recipientId},
       select:{notification:{select:{sourceType:true,sourceId:true}}},
     });
-    if(original?.notification.sourceType==='DEADLINE_ALERT'){
-      const stillDue=await prisma.deadlineAlert.findFirst({
-        where:{id:original.notification.sourceId,organizationId:item.organizationId,
-          acknowledgedAt:null,deadline:{status:'APPROVED'}},
-        select:{id:true},
-      });
-      if(!stillDue){
-        await prisma.notificationEmailDelivery.update({
-          where:{id:item.id},data:{status:'CANCELLED',lastError:'DEADLINE_ALREADY_ACKNOWLEDGED_OR_CANCELLED'},
-        });
-        continue;
-      }
-    }
     try{
-      const providerMessageId=await sendGenericEmail(recipient.email,item.id);
-      await prisma.notificationEmailDelivery.update({where:{id:item.id},data:{status:'SENT',sentAt:new Date(),providerMessageId,lastError:null}});
-      sent++;
+      const dispatch=async()=>{
+        const providerMessageId=await sendGenericEmail(recipient.email,item.id);
+        return {status:'SENT' as const,sentAt:new Date(),providerMessageId,lastError:null};
+      };
+      if(original?.notification.sourceType==='DEADLINE_ALERT'){
+        const delivered=await withDeadlineCalendar(item.organizationId,async tx=>{
+          const stillDue=await tx.deadlineAlert.findFirst({
+            where:{id:original.notification.sourceId,organizationId:item.organizationId,
+              acknowledgedAt:null,deadline:{status:'APPROVED'}},select:{id:true},
+          });
+          if(!stillDue){
+            await tx.notificationEmailDelivery.update({where:{id:item.id},data:{
+              status:'CANCELLED',lastError:'DEADLINE_ALREADY_ACKNOWLEDGED_OR_CANCELLED'}});
+            return false;
+          }
+          await tx.notificationEmailDelivery.update({where:{id:item.id},data:await dispatch()});
+          return true;
+        });
+        if(delivered)sent++;
+      }else{
+        await prisma.notificationEmailDelivery.update({where:{id:item.id},data:await dispatch()});
+        sent++;
+      }
     }catch(error){
       const message=error instanceof Error?error.message:'UNKNOWN_PROVIDER_ERROR';
       const retryDelayMs=Math.min(3600000,60000*Math.pow(2,Math.max(0,item.attempts-1)));
-      await prisma.notificationEmailDelivery.update({where:{id:item.id},data:{
+      await prisma.notificationEmailDelivery.updateMany({where:{id:item.id,status:'SENDING'},data:{
         status:'FAILED',nextAttemptAt:new Date(Date.now()+retryDelayMs),lastError:message.slice(0,100),
       }});
       failed++;

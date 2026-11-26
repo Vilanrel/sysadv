@@ -55,7 +55,7 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
   const requestInit: RequestInit = { ...init, headers, credentials: 'include' };
   const response = await fetch(`/api${path}`, requestInit);
 
-  if (response.status === 401 && path !== '/auth/refresh' && path !== '/auth/login') {
+  if (response.status === 401 && path !== '/auth/refresh' && path !== '/auth/login' && path !== '/auth/mfa/verify') {
     if (await refreshAccessToken()) {
       headers.set('Authorization', `Bearer ${accessToken}`);
       return fetch(`/api${path}`, { ...requestInit, headers });
