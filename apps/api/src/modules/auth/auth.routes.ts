@@ -4,6 +4,7 @@ import { AuthService } from './auth.service.js';
 import { authenticate } from '../../security/authenticate.js';
 import { prisma } from '../../db/prisma.js';
 import { requestPasswordReset, confirmPasswordReset } from './password-reset.js';
+import { hashPassword, verifyPassword } from './password.js';
 import { z } from 'zod';
 const service = new AuthService();
 const cookieName = 'sysadv_refresh';
@@ -82,8 +83,21 @@ export async function authRoutes(app: FastifyInstance) {
     try { await confirmPasswordReset(parsed.data.token, parsed.data.newPassword); return reply.code(204).send(); }
     catch { return reply.code(400).send({ error: 'INVALID_OR_EXPIRED_TOKEN' }); }
   });
+  app.post('/auth/password/change', { ...limited, preHandler: authenticate }, async (request, reply) => {
+    const parsed = z.object({ currentPassword: z.string().min(1), newPassword: z.string().min(12) }).safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: 'INVALID_INPUT' });
+    if (parsed.data.currentPassword === parsed.data.newPassword) return reply.code(400).send({ error: 'PASSWORD_UNCHANGED' });
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: request.auth!.userId }, select: { passwordHash: true } });
+    if (!(await verifyPassword(user.passwordHash, parsed.data.currentPassword))) return reply.code(403).send({ error: 'INVALID_CURRENT_PASSWORD' });
+    await prisma.$transaction([
+      prisma.user.update({ where: { id: request.auth!.userId }, data: { passwordHash: await hashPassword(parsed.data.newPassword), passwordChangeRequired: false } }),
+      // Revoga as outras sessoes; a atual continua valida.
+      prisma.session.updateMany({ where: { userId: request.auth!.userId, revokedAt: null, id: { not: request.auth!.sessionId } }, data: { revokedAt: new Date() } }),
+    ]);
+    return reply.code(204).send();
+  });
   app.get('/auth/me', { preHandler: authenticate }, async (request) => {
-    const a = request.auth!; const user = await prisma.user.findUniqueOrThrow({ where: { id: a.userId }, select: { id: true, name: true, email: true, organization: { select: { id: true, name: true } } } });
+    const a = request.auth!; const user = await prisma.user.findUniqueOrThrow({ where: { id: a.userId }, select: { id: true, name: true, email: true, passwordChangeRequired: true, mfaEnabled: true, mfaRequired: true, organization: { select: { id: true, name: true } } } });
     return { ...user, roleCodes: a.roleCodes, permissionCodes: a.permissionCodes };
   });
 }
