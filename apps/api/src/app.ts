@@ -43,7 +43,7 @@ export async function buildApp() {
   const sensitiveFields = ['password', 'currentPassword', 'refreshToken', 'apiKey', 'code', 'currentCode',
     'challengeToken', 'recoveryCode', 'recoveryCodes', 'setupKey', 'mfaSecretEncrypted',
     'mfaPendingSecret', 'mfaRecoveryHashes', 'mfaChallengeHash'];
-  const app: FastifyInstance = Fastify({ trustProxy: 1, logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
+  const app: FastifyInstance = Fastify({ trustProxy: true, logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
     ...sensitiveFields.flatMap(field => [`req.body.${field}`, `body.${field}`])] },
     genReqId: req => (req.headers['x-request-id'] as string | undefined) ?? randomUUID() });
   await registerSecurity(app);
