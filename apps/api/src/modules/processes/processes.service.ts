@@ -6,7 +6,7 @@ import { ProcessIntegrationService } from './process-integration.service.js';
 import { decideProcessCreateAction } from './process-create-policy.js';
 
 const date = (v?: string) => v ? new Date(v) : undefined;
-const LIST_SELECT = { id: true, npu: true, claimant: true, defendant: true, proceduralPhase: true, court: true, updatedAt: true } as const;
+const LIST_SELECT = { id: true, npu: true, claimant: true, defendant: true, proceduralPhase: true, court: true, updatedAt: true, tags: { select: { tag: { select: { id: true, name: true, color: true } } }, orderBy: { tag: { name: 'asc' as const } } } } as const;
 function searchFilter(q?: string) {
   const term = q?.trim().slice(0, 120);
   if (!term) return {};
@@ -22,8 +22,8 @@ export class ProcessesService {
    * Listagem enxuta: devolve só as colunas exibidas na tabela (antes vinham todas, incluindo observações),
    * com busca opcional por NPU, partes ou fase feita no banco.
    */
-  list(org: string, q?: string) {
-    return prisma.legalProcess.findMany({ where: { organizationId: org, deletedAt: null, ...searchFilter(q) }, select: LIST_SELECT, orderBy: { updatedAt: 'desc' }, take: 100 });
+  list(org: string, q?: string, tagId?: string) {
+    return prisma.legalProcess.findMany({ where: { organizationId: org, deletedAt: null, ...searchFilter(q), ...(tagId ? { tags: { some: { tagId, organizationId: org } } } : {}) }, select: LIST_SELECT, orderBy: { updatedAt: 'desc' }, take: 100 });
   }
   listDeleted(org: string, q?: string) {
     return prisma.legalProcess.findMany({ where: { organizationId: org, deletedAt: { not: null }, ...searchFilter(q) }, select: { ...LIST_SELECT, deletedAt: true, deletionReason: true }, orderBy: { deletedAt: 'desc' }, take: 100 });

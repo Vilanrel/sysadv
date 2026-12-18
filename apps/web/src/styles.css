@@ -778,7 +778,7 @@ td a { font-weight: 600; }
   .panel { box-shadow: none; break-inside: avoid; }
 }
 
-.error-boundary { min-height: 100dvh; display: grid; place-content: center; gap: 12px; text-align: center; padding: 24px; }
-.error-boundary h1 { margin: 0; font-size: 24px; }
-.error-boundary p { margin: 0; color: var(--text-2); max-width: 420px; }
-.error-boundary button { justify-self: center; }
+.tag-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tag-chip { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.tag-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.tag-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }

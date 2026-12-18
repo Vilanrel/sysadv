@@ -164,6 +164,23 @@ enum CrmStage {
   LOST
 }
 
+enum CrmTemperature {
+  HOT
+  WARM
+  COLD
+}
+
+enum CrmOrigin {
+  REFERRAL
+  WEBSITE
+  WHATSAPP
+  INSTAGRAM
+  GOOGLE
+  EVENT
+  EXISTING_CLIENT
+  OTHER
+}
+
 enum IntakeStatus {
   NEW
   IN_PROGRESS
@@ -198,6 +215,7 @@ enum TimeEntryStatus {
 }
 
 model Organization {
+  processTags ProcessTag[]
   legalAiSettings LegalAiSettings?
   legalCitationAttestations LegalCitationAttestation[]
   userOnboardingProgress UserOnboardingProgress[]
@@ -367,6 +385,7 @@ model Session {
 }
 
 model LegalProcess {
+  tags LegalProcessTag[]
   assetResearchRequests AssetResearchRequest[]
   diligences Diligence[]
   officeIntakes OfficeIntake[]
@@ -1411,6 +1430,8 @@ model CrmOpportunity {
   ownerId String?
   title String
   stage CrmStage @default(LEAD)
+  temperature CrmTemperature @default(WARM)
+  origin CrmOrigin @default(OTHER)
   estimatedCents Int @default(0)
   expectedCloseOn DateTime? @db.Date
   notes String? @db.Text
@@ -1426,6 +1447,8 @@ model CrmOpportunity {
   @@index([organizationId, stage, updatedAt])
   @@index([organizationId, clientId])
   @@index([organizationId, ownerId])
+  @@index([organizationId, temperature, updatedAt])
+  @@index([organizationId, origin, updatedAt])
 }
 
 model Diligence {
@@ -1616,4 +1639,33 @@ model LegalAiSettings {
   updatedAt DateTime @updatedAt
 
   organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
+}
+
+model ProcessTag {
+  id String @id @default(cuid())
+  organizationId String
+  name String
+  color String @default("#64748b")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields:[organizationId], references:[id], onDelete:Cascade)
+  processes LegalProcessTag[]
+
+  @@unique([organizationId, name])
+  @@index([organizationId, name])
+}
+
+model LegalProcessTag {
+  processId String
+  tagId String
+  organizationId String
+  createdAt DateTime @default(now())
+
+  process LegalProcess @relation(fields:[processId], references:[id], onDelete:Cascade)
+  tag ProcessTag @relation(fields:[tagId], references:[id], onDelete:Cascade)
+
+  @@id([processId, tagId])
+  @@index([organizationId, tagId])
+  @@index([tagId])
 }

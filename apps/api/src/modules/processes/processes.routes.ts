@@ -56,7 +56,7 @@ export async function processesRoutes(app: FastifyInstance) {
 
   app.get('/processes', {
     preHandler: [authenticate, requirePermission('process.read')]
-  }, (req: any) => service.list(req.auth.organizationId, req.query?.q ? String(req.query.q) : undefined));
+  }, (req: any) => service.list(req.auth.organizationId, req.query?.q ? String(req.query.q) : undefined, req.query?.tagId ? String(req.query.tagId).slice(0, 120) : undefined));
 
   app.get('/processes/:id/sources', { preHandler: [authenticate, requirePermission('process.read')] }, async (req: any, reply) => {
     try {

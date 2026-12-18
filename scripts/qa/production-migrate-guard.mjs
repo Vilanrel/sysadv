@@ -21,6 +21,7 @@ const expected=[
   '202611190010_citation_human_review',
   '202611190011_legal_ai_settings',
   '20261121140000_mfa',
+  '202612180001_crm_temperature_origin_process_tags',
 ];
 const allowed=new Set([baseline,...expected]);
 const mode=process.argv[2];

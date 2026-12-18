@@ -13,7 +13,9 @@ const expected = {
   'Session': ['id','mfaVerifiedAt','authVersion'],
   'OfficeIntake': ['id','organizationId'],
   'LegalAiSettings': ['organizationId','enabled','model','encryptedApiKey'],
-  'CrmOpportunity': ['id','organizationId'],
+  'CrmOpportunity': ['id','organizationId','temperature','origin'],
+  'ProcessTag': ['id','organizationId','name','color'],
+  'LegalProcessTag': ['processId','tagId','organizationId'],
   'CrmInteraction': ['id','organizationId'],
   'Diligence': ['id','organizationId','evidenceReference','completionNotes'],
   'WorkflowRule': ['id','organizationId'],
@@ -42,6 +44,7 @@ const releases = [
     '_legal_ai_settings',
   ][i]),
   '20261121140000_mfa',
+  '202612180001_crm_temperature_origin_process_tags',
 ];
 
 const prisma=new PrismaClient();
