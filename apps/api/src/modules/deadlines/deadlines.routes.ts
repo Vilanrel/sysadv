@@ -25,6 +25,7 @@ import {
   ruleCode,
   stateCode,
   deactivateHolidaySchema,
+  fromRecord,
   holidaySchema,
   prepare,
   previewSchema,

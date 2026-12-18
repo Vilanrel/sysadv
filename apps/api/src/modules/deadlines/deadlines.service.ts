@@ -152,7 +152,7 @@ function hashCalculation(
     )
     .digest('hex');
 }
-function fromRecord(x: any): LegalRule {
+export function fromRecord(x: any): LegalRule {
   return {
     code: x.code,
     version: x.version,
