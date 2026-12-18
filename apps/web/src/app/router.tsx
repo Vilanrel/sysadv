@@ -1,6 +1,7 @@
 import { lazy, type ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { LoginPage } from '../features/auth/LoginPage';
+import { ForgotPasswordPage, ResetPasswordPage } from '../features/auth/PasswordResetPages';
 import { ProtectedRoute } from '../layout/ProtectedRoute';
 import { AppShell } from '../layout/AppShell';
 
@@ -50,6 +51,8 @@ const AdministrationPage = page(() => import('../features/office/AdministrationP
 
 export const router = createBrowserRouter([
   { path:'/login', element:<LoginPage/> },
+  { path:'/forgot-password', element:<ForgotPasswordPage/> },
+  { path:'/reset-password', element:<ResetPasswordPage/> },
   { element:<ProtectedRoute/>, children:[{ element:<AppShell/>, children:[
     {index:true,element:<DashboardPage/>},
     {path:'processes',element:<ProcessesPage/>},
