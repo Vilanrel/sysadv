@@ -20,6 +20,8 @@ import {
   brToday,
   calculateStored,
   calendarChangeAuth,
+  deactivateHolidaySchema,
+  holidaySchema,
   prepare,
   previewSchema,
 } from './deadlines.service.js';

@@ -67,7 +67,7 @@ export const calendarChangeAuth = (req: any) => ({
   userId: req.auth.userId as string,
 });
 
-const holidaySchema = z
+export const holidaySchema = z
   .object({
     name: z.string().trim().min(4).max(160),
     date: dayString,
@@ -103,7 +103,9 @@ const holidaySchema = z
         message: 'INVALID_HOLIDAY_SCOPE',
       });
   });
-const deactivateHolidaySchema = z.object({ reason: z.string().trim().min(12).max(500) }).strict();
+export const deactivateHolidaySchema = z
+  .object({ reason: z.string().trim().min(12).max(500) })
+  .strict();
 
 const normalizeScope = (scope: { tribunalCode: string; state: string; city: string }) => ({
   tribunalCode: scope.tribunalCode.toUpperCase(),
