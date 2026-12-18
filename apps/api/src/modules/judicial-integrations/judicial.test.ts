@@ -96,3 +96,34 @@ describe('INT JUD: ingressos diretos', () => {
     expect(normalizeDjenItem({ ...item, dataDisponibilizacao: date }).availableOn).toBe(expected);
   });
 });
+
+describe('DJEN contrato real validado em 2026-12-18', () => {
+  const realItem = {
+    id: 123,
+    data_disponibilizacao: '2026-12-17',
+    siglaTribunal: 'TJSP',
+    tipoComunicacao: 'Intimação',
+    nomeOrgao: 'Vara Fictícia',
+    texto: '<p>Texto fictício de publicação.</p>',
+    numero_processo: '00033792520118260531',
+    link: 'https://example.invalid/publicacao',
+    hash: 'hash-ficticio-1',
+  };
+  it('normaliza os campos reais numero_processo e data_disponibilizacao', () => {
+    const out = normalizeDjenItem(realItem);
+    expect(out.processNumber).toBe('00033792520118260531');
+    expect(out.availableOn).toBe('2026-12-17');
+    expect(out.externalId).toBe('hash-ficticio-1');
+    expect(out.tribunal).toBe('TJSP');
+  });
+  it('lê o total do campo count e calcula as páginas', () => {
+    const page = parseDjenPage(
+      { status: 'success', message: 'Sucesso', count: 12, items: [realItem] },
+      1,
+      5,
+      { itemsPath: 'items', totalPath: 'count' },
+    );
+    expect(page.totalPages).toBe(3);
+    expect(page.items).toHaveLength(1);
+  });
+});
