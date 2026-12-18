@@ -58,7 +58,6 @@ export function LoginPage() {
         </div>
       </div>
     </section>
-    <img className="login-justice-side" src="/brand/justice-hero.webp" alt="" aria-hidden="true" />
     <section className="login-panel login-panel-ds" aria-label="Acesso ao sistema">
       <svg className="justice-watermark" aria-hidden="true" viewBox="0 0 240 260" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
@@ -85,7 +84,7 @@ export function LoginPage() {
           {errors.password?.message && <small className="form-error">{errors.password.message}</small>}
         </label>
         {error && <div className="alert" role="alert">{error}</div>}
-        <div className="login-actions login-actions-ds"><span>Solicite recuperação de acesso ao administrador.</span></div>
+        <div className="login-actions login-actions-ds"><a href="/forgot-password">Esqueci minha senha</a></div>
         <button className="primary login-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Entrando...' : 'Entrar'}</button>
         <p className="privacy">Acesso protegido. As atividades podem ser registradas para segurança e auditoria.</p>
       </form>}
