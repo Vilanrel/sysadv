@@ -16,7 +16,7 @@ const previous=[
   '202611190009_diligence_evidence','202611190010_citation_human_review',
   '202611190011_legal_ai_settings',
 ];
-const approved=[...previous,'20261121140000_mfa','202612180001_crm_temperature_origin_process_tags','202612180002_document_blob_storage'];
+const approved=[...previous,'20261121140000_mfa','202612180001_crm_temperature_origin_process_tags','202612180002_document_blob_storage','202612180003_rls_org_isolation'];
 const fail=code=>{throw new Error(code);};
 let db;
 

@@ -23,6 +23,7 @@ const expected=[
   '20261121140000_mfa',
   '202612180001_crm_temperature_origin_process_tags',
   '202612180002_document_blob_storage',
+  '202612180003_rls_org_isolation',
 ];
 const allowed=new Set([baseline,...expected]);
 const mode=process.argv[2];
