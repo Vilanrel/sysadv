@@ -23,12 +23,12 @@ export function DocumentsPage() {
           <table>
             <thead>
               <tr>
-                <th>Documento</th>
-                <th>Tipo</th>
-                <th>Processo</th>
-                <th>Tamanho</th>
-                <th>Data</th>
-                <th></th>
+                <th scope="col">Documento</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Processo</th>
+                <th scope="col">Tamanho</th>
+                <th scope="col">Data</th>
+                <th scope="col"></th>
               </tr>
             </thead>
             <tbody>

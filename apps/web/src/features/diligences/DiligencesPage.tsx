@@ -166,12 +166,12 @@ export function DiligencesPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Descrição</th>
-                  <th>Processo</th>
-                  <th>Correspondente</th>
-                  <th>Situação</th>
-                  <th>Custo previsto</th>
-                  <th>Ações</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Processo</th>
+                  <th scope="col">Correspondente</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Custo previsto</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>

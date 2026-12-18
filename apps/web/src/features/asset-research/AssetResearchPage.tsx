@@ -117,11 +117,11 @@ export function AssetResearchPage() {
           <table>
             <thead>
               <tr>
-                <th>Assunto</th>
-                <th>Processo</th>
-                <th>Pessoa</th>
-                <th>Status</th>
-                <th>Ações</th>
+                <th scope="col">Assunto</th>
+                <th scope="col">Processo</th>
+                <th scope="col">Pessoa</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>

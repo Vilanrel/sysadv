@@ -435,13 +435,13 @@ export function DataSourcesPage() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
-                <th>NPU</th>
-                <th>Fonte</th>
-                <th>Tribunal</th>
-                <th>HTTP</th>
-                <th>Resultado</th>
-                <th>Tempo</th>
+                <th scope="col">Data</th>
+                <th scope="col">NPU</th>
+                <th scope="col">Fonte</th>
+                <th scope="col">Tribunal</th>
+                <th scope="col">HTTP</th>
+                <th scope="col">Resultado</th>
+                <th scope="col">Tempo</th>
               </tr>
             </thead>
             <tbody>

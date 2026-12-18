@@ -80,13 +80,13 @@ export function PublicationsPage() {
           <table>
             <thead>
               <tr>
-                <th>Publicação</th>
-                <th>NPU</th>
-                <th>Fonte</th>
-                <th>Tipo</th>
-                <th>Tribunal</th>
-                <th>Partes / Advogados</th>
-                <th>Ações</th>
+                <th scope="col">Publicação</th>
+                <th scope="col">NPU</th>
+                <th scope="col">Fonte</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Tribunal</th>
+                <th scope="col">Partes / Advogados</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>

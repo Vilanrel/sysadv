@@ -887,11 +887,11 @@ export function DeadlinesPage() {
               <table>
                 <thead>
                   <tr>
-                    <th>Regra / Processo</th>
-                    <th>Fatal</th>
-                    <th>Interno</th>
-                    <th>Status</th>
-                    <th>Ações</th>
+                    <th scope="col">Regra / Processo</th>
+                    <th scope="col">Fatal</th>
+                    <th scope="col">Interno</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
                   </tr>
                 </thead>
                 <tbody>

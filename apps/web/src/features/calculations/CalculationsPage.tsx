@@ -21,12 +21,12 @@ export function CalculationsPage() {
           <table>
             <thead>
               <tr>
-                <th>Processo</th>
-                <th>Partes</th>
-                <th>Status</th>
-                <th>Versão</th>
-                <th>Artefatos</th>
-                <th>Ação</th>
+                <th scope="col">Processo</th>
+                <th scope="col">Partes</th>
+                <th scope="col">Status</th>
+                <th scope="col">Versão</th>
+                <th scope="col">Artefatos</th>
+                <th scope="col">Ação</th>
               </tr>
             </thead>
             <tbody>

@@ -79,10 +79,10 @@ export function NotificationsPage() {
           <table>
             <thead>
               <tr>
-                <th>Mensagem</th>
-                <th>Data</th>
-                <th>Situação</th>
-                <th>Ação</th>
+                <th scope="col">Mensagem</th>
+                <th scope="col">Data</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Ação</th>
               </tr>
             </thead>
             <tbody>

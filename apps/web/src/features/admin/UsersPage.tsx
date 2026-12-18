@@ -205,14 +205,14 @@ export function UsersPage() {
           <table>
             <thead>
               <tr>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Status</th>
-                <th>Perfis</th>
-                <th>MFA</th>
-                <th>Último acesso</th>
-                <th>Sessões</th>
-                <th>Ações</th>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Status</th>
+                <th scope="col">Perfis</th>
+                <th scope="col">MFA</th>
+                <th scope="col">Último acesso</th>
+                <th scope="col">Sessões</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -318,12 +318,12 @@ export function UsersPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Criada</th>
-                  <th>Último uso</th>
-                  <th>Expira</th>
-                  <th>IP</th>
-                  <th>User Agent</th>
-                  <th>Status</th>
+                  <th scope="col">Criada</th>
+                  <th scope="col">Último uso</th>
+                  <th scope="col">Expira</th>
+                  <th scope="col">IP</th>
+                  <th scope="col">User Agent</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>

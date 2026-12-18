@@ -276,14 +276,14 @@ export function CrmPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Oportunidade</th>
-                  <th>Cliente</th>
-                  <th>Etapa</th>
-                  <th>Temperatura</th>
-                  <th>Origem</th>
-                  <th>Valor estimado</th>
-                  <th>Responsável</th>
-                  <th>Ações</th>
+                  <th scope="col">Oportunidade</th>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Etapa</th>
+                  <th scope="col">Temperatura</th>
+                  <th scope="col">Origem</th>
+                  <th scope="col">Valor estimado</th>
+                  <th scope="col">Responsável</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>
@@ -343,10 +343,10 @@ export function CrmPage() {
               <table>
                 <thead>
                   <tr>
-                    <th>Data</th>
-                    <th>Canal</th>
-                    <th>Resumo</th>
-                    <th>Autor</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Canal</th>
+                    <th scope="col">Resumo</th>
+                    <th scope="col">Autor</th>
                   </tr>
                 </thead>
                 <tbody>
