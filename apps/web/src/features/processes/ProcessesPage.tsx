@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { useDebouncedValue, referenceKeys } from '../../app/hooks';
 import { useFeedback } from '../../components/feedback';
 import { TableSkeleton } from '../../components/ui';
+import { ProcessTagsPanel, TagChips, useProcessTags, type ProcessTag } from './ProcessTags';
 
 type ProcessRow = {
   id: string;
@@ -14,6 +15,7 @@ type ProcessRow = {
   defendant?: string | null;
   proceduralPhase?: string | null;
   updatedAt: string;
+  tags?: Array<{ tag: ProcessTag }>;
 };
 type RefreshResult = { changedFields?: string[]; divergentFields?: string[] };
 
@@ -24,14 +26,23 @@ export function ProcessesPage() {
   const { toast, prompt } = useFeedback();
   const client = useQueryClient();
   const [showDeleted, setShowDeleted] = useState(false);
+  const [tagFilter, setTagFilter] = useState('');
+  const [tagsFor, setTagsFor] = useState<ProcessRow | null>(null);
+  const tagCatalog = useProcessTags();
   const [search, setSearch] = useState('');
   const term = useDebouncedValue(search.trim(), 300);
   const canSeeDeleted = has('user.manage');
 
   // Busca no servidor (NPU, partes e fase), com cache por termo e sem piscar a tabela entre buscas.
   const list = useQuery({
-    queryKey: ['processes', showDeleted ? 'deleted' : 'active', term],
-    queryFn: () => apiJson<ProcessRow[]>(`/processes${showDeleted ? '/deleted' : ''}${term ? `?q=${encodeURIComponent(term)}` : ''}`),
+    queryKey: ['processes', showDeleted ? 'deleted' : 'active', term, tagFilter],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      if (term) params.set('q', term);
+      if (tagFilter && !showDeleted) params.set('tagId', tagFilter);
+      const query = params.toString();
+      return apiJson<ProcessRow[]>(`/processes${showDeleted ? '/deleted' : ''}${query ? `?${query}` : ''}`);
+    },
     placeholderData: keepPreviousData,
   });
   const rows = list.data ?? [];
@@ -94,30 +105,34 @@ export function ProcessesPage() {
     <section className="panel" aria-label="Listagem de processos">
       <div className="listing-toolbar">
         <label className="listing-search" htmlFor="process-search"><span>Buscar na carteira</span><input id="process-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Número, parte ou fase processual"/></label>
+        {!showDeleted && <label>Etiqueta<select value={tagFilter} onChange={event => setTagFilter(event.target.value)}><option value="">Todas</option>{(tagCatalog.data ?? []).map(tag => <option key={tag.id} value={tag.id}>{tag.name}</option>)}</select></label>}
         <span className="listing-count" aria-live="polite">{list.isFetching && !list.isPending ? 'Atualizando… ' : ''}{rows.length} {rows.length === 1 ? 'processo' : 'processos'} {showDeleted ? 'excluídos' : 'na lista'}</span>
       </div>
       <div className="table-wrap"><table aria-label={showDeleted ? 'Processos excluídos' : 'Processos ativos'} aria-busy={list.isFetching}>
-        <thead><tr><th>NPU</th><th>Reclamante</th><th>Reclamado</th><th>Fase</th><th>Atualização</th><th>Ações</th></tr></thead>
+        <thead><tr><th>NPU</th><th>Reclamante</th><th>Reclamado</th><th>Fase</th><th>Etiquetas</th><th>Atualização</th><th>Ações</th></tr></thead>
         <tbody>{list.isPending
-          ? <TableSkeleton columns={6}/>
+          ? <TableSkeleton columns={7}/>
           : rows.length === 0
-          ? <tr><td className="empty" colSpan={6}>{term ? 'Nenhum processo corresponde à pesquisa.' : 'Nenhum processo encontrado.'}</td></tr>
+          ? <tr><td className="empty" colSpan={7}>{term ? 'Nenhum processo corresponde à pesquisa.' : 'Nenhum processo encontrado.'}</td></tr>
           : rows.map(process => <tr key={process.id}>
             <td data-label="NPU" className="cell-mono">{showDeleted ? process.npu : <Link to={`/processes/${process.id}`}>{process.npu}</Link>}</td>
             <td data-label="Reclamante">{process.claimant || '—'}</td>
             <td data-label="Reclamado">{process.defendant || '—'}</td>
             <td data-label="Fase"><span className="phase-label">{process.proceduralPhase || 'Pendente'}</span></td>
+            <td data-label="Etiquetas"><TagChips tags={process.tags}/></td>
             <td data-label="Atualização" className="cell-muted">{dateTime.format(new Date(process.updatedAt))}</td>
             <td data-label="Ações"><div className="row-actions">{showDeleted
               ? <button className="ghost" type="button" disabled={busyId === process.id} onClick={() => void restore(process)}>Restaurar</button>
               : <>
                 <Link className="ghost link-button" to={`/processes/${process.id}/edit`}>Alterar</Link>
+                {has('process.update') && <button className="ghost" type="button" onClick={() => setTagsFor(process)}>Etiquetas</button>}
                 <button className="ghost" type="button" disabled={busyId === process.id} onClick={() => void refresh(process)}>{busyId === process.id ? 'Consultando…' : 'Consultar API'}</button>
                 <button className="danger" type="button" disabled={busyId === process.id} onClick={() => void remove(process)}>Excluir</button>
               </>}</div></td>
           </tr>)}</tbody>
       </table></div>
       {rows.length >= 100 && <p className="muted compact-meta">Exibindo os 100 mais recentes. Refine a busca para encontrar outros processos.</p>}
+    {tagsFor && <ProcessTagsPanel processId={tagsFor.id} currentTagIds={(tagsFor.tags ?? []).map(item => item.tag.id)} onClose={() => setTagsFor(null)}/>}
     </section>
   </>;
 }

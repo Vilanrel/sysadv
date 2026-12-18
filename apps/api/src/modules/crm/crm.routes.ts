@@ -7,7 +7,7 @@ import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import { requireModule } from '../commercial/module-entitlements.js';
 import { auditMutation, dateOnly, officeError, pagination, validated } from '../office/office-policy.js';
-import { opportunityInput, opportunityPatch, stages, validateOpportunityTransition } from './crm-policy.js';
+import { opportunityInput, opportunityPatch, origins, stages, temperatures, validateOpportunityTransition } from './crm-policy.js';
 
 const relations={client:{select:{id:true,name:true}},owner:{select:{id:true,name:true}},intake:{select:{id:true,subject:true}}};
 async function checkRefs(organizationId:string, input:{clientId?:string|null;intakeId?:string|null;ownerId?:string|null}){
@@ -23,6 +23,10 @@ export async function crmRoutes(app:FastifyInstance){
   const where:Prisma.CrmOpportunityWhereInput={organizationId};
   const stage=String(req.query?.stage??'');
   if(stages.includes(stage as typeof stages[number]))where.stage=stage as typeof stages[number];
+  const temperature=String(req.query?.temperature??'');
+  if(temperatures.includes(temperature as typeof temperatures[number]))where.temperature=temperature as typeof temperatures[number];
+  const origin=String(req.query?.origin??'');
+  if(origins.includes(origin as typeof origins[number]))where.origin=origin as typeof origins[number];
   const q=String(req.query?.q??'').trim().slice(0,100);
   if(q)where.OR=[{title:{contains:q,mode:'insensitive'}},{client:{name:{contains:q,mode:'insensitive'}}}];
   const [items,total]=await Promise.all([
