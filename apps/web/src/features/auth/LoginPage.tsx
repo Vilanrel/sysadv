@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import type { MfaChallenge } from '@sysadv/contracts';
 import { MfaChallengeForm } from './MfaChallengeForm';
 import { useAuth } from './AuthProvider';
+import { APP_VERSION } from '../../app/version';
 
 const schema = z.object({
   email: z.string().email('Informe um e-mail válido'),
@@ -87,7 +88,7 @@ export function LoginPage() {
         <button className="primary login-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Entrando...' : 'Entrar'}</button>
         <p className="privacy">Acesso protegido. As atividades podem ser registradas para segurança e auditoria.</p>
       </form>}
-      <p className="login-copyright">DS Advocacia Especializada · SysADV</p>
+      <p className="login-copyright">DS Advocacia Especializada · SysADV {APP_VERSION} · Gestão Jurídica</p>
     </section>
   </main>;
 }

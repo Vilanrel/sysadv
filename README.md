@@ -1,6 +1,6 @@
 # SysADV - Gestao de escritorio de advocacia
 
-**Release vigente: 2026112101** (mascara `AAAAMMDDNN`, `NN` comeca em `01` em cada dia).
+**Release vigente: 2026121801** (mascara `AAAAMMDDNN`, `NN` comeca em `01` em cada dia).
 
 Base consolidada: SysADV v0.10.1-qa6, reportada como operacional no Windows do usuario.
 Esta entrega parte do commit `d2238e696f42a72f87547061afee76dcd0148f3a` e acrescenta validacao CNJ, preservacao das datas civis do DJEN, MFA e reavaliacao de prazos afetados por mudancas no calendario judicial. As demais implementacoes da base sao preservadas. O escopo e os limites estao em `docs/releases/2026112101.md`.
