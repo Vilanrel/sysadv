@@ -15,6 +15,13 @@ export async function authenticate(request: FastifyRequest, reply: FastifyReply)
     if (!session || payload.generation !== hashRefreshToken(session.refreshTokenHash) || session.userId !== payload.sub || session.user.organizationId !== payload.organizationId ||
       !sessionAllowed(session, session.user)) throw new Error('UNAUTHORIZED');
     const user = session.user;
+    // Troca de senha inicial obrigatoria: sessao so acessa as rotas de
+    // troca/identidade/logout ate trocar a senha provisoria.
+    if (user.passwordChangeRequired) {
+      const path = request.url.split('?')[0];
+      const allowed = ['/api/auth/password/change', '/api/auth/me', '/api/auth/logout', '/api/auth/mfa/status'];
+      if (!allowed.includes(path)) return reply.code(403).send({ error: 'PASSWORD_CHANGE_REQUIRED' });
+    }
     request.auth = { sessionId: session.id, userId: user.id, organizationId: user.organizationId, roleCodes: user.roles.map(r => r.role.code), permissionCodes: [...new Set(user.roles.flatMap(r => r.role.permissions.map(p => p.permission.code)))] };
   } catch { return reply.code(401).send({ error: 'UNAUTHORIZED' }); }
 }

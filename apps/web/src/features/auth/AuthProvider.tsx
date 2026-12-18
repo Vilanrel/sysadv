@@ -3,8 +3,8 @@ import { mfaChallengeSchema, type MfaChallenge } from '@sysadv/contracts';
 import { apiFetch, apiJson, authToken } from './api';
 import { queryClient } from '../../app/query-client';
 
-type User = { id: string; name: string; email: string; organization: { id: string; name: string }; roleCodes: string[]; permissionCodes: string[] };
-type Auth = { user: User | null; loading: boolean; login: (email: string, password: string) => Promise<MfaChallenge | undefined>; verifyMfa: (challengeToken: string, code: string) => Promise<{ recoveryCodes: string[]; usedRecoveryCode: boolean }>; logout: () => Promise<void>; has: (p: string) => boolean };
+type User = { id: string; name: string; email: string; passwordChangeRequired?: boolean; mfaEnabled?: boolean; mfaRequired?: boolean; organization: { id: string; name: string }; roleCodes: string[]; permissionCodes: string[] };
+type Auth = { user: User | null; loading: boolean; login: (email: string, password: string) => Promise<MfaChallenge | undefined>; verifyMfa: (challengeToken: string, code: string) => Promise<{ recoveryCodes: string[]; usedRecoveryCode: boolean }>; logout: () => Promise<void>; reload: () => Promise<void>; has: (p: string) => boolean };
 
 const Ctx = createContext<Auth | null>(null);
 
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const permissions = useMemo(() => new Set(user?.permissionCodes ?? []), [user]);
   const has = useCallback((p: string) => permissions.has(p), [permissions]);
 
-  const value = useMemo<Auth>(() => ({ user, loading, login, verifyMfa, logout, has }), [user, loading, login, verifyMfa, logout, has]);
+  const value = useMemo<Auth>(() => ({ user, loading, login, verifyMfa, logout, reload: load, has }), [user, loading, login, verifyMfa, logout, load, has]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
