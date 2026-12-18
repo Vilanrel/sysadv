@@ -9,6 +9,7 @@ import { dateOnly, dayString, validated } from '../office/office-policy.js';
 import { addCalendarDays, calculateDeadline, DeadlineRuleError, type CalendarInfo, type LegalRule, type PreviewInput } from './deadline-engine.js';
 import { DEFAULT_DEADLINE_RULES, getDefaultRule } from './deadline-presets.js';
 import {annotateCalendarCoverage,withDeadlineCalendar,findActiveHoliday,recordCalendarChange,recordHolidayCalendarChange} from './calendar-coverage-validity.js';
+import {forensicCalendarTribunals,importForensicCalendars} from './forensic-calendars.js';
 
 const courtCode = z.string().trim().min(2).max(24).transform(s=>s.toUpperCase());
 const stateCode = z.string().trim().length(2).transform(s=>s.toUpperCase());
@@ -229,6 +230,21 @@ export async function deadlineRoutes(app:FastifyInstance){
   });
   if(!item)return reply.code(409).send({error:'HOLIDAY_ALREADY_EXISTS'});
   return reply.code(201).send({id:item.id,active:item.active,date:data.date,scope:data.scope});
+ });
+ app.post('/deadlines/holidays/import-forensic',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
+  const parsed=z.object({
+   tribunals:z.array(z.enum(forensicCalendarTribunals as [string,...string[]])).max(20).optional(),
+   years:z.array(z.number().int().min(2026).max(2027)).max(4).optional(),
+  }).strict().safeParse(req.body??{});
+  if(!parsed.success)return reply.code(400).send({error:'INVALID_INPUT'});
+  try{
+   const result=await withDeadlineCalendar(req.auth.organizationId,async tx=>{
+    const imported=await importForensicCalendars(tx,calendarChangeAuth(req),parsed.data);
+    await audit(tx,req.auth,'DEADLINE_CALENDAR_IMPORTED','CourtHoliday','forensic-calendars',imported);
+    return imported;
+   });
+   return reply.code(201).send(result);
+  }catch(e){return apiError(reply,e);}
  });
  app.post('/deadlines/holidays/:id/deactivate',{preHandler:[authenticate,requirePermission('calendar.manage')]},async(req:any,reply)=>{
   const parsed=deactivateHolidaySchema.safeParse(req.body);

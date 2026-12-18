@@ -1,0 +1,3940 @@
+{
+ "_meta": {
+  "description": "Calendários forenses por tribunal (feriados, recesso, expediente suspenso e pontos facultativos) com fonte e base legal por linha.",
+  "source": "Projeto Rito (https://github.com/matheusmongarde/rito), migrações 013-017, licença MIT — Copyright (c) 2026 Matheus Bueno Mongarde e contribuidores do Rito. Dados redistribuídos com atribuição conforme a licença.",
+  "extractedAt": "2026-12-18",
+  "note": "Confira sempre no ato oficial do tribunal antes de aprovar prazos; ponto facultativo não suspende prazo por si só."
+ },
+ "entries": [
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Recesso judiciário 2025/2026",
+   "legalBasis": "Decreto Judiciário 1.050/2025, art. 2º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Recesso judiciário 2025/2026",
+   "legalBasis": "Decreto Judiciário 1.050/2025, art. 2º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Recesso judiciário 2025/2026",
+   "legalBasis": "Decreto Judiciário 1.050/2025, art. 2º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Recesso judiciário 2025/2026",
+   "legalBasis": "Decreto Judiciário 1.050/2025, art. 2º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Recesso judiciário 2025/2026",
+   "legalBasis": "Decreto Judiciário 1.050/2025, art. 2º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-02-12",
+   "kind": "expediente_suspenso",
+   "name": "Carnaval (ponto facultativo) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-02-13",
+   "kind": "expediente_suspenso",
+   "name": "Carnaval (ponto facultativo) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "feriado",
+   "name": "Quarta-feira de Cinzas",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "expediente_suspenso",
+   "name": "Endoenças - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Sexta-feira Santa",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (Tiradentes) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalhador",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-06-05",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (Corpus Christi) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-06-22",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (São João) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-06-23",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (São João) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-06-24",
+   "kind": "feriado",
+   "name": "São João",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-07-02",
+   "kind": "feriado",
+   "name": "Independência da Bahia",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-07-03",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (Independência da Bahia) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-08-10",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (Cursos Jurídicos e Dia do Magistrado) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-08-11",
+   "kind": "feriado",
+   "name": "Dia do Advogado",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "feriado",
+   "name": "Dia do Servidor Público (transferido de 28/10)",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia da Consciência Negra",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-12-07",
+   "kind": "expediente_suspenso",
+   "name": "Ponto facultativo (Dia da Justiça) - sem expediente forense; horas repostas depois",
+   "legalBasis": "Decreto Judiciário 1.050/2025, arts. 5º e 6º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjba",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "Decreto Judiciário 1.050/2025 (DJe 3.944, de 05/12/2025), art. 5º",
+   "sourceUrl": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-01",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-04",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-05",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 105/2025",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia Mundial do Trabalho",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-06-05",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 105/2025",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-06-29",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 48/2026",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-08-10",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 105/2025",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-08-11",
+   "kind": "feriado",
+   "name": "Feriado forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "art. 1º da Lei 6.802/1980",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "ponto_facultativo",
+   "name": "Dia do Servidor Público",
+   "legalBasis": "Lei 8.112/1990 e Portaria Conjunta 105/2025",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-11-01",
+   "kind": "feriado",
+   "name": "Feriado forense (Finados)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Feriado forense (Finados)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Lei 14.759/2023",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-07",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 105/2025",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Feriado forense (Dia da Justiça)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-20",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-21",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-22",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-23",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "feriado",
+   "name": "Véspera de Natal",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-26",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-27",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-28",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-29",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-30",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "feriado",
+   "name": "Véspera de Ano Novo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Portaria Conjunta 85/2026 (24/11/2026)",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-02",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-03",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-04",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-05",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-01-06",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-02-08",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-02-09",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-02-10",
+   "kind": "feriado",
+   "name": "Feriado forense (Carnaval e Quarta-Feira de Cinzas)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-03-24",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-03-25",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-03-26",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-03-27",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-03-28",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-05-01",
+   "kind": "feriado",
+   "name": "Dia Mundial do Trabalho",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-05-27",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-05-28",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 85/2026 (24/11/2026)",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-08-11",
+   "kind": "feriado",
+   "name": "Feriado forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-09-06",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 85/2026 (24/11/2026)",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-10-11",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": "Portaria Conjunta 85/2026 (24/11/2026)",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "art. 1º da Lei 6.802/1980",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-10-29",
+   "kind": "ponto_facultativo",
+   "name": "Dia do Servidor Público (transferido de 28/10)",
+   "legalBasis": "Lei 8.112/1990 e Portaria Conjunta 85/2026 (24/11/2026)",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-11-01",
+   "kind": "feriado",
+   "name": "Feriado forense (Finados)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-11-02",
+   "kind": "feriado",
+   "name": "Feriado forense (Finados)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Lei 14.759/2023",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-08",
+   "kind": "feriado",
+   "name": "Feriado forense (Dia da Justiça)",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-20",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-21",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-22",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-23",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-24",
+   "kind": "feriado",
+   "name": "Véspera de Natal",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "art. 1º da Lei 662/1949",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-26",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-27",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-28",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-29",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-30",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 60 da Lei 11.697/2008",
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjdft",
+   "city": null,
+   "date": "2027-12-31",
+   "kind": "feriado",
+   "name": "Véspera de Ano Novo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjdft.jus.br/feriados-e-expedientes-suspensos?ano=next",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea b",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea b",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "feriado",
+   "name": "Quarta-Feira de Cinzas",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea b",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Quinta-Feira da Semana Santa",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea a",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Sexta-Feira da Semana Santa",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea a",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-04-13",
+   "kind": "feriado",
+   "name": "Nossa Senhora da Penha",
+   "legalBasis": "art. 1º da Lei Estadual 11.010/2019",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Lei Federal 662/1949",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Lei Federal 662/1949",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-06-05",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-08-10",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-08-11",
+   "kind": "feriado",
+   "name": "Dia do Advogado",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea d",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Lei Federal 662/1949",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea d",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-10-28",
+   "kind": "ponto_facultativo",
+   "name": "Dia do Servidor Público (a página lista os dias 28 e 30; conferir qual vale)",
+   "legalBasis": "art. 293 da Lei Complementar Estadual 46/1994",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "ponto_facultativo",
+   "name": "Dia do Servidor Público (a página lista os dias 28 e 30; conferir qual vale)",
+   "legalBasis": "art. 293 da Lei Complementar Estadual 46/1994",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Lei Federal 662/1949",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Lei Federal 662/1949",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi dos Palmares e da Consciência Negra",
+   "legalBasis": "Lei Federal 14.759/2023",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-07",
+   "kind": "ponto_facultativo",
+   "name": "Ponto facultativo",
+   "legalBasis": null,
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea d",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-20",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-21",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-22",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-23",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-26",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-27",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-28",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-29",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-30",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjes",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "art. 141 da Lei Complementar Estadual 234/2002, alínea e",
+   "sourceUrl": "https://www.tjes.jus.br/consultas/feriados",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "feriado",
+   "name": "Quarta-feira de Cinzas",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-04-01",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Semana Santa",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "expediente_suspenso",
+   "name": "Sem expediente forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º, parágrafo único",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes e Data Magna do Estado de Minas Gerais",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": "Belo Horizonte",
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi (feriado municipal de Belo Horizonte)",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026, art. 2º, I",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": "Belo Horizonte",
+   "date": "2026-06-05",
+   "kind": "expediente_suspenso",
+   "name": "Sem expediente forense na Comarca de Belo Horizonte",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026, art. 2º, parágrafo único",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": "Belo Horizonte",
+   "date": "2026-08-15",
+   "kind": "feriado",
+   "name": "Assunção de Nossa Senhora (feriado municipal de Belo Horizonte)",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026, art. 2º, II",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "feriado",
+   "name": "Dia do Funcionário Público",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-07",
+   "kind": "expediente_suspenso",
+   "name": "Sem expediente forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º, parágrafo único",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-20",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-21",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-22",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-23",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-26",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-27",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-28",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-29",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-30",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjmg",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "recesso",
+   "name": "Feriado Forense",
+   "legalBasis": "Portaria Conjunta 1.798/PR/2026 (DJe 13/04/2026), art. 1º",
+   "sourceUrl": "https://www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "feriado",
+   "name": "Quarta-Feira de Cinzas",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-03-06",
+   "kind": "feriado",
+   "name": "Data Magna de Pernambuco",
+   "legalBasis": "Lei Estadual 16.241/2017; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Semana Santa (Paixão de Cristo)",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Semana Santa (Paixão de Cristo)",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-04-05",
+   "kind": "feriado",
+   "name": "Páscoa",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-22",
+   "kind": "feriado",
+   "name": "Corpus Christi (transferido de 04/06)",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-23",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-24",
+   "kind": "feriado",
+   "name": "São João",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-25",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-26",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-27",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-28",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-29",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-06-30",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": "Recife",
+   "date": "2026-07-16",
+   "kind": "feriado",
+   "name": "Nossa Senhora do Carmo (feriado municipal do Recife)",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-08-10",
+   "kind": "feriado",
+   "name": "Dia dos Cursos Jurídicos (antecipado de 11/08)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007); Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "feriado",
+   "name": "Dia do Servidor Público (transferido de 28/10)",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Lei Federal 14.759/2023; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Nossa Senhora da Conceição e Dia da Justiça",
+   "legalBasis": "Decreto-Lei 8.292/1945 c/c Decreto-Lei 1.408/1951, art. 5º; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-20",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-21",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-22",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-23",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-26",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-27",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-28",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-29",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-30",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato Conjunto 43/2025 (DJe 304/2025, de 14/10/2025)",
+   "sourceUrl": "https://portal.tjpe.jus.br/-/tjpe-divulga-calend%C3%A1rio-de-feriados-forenses-de-2026",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-02",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-03",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-04",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-05",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-01-06",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-02-08",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-02-09",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-02-10",
+   "kind": "feriado",
+   "name": "Quarta-Feira de Cinzas",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-03-06",
+   "kind": "feriado",
+   "name": "Data Magna de Pernambuco",
+   "legalBasis": "Lei Estadual 16.241/2017; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-03-25",
+   "kind": "feriado",
+   "name": "Semana Santa (Quinta-feira Santa)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-03-26",
+   "kind": "feriado",
+   "name": "Semana Santa (Paixão de Cristo)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-03-28",
+   "kind": "feriado",
+   "name": "Páscoa",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-05-28",
+   "kind": "feriado",
+   "name": "Corpus Christi (transferido de 27/05)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-23",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-24",
+   "kind": "feriado",
+   "name": "São João",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-25",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-26",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-27",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-28",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-29",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-06-30",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": "Recife",
+   "date": "2027-07-16",
+   "kind": "feriado",
+   "name": "Nossa Senhora do Carmo (feriado municipal do Recife)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026), art. 2º",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-08-09",
+   "kind": "feriado",
+   "name": "Dia dos Cursos Jurídicos (antecipado de 11/08)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007); Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-10-29",
+   "kind": "feriado",
+   "name": "Dia do Servidor Público (transferido de 28/10)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-11-01",
+   "kind": "expediente_suspenso",
+   "name": "Sem expediente (jornada compensada depois)",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026), art. 4º",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Lei Federal 14.759/2023; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-08",
+   "kind": "feriado",
+   "name": "Nossa Senhora da Conceição e Dia da Justiça",
+   "legalBasis": "Decreto-Lei 8.292/1945 c/c Lei 1.408/1951, art. 5º; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-20",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-21",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-22",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-23",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-24",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-26",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-27",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-28",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-29",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-30",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpe",
+   "city": null,
+   "date": "2027-12-31",
+   "kind": "recesso",
+   "name": "Feriado forense (recesso)",
+   "legalBasis": "art. 94 do COJE (LC 100/2007), Resolução TJPE 520/2024; Ato 1.502/2026 (DJe 199/2026, de 24/09/2026)",
+   "sourceUrl": "https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf-1",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "expediente_suspenso",
+   "name": "Véspera de Carnaval (compensação de 1 hora)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 2º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "expediente_suspenso",
+   "name": "Quinta-feira Santa (compensação de 1 hora)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 2º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Paixão de Cristo",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente (compensação de 1 hora)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 2º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-06-05",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente (compensação de 1 hora)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 2º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": "Curitiba",
+   "date": "2026-09-08",
+   "kind": "feriado",
+   "name": "Padroeira de Curitiba (só no Município de Curitiba)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "feriado",
+   "name": "Dia do Funcionário Público (transferido de 28/10)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-12-18",
+   "kind": "feriado",
+   "name": "Dia da Justiça (transferido de 08/12)",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "expediente_suspenso",
+   "name": "Véspera de Natal",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 3º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 1º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjpr",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "expediente_suspenso",
+   "name": "Véspera de Ano Novo",
+   "legalBasis": "Decreto Judiciário 621/2025-P-SEP, art. 3º",
+   "sourceUrl": "https://www.tjpr.jus.br/documents/d/comunicacao/sei_12428873_decreto",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": "Porto Alegre",
+   "date": "2026-02-02",
+   "kind": "feriado",
+   "name": "Nossa Senhora dos Navegantes (feriado municipal de Porto Alegre)",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Sexta-Feira Santa",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-04-05",
+   "kind": "feriado",
+   "name": "Páscoa",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": "Porto Alegre",
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi (feriado municipal de Porto Alegre; no interior só onde houver lei municipal)",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-09-20",
+   "kind": "feriado",
+   "name": "Revolução Farroupilha",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Ato 05/2025 - Órgão Especial (assinado em 21/10/2025)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2025/10/Ato_05_2025_OE-Feriados-2026.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": "Porto Alegre",
+   "date": "2027-02-02",
+   "kind": "feriado",
+   "name": "Nossa Senhora dos Navegantes (feriado municipal de Porto Alegre)",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-02-08",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-02-09",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-03-26",
+   "kind": "feriado",
+   "name": "Sexta-Feira Santa",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-03-28",
+   "kind": "feriado",
+   "name": "Páscoa",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": "Porto Alegre",
+   "date": "2027-05-27",
+   "kind": "feriado",
+   "name": "Corpus Christi (feriado municipal de Porto Alegre; no interior só onde houver lei municipal)",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-09-20",
+   "kind": "feriado",
+   "name": "Revolução Farroupilha",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjrs",
+   "city": null,
+   "date": "2027-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Ato 06/2026 - Órgão Especial (assinado em 01/10/2026; DJe 02/10/2026)",
+   "sourceUrl": "https://www.tjrs.jus.br/static/2026/10/SEI_10087781_Ato_06_2026___ORGAO_ESPECIAL.pdf",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "feriado",
+   "name": "Confraternização Universal",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Segunda-feira de Carnaval",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Terça-feira de Carnaval",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Quinta-feira da Semana Santa",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Sexta-feira Santa",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-10-28",
+   "kind": "ponto_facultativo",
+   "name": "Dia do Funcionário Público (o anexo de 10/06 lista 28/10; outros tribunais transferiram para 30/10: conferir ato posterior)",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-11-15",
+   "kind": "feriado",
+   "name": "Proclamação da República",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça (efeitos forenses)",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsc",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "feriado",
+   "name": "Natal",
+   "legalBasis": "Resolução GP 1/2026, Anexo Único, na redação da Resolução GP 37/2026 (DJe 4.744, de 10/06/2026)",
+   "sourceUrl": "https://busca.tjsc.jus.br/dje-consulta/rest/diario/caderno?edicao=4744&cdCaderno=4",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-01",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-02",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-03",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-04",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-05",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-01-06",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-02-16",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-02-17",
+   "kind": "feriado",
+   "name": "Carnaval",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-02-18",
+   "kind": "ponto_facultativo",
+   "name": "Quarta-Feira de Cinzas: expediente e atendimento a partir das 13h (não é dia sem expediente)",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-04-02",
+   "kind": "feriado",
+   "name": "Endoenças",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-04-03",
+   "kind": "feriado",
+   "name": "Sexta-feira da Paixão",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-04-20",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-04-21",
+   "kind": "feriado",
+   "name": "Tiradentes",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-05-01",
+   "kind": "feriado",
+   "name": "Dia do Trabalho",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-06-04",
+   "kind": "feriado",
+   "name": "Corpus Christi",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-06-05",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-07-09",
+   "kind": "feriado",
+   "name": "Data Magna do Estado de São Paulo",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-07-10",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-09-07",
+   "kind": "feriado",
+   "name": "Independência do Brasil",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-10-12",
+   "kind": "feriado",
+   "name": "Nossa Senhora Aparecida",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-10-30",
+   "kind": "expediente_suspenso",
+   "name": "Dia do Servidor Público (transferido de 28/10; plantão judiciário)",
+   "legalBasis": "Provimento CSM 2.845/2026 (DJe 02/10/2026); calendário oficial do TJSP",
+   "sourceUrl": "https://www.tjsp.jus.br/Download/Comunicacao/Marketing/Links/CALENDARIO-2026-final.pdf?d=1766172303338",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-11-02",
+   "kind": "feriado",
+   "name": "Finados",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-11-20",
+   "kind": "feriado",
+   "name": "Dia Nacional de Zumbi e da Consciência Negra",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-07",
+   "kind": "expediente_suspenso",
+   "name": "Suspensão de expediente",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-08",
+   "kind": "feriado",
+   "name": "Dia da Justiça",
+   "legalBasis": "Provimento CSM 2.813/2025 (DJe 25/11/2025), art. 1º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-20",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-21",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-22",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-23",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-24",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-25",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-26",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-27",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-28",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-29",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-30",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  },
+  {
+   "tribunal": "tjsp",
+   "city": null,
+   "date": "2026-12-31",
+   "kind": "recesso",
+   "name": "Recesso Forense",
+   "legalBasis": "Provimento CSM 2.813/2025, art. 1º, §1º; RITJSP art. 116, §2º",
+   "sourceUrl": "https://esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K",
+   "checkedAt": "2026-12-07"
+  }
+ ]
+}
