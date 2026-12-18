@@ -36,6 +36,15 @@ type Feedback = {
 
 const FeedbackCtx = createContext<Feedback | null>(null);
 
+/**
+ * Canal global para erros fora da árvore React (ex.: cache do react-query):
+ * o provider registra o toast aqui e qualquer módulo pode disparar.
+ */
+let globalToast: Feedback['toast'] | null = null;
+export function showGlobalToast(message: string, tone: ToastTone = 'error') {
+  globalToast?.(message, tone);
+}
+
 type Pending = { options: ConfirmOptions; resolve: (value: string | boolean | null) => void };
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
@@ -68,6 +77,13 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     },
     [ask],
   );
+
+  useEffect(() => {
+    globalToast = toast;
+    return () => {
+      if (globalToast === toast) globalToast = null;
+    };
+  }, [toast]);
 
   const close = (value: string | boolean | null) => {
     pending?.resolve(value);
