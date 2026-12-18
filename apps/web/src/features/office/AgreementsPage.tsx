@@ -212,12 +212,12 @@ export function AgreementsPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Contrato</th>
-                  <th>Cliente</th>
-                  <th>Modelo</th>
-                  <th>Honorários</th>
-                  <th>Situação</th>
-                  <th>Ações</th>
+                  <th scope="col">Contrato</th>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Honorários</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>

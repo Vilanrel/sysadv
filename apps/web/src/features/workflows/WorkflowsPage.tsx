@@ -89,11 +89,11 @@ export function WorkflowsPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Nome</th>
-                  <th>Evento</th>
-                  <th>Tarefa</th>
-                  <th>Situação</th>
-                  <th>Ação</th>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Evento</th>
+                  <th scope="col">Tarefa</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ação</th>
                 </tr>
               </thead>
               <tbody>

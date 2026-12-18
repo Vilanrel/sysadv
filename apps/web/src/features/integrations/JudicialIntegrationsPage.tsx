@@ -351,11 +351,11 @@ export function JudicialIntegrationsPage() {
           <table>
             <thead>
               <tr>
-                <th>Fonte</th>
-                <th>Finalidade</th>
-                <th>Ambiente</th>
-                <th>Situação</th>
-                <th>Ações</th>
+                <th scope="col">Fonte</th>
+                <th scope="col">Finalidade</th>
+                <th scope="col">Ambiente</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -556,15 +556,15 @@ export function JudicialIntegrationsPage() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Status</th>
-                <th>Completude</th>
-                <th>Recebidos</th>
-                <th>Novos</th>
-                <th>Revisões</th>
-                <th>Duplicados</th>
-                <th>Triagem</th>
-                <th>Falha / ação</th>
+                <th scope="col">Data</th>
+                <th scope="col">Status</th>
+                <th scope="col">Completude</th>
+                <th scope="col">Recebidos</th>
+                <th scope="col">Novos</th>
+                <th scope="col">Revisões</th>
+                <th scope="col">Duplicados</th>
+                <th scope="col">Triagem</th>
+                <th scope="col">Falha / ação</th>
               </tr>
             </thead>
             <tbody>
@@ -626,11 +626,11 @@ export function JudicialIntegrationsPage() {
           <table>
             <thead>
               <tr>
-                <th>NPU</th>
-                <th>Tribunal</th>
-                <th>Publicação</th>
-                <th>Processo do escritório (ID)</th>
-                <th>Ação</th>
+                <th scope="col">NPU</th>
+                <th scope="col">Tribunal</th>
+                <th scope="col">Publicação</th>
+                <th scope="col">Processo do escritório (ID)</th>
+                <th scope="col">Ação</th>
               </tr>
             </thead>
             <tbody>

@@ -44,11 +44,11 @@ export function ApiConsumptionPage() {
           <table>
             <thead>
               <tr>
-                <th>Fonte</th>
-                <th>Status</th>
-                <th>Capacidades</th>
-                <th>Acesso</th>
-                <th>Observação</th>
+                <th scope="col">Fonte</th>
+                <th scope="col">Status</th>
+                <th scope="col">Capacidades</th>
+                <th scope="col">Acesso</th>
+                <th scope="col">Observação</th>
               </tr>
             </thead>
             <tbody>
@@ -106,15 +106,15 @@ export function ApiConsumptionPage() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
-                <th>NPU</th>
-                <th>Finalidade</th>
-                <th>Segmento</th>
-                <th>Tribunal</th>
-                <th>HTTP</th>
-                <th>Resultado</th>
-                <th>Tempo</th>
-                <th>Usuário</th>
+                <th scope="col">Data</th>
+                <th scope="col">NPU</th>
+                <th scope="col">Finalidade</th>
+                <th scope="col">Segmento</th>
+                <th scope="col">Tribunal</th>
+                <th scope="col">HTTP</th>
+                <th scope="col">Resultado</th>
+                <th scope="col">Tempo</th>
+                <th scope="col">Usuário</th>
               </tr>
             </thead>
             <tbody>

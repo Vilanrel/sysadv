@@ -35,12 +35,12 @@ export function AuditPage() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Ação</th>
-                <th>Entidade</th>
-                <th>Processo</th>
-                <th>Usuário</th>
-                <th>Origem</th>
+                <th scope="col">Data</th>
+                <th scope="col">Ação</th>
+                <th scope="col">Entidade</th>
+                <th scope="col">Processo</th>
+                <th scope="col">Usuário</th>
+                <th scope="col">Origem</th>
               </tr>
             </thead>
             <tbody>

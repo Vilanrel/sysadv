@@ -228,13 +228,13 @@ export function TimesheetsPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Data</th>
-                  <th>Atividade</th>
-                  <th>Profissional</th>
-                  <th>Horas</th>
-                  <th>Valor/hora</th>
-                  <th>Situação</th>
-                  <th>Ações</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Atividade</th>
+                  <th scope="col">Profissional</th>
+                  <th scope="col">Horas</th>
+                  <th scope="col">Valor/hora</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>

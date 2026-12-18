@@ -283,13 +283,13 @@ export function FinancePage() {
             <table>
               <thead>
                 <tr>
-                  <th>Lançamento</th>
-                  <th>Pessoa / processo</th>
-                  <th>Vencimento</th>
-                  <th>Valor</th>
-                  <th>Saldo</th>
-                  <th>Situação</th>
-                  <th>Ações</th>
+                  <th scope="col">Lançamento</th>
+                  <th scope="col">Pessoa / processo</th>
+                  <th scope="col">Vencimento</th>
+                  <th scope="col">Valor</th>
+                  <th scope="col">Saldo</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>

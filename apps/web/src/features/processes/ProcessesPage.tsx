@@ -194,13 +194,13 @@ export function ProcessesPage() {
           >
             <thead>
               <tr>
-                <th>NPU</th>
-                <th>Reclamante</th>
-                <th>Reclamado</th>
-                <th>Fase</th>
-                <th>Etiquetas</th>
-                <th>Atualização</th>
-                <th>Ações</th>
+                <th scope="col">NPU</th>
+                <th scope="col">Reclamante</th>
+                <th scope="col">Reclamado</th>
+                <th scope="col">Fase</th>
+                <th scope="col">Etiquetas</th>
+                <th scope="col">Atualização</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>

@@ -243,13 +243,13 @@ export function IntakesPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Assunto</th>
-                  <th>Cliente</th>
-                  <th>Canal</th>
-                  <th>Data</th>
-                  <th>Próximo contato</th>
-                  <th>Situação</th>
-                  <th>Ações</th>
+                  <th scope="col">Assunto</th>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Canal</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Próximo contato</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
                 </tr>
               </thead>
               <tbody>

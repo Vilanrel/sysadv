@@ -393,13 +393,13 @@ export function TasksPage() {
           <table>
             <thead>
               <tr>
-                <th>Tarefa</th>
-                <th>Responsável</th>
-                <th>Prioridade</th>
-                <th>Prazo</th>
-                <th>Checklist</th>
-                <th>Status</th>
-                <th>Ações</th>
+                <th scope="col">Tarefa</th>
+                <th scope="col">Responsável</th>
+                <th scope="col">Prioridade</th>
+                <th scope="col">Prazo</th>
+                <th scope="col">Checklist</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>
