@@ -17,7 +17,9 @@
     "lint": "biome lint apps packages prisma/seed.ts",
     "format": "biome format --write apps packages prisma/seed.ts",
     "format:check": "biome format apps packages prisma/seed.ts",
-    "seed:demo": "tsx prisma/seed-demo.ts"
+    "backup": "node scripts/backup/backup.mjs",
+    "backup:restore": "node scripts/backup/restore.mjs",
+    "test:backup": "node --test scripts/backup/envelope.test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
