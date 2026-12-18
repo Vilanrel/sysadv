@@ -841,3 +841,25 @@ td a { font-weight: 600; }
 @media (max-width: 860px) {
   .login-page { grid-template-columns: minmax(0, 400px); }
 }
+
+/* Login cabendo na tela: altura da grade limitada à viewport. */
+.login-page { grid-template-rows: minmax(0, calc(100dvh - 64px)); }
+.login-justice-side, .login-panel, .login-card { min-height: 0; }
+@media (max-width: 860px) {
+  .login-page { grid-template-rows: none; }
+}
+
+/* Imagem e login menores e colados (pedido de Vanilton, 2026-12-18):
+   conjunto compacto, sem vão, cantos internos retos. */
+.login-page {
+  grid-template-columns: minmax(0, 340px) minmax(0, 380px);
+  grid-template-rows: minmax(0, min(660px, calc(100dvh - 64px)));
+  gap: 0;
+  align-content: center;
+}
+.login-justice-side { border-radius: var(--radius-lg) 0 0 var(--radius-lg); box-shadow: none; }
+.login-card { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+@media (max-width: 860px) {
+  .login-page { grid-template-columns: minmax(0, 380px); grid-template-rows: none; }
+  .login-card { border-radius: var(--radius-lg); }
+}
