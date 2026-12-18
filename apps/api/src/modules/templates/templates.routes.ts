@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { sendError } from '../../http/app-error.js';
 import { z } from 'zod';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
@@ -37,11 +38,7 @@ const generateFields = previewFields.extend({
   isPrivate: z.boolean().default(false),
   hiddenFromClient: z.boolean().default(false)
 });
-function fail(reply: any, error: any) {
-  const code = error?.message ?? 'INVALID_INPUT';
-  const status = code === 'NOT_FOUND' || code === 'PROCESS_NOT_FOUND' ? 404 : code === 'VERSION_CONFLICT' ? 409 : code === 'MISSING_VARIABLES' ? 422 : 400;
-  return reply.code(status).send({ error: code, ...(error.unresolved ? { unresolved: error.unresolved } : {}) });
-}
+function fail(reply: any, error: any) { return sendError(reply, error); }
 function auth(req: any) { return { organizationId: req.auth.organizationId, userId: req.auth.userId }; }
 async function track(req: any, action: string, id: string, metadata: Record<string, unknown> = {}) {
   await audit.record({ organizationId: req.auth.organizationId, userId: req.auth.userId, entityType: 'DocumentTemplate', entityId: id, action, newValue: metadata, source: 'WEB' });

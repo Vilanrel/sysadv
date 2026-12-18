@@ -777,3 +777,8 @@ td a { font-weight: 600; }
   .app { display: block; }
   .panel { box-shadow: none; break-inside: avoid; }
 }
+
+.error-boundary { min-height: 100dvh; display: grid; place-content: center; gap: 12px; text-align: center; padding: 24px; }
+.error-boundary h1 { margin: 0; font-size: 24px; }
+.error-boundary p { margin: 0; color: var(--text-2); max-width: 420px; }
+.error-boundary button { justify-self: center; }
