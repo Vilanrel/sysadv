@@ -1,0 +1,12 @@
+title = "SysADV gitleaks"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Placeholders documentados e segredos descartaveis de CI/QA local"
+paths = [
+  '''\.env\.example$''',
+  '''docker-compose\.qa\.yml$''',
+  '''\.github/workflows/.*\.yml$''',
+]

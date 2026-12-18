@@ -1,14 +1,27 @@
-.worktrees/
+# Dependencias e build
 node_modules/
-.env
 dist/
 coverage/
+*.tsbuildinfo
+
+# Segredos e ambiente (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backups e dumps de banco (nunca versionar)
+backups/
+*.dump
+*.sql.gz
+
+# Artefatos locais e lixo de editor/QA
+.worktrees/
+.superpowers/
+*.bak
+*.preqa*
+*.log
 playwright-report/
 test-results/
-.worktrees/
-
-.worktrees/
-
-.superpowers/
-
 config/release-history.local.json

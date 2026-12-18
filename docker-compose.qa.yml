@@ -2,7 +2,7 @@
 # Use somente com HOMOLOGAR_COMPLETO.ps1; nao liga nem reutiliza volumes oficiais.
 services:
   sysadv-postgres:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_DB: sysadv_qa
       POSTGRES_USER: sysadv_qa

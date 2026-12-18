@@ -10,7 +10,7 @@ vi.mock('../../security/authenticate.js',()=>({authenticate:async(req:any)=>{
  req.auth={organizationId:req.headers['x-org'],userId:req.headers['x-user'],
   permissionCodes:['calendar.read','calendar.write','calendar.manage']};
 }}));
-const disposable=process.env.SYSADV_ALLOW_QA_DATA_WRITES==='true'&&process.env.NODE_ENV==='test'&&
+const disposable=process.env.SYSADV_TEST_CALENDAR_DB==='1'&&process.env.SYSADV_ALLOW_QA_DATA_WRITES==='true'&&process.env.NODE_ENV==='test'&&
  new URL(process.env.DATABASE_URL??'postgres://localhost/unused').pathname==='/sysadv_qa';
 const org=randomUUID(),other=randomUUID();
 const app=Fastify();

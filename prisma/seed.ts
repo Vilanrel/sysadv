@@ -46,7 +46,7 @@ async function main() {
     await prisma.rolePermission.upsert({where:{roleId_permissionId:{roleId:role.id,permissionId:permission.id}},update:{},create:{roleId:role.id,permissionId:permission.id}});
   }
   // Nunca permitir senha de exemplo em ambiente real.
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? (process.env.NODE_ENV === 'production' ? '' : 'ChangeMe!123456');
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? '';
   if (!adminPassword || adminPassword.length < 12) throw new Error('SEED_ADMIN_PASSWORD_REQUIRED: configure senha administrativa segura antes de migrar');
   const passwordHash = await argon2.hash(adminPassword, { type: argon2.argon2id });
   const admin = await prisma.user.upsert({
