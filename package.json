@@ -13,9 +13,13 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "test:esm": "node scripts/check-esm-imports.mjs",
-    "test:deadlines": "node --experimental-strip-types --test scripts/tests/deadline-engine.test.mjs"
+    "test:deadlines": "node --experimental-strip-types --test scripts/tests/deadline-engine.test.mjs",
+    "lint": "biome lint apps packages prisma/seed.ts",
+    "format": "biome format --write apps packages prisma/seed.ts",
+    "format:check": "biome format apps packages prisma/seed.ts"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "concurrently": "^9.1.2",
     "prisma": "^6.8.2",
     "tsx": "^4.19.4",
