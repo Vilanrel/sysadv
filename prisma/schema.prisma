@@ -1669,3 +1669,11 @@ model LegalProcessTag {
   @@index([organizationId, tagId])
   @@index([tagId])
 }
+
+model DocumentBlob {
+  storageKey String @id
+  bytes Bytes
+  sha256 String
+  sizeBytes Int
+  createdAt DateTime @default(now())
+}

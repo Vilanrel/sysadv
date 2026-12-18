@@ -8,6 +8,7 @@ const schema = z.object({
   REFRESH_TOKEN_SECRET: z.string().min(32),
   WEB_ORIGIN: z.string().url(),
   DOCUMENT_STORAGE_PATH: z.string().min(1).default('/data/documents'),
+  STORAGE_DRIVER: z.enum(['db','fs']).default('db'),
   DASHBOARD_CACHE_DIR: z.string().min(1).default('/data/dashboard-cache'),
   ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().positive().default(15),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(7),

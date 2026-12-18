@@ -16,6 +16,7 @@ const expected = {
   'CrmOpportunity': ['id','organizationId','temperature','origin'],
   'ProcessTag': ['id','organizationId','name','color'],
   'LegalProcessTag': ['processId','tagId','organizationId'],
+  'DocumentBlob': ['storageKey','bytes','sha256'],
   'CrmInteraction': ['id','organizationId'],
   'Diligence': ['id','organizationId','evidenceReference','completionNotes'],
   'WorkflowRule': ['id','organizationId'],
@@ -45,6 +46,7 @@ const releases = [
   ][i]),
   '20261121140000_mfa',
   '202612180001_crm_temperature_origin_process_tags',
+  '202612180002_document_blob_storage',
 ];
 
 const prisma=new PrismaClient();
