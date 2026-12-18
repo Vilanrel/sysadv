@@ -1,0 +1,291 @@
+{
+  "_meta": {
+    "convention": "anchorDate é o marco inicial verificado (exclui-se o dia do começo, inclui-se o do vencimento — CPC art. 224). Datas em YYYY-MM-DD.",
+    "description": "Oráculo de prazos: casos calculados à mão (conferidos por cálculo independente) com fundamento legal. Qualquer mudança no motor que altere um resultado quebra o teste e exige revisão jurídica explícita do caso."
+  },
+  "cases": [
+    {
+      "basis": "CPC art. 219 (dias úteis) e art. 224 (exclui o dia do começo). Âncora segunda 2026-03-02, sem feriados: 15º dia útil = 2026-03-23. Prazo interno 2 dias úteis antes = 2026-03-19. Tribunal/UF/cidade informados e ano verificado: cobertura VERIFIED.",
+      "calendar": {
+        "holidays": [],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "calendarCoverage": "VERIFIED",
+        "dueDate": "2026-03-23",
+        "internalDate": "2026-03-19",
+        "quantityApplied": 15
+      },
+      "id": "cpc-15-dias-uteis",
+      "input": {
+        "anchorDate": "2026-03-02",
+        "anchorEvidence": "intimação publicada em 2026-03-02",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC",
+        "court": "TJSP",
+        "state": "SP",
+        "city": "São Paulo"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_CPC_15",
+        "countMode": "BUSINESS_DAYS",
+        "doubleEligible": true,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "15 dias úteis",
+        "nature": "PROCESSUAL",
+        "quantity": 15,
+        "recess": true,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trigger": "intimação",
+        "version": 1
+      }
+    },
+    {
+      "basis": "Mesmo caso com feriado em 2026-03-19 (quinta): o vencimento desloca um dia útil, para 2026-03-24. Tribunal/UF/cidade informados e ano verificado: cobertura VERIFIED.",
+      "calendar": {
+        "holidays": [
+          "2026-03-19"
+        ],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "calendarCoverage": "VERIFIED",
+        "dueDate": "2026-03-24",
+        "quantityApplied": 15
+      },
+      "id": "cpc-15-dias-uteis-com-feriado",
+      "input": {
+        "anchorDate": "2026-03-02",
+        "anchorEvidence": "intimação publicada em 2026-03-02",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC",
+        "court": "TJSP",
+        "state": "SP",
+        "city": "São Paulo"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_CPC_15",
+        "countMode": "BUSINESS_DAYS",
+        "doubleEligible": true,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "15 dias úteis",
+        "nature": "PROCESSUAL",
+        "quantity": 15,
+        "recess": true,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trigger": "intimação",
+        "version": 1
+      }
+    },
+    {
+      "basis": "CPC art. 220: prazos processuais suspensos de 20/12 a 20/01. Âncora sexta 2026-12-18, 5 dias úteis com recesso: contagem retoma em 2027-01-21 (quinta) e vence 2027-01-27 (quarta). Cobertura 2027 não verificada gera aviso.",
+      "calendar": {
+        "holidays": [],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "calendarCoverage": "UNVERIFIED",
+        "dueDate": "2027-01-27",
+        "quantityApplied": 5,
+        "warningsInclude": [
+          "CALENDAR_COVERAGE_NOT_VERIFIED:2027",
+          "VERIFY_LOCAL_RECESS_EXCEPTIONS"
+        ]
+      },
+      "id": "recesso-forense-suspende",
+      "input": {
+        "anchorDate": "2026-12-18",
+        "anchorEvidence": "intimação publicada em 2026-12-18",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_CPC_5",
+        "countMode": "BUSINESS_DAYS",
+        "doubleEligible": true,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "5 dias úteis",
+        "nature": "PROCESSUAL",
+        "quantity": 5,
+        "recess": true,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trigger": "intimação",
+        "version": 1
+      }
+    },
+    {
+      "basis": "Prazo material de 30 dias corridos: âncora 2026-01-30 + 30 = 2026-03-01 (domingo); com prorrogação para o próximo dia útil, vence 2026-03-02 (segunda).",
+      "calendar": {
+        "holidays": [],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "dueDate": "2026-03-02",
+        "quantityApplied": 30,
+        "warningsInclude": [
+          "MATERIAL_PERIOD_REQUIRES_INDIVIDUAL_REVIEW"
+        ]
+      },
+      "id": "dias-corridos-prorroga-vencimento",
+      "input": {
+        "anchorDate": "2026-01-30",
+        "anchorEvidence": "fato gerador em 2026-01-30",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_MATERIAL_30",
+        "countMode": "CALENDAR_DAYS",
+        "doubleEligible": false,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "30 dias corridos",
+        "nature": "MATERIAL",
+        "quantity": 30,
+        "recess": false,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+        "trigger": "fato gerador",
+        "version": 1
+      }
+    },
+    {
+      "basis": "CPC art. 183: ente público tem prazo em dobro. 15 dias úteis dobram para 30: âncora 2026-03-02, vencimento 2026-04-13 (segunda).",
+      "calendar": {
+        "holidays": [],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "dueDate": "2026-04-13",
+        "quantityApplied": 30,
+        "warningsInclude": [
+          "DOUBLE_TIME_REQUIRES_DOCUMENTED_ELIGIBILITY"
+        ]
+      },
+      "id": "prazo-em-dobro-ente-publico",
+      "input": {
+        "anchorDate": "2026-03-02",
+        "anchorEvidence": "intimação do ente público em 2026-03-02",
+        "doubleBasis": "PUBLIC_ENTITY",
+        "doubleJustification": "parte é ente público federal",
+        "fileFormat": "ELECTRONIC"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_CPC_15",
+        "countMode": "BUSINESS_DAYS",
+        "doubleEligible": true,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "15 dias úteis",
+        "nature": "PROCESSUAL",
+        "quantity": 15,
+        "recess": true,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trigger": "intimação",
+        "version": 1
+      }
+    },
+    {
+      "basis": "Prazo de 2 anos a partir de 2024-02-29 (bissexto): aniversário em 2026-02-28 (sábado, ano não bissexto); prorroga para 2026-03-02 (segunda).",
+      "calendar": {
+        "holidays": [],
+        "verifiedYears": [
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "expected": {
+        "dueDate": "2026-03-02",
+        "quantityApplied": 2
+      },
+      "id": "anos-bissexto-prorroga",
+      "input": {
+        "anchorDate": "2024-02-29",
+        "anchorEvidence": "fato gerador em 2024-02-29",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_ANOS_2",
+        "countMode": "YEARS",
+        "doubleEligible": false,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "2 anos",
+        "nature": "MATERIAL",
+        "quantity": 2,
+        "recess": false,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+        "trigger": "fato gerador",
+        "version": 1
+      }
+    },
+    {
+      "basis": "Suspensão local de expediente de 2026-03-16 a 2026-03-20 (segunda a sexta) dentro de prazo de 15 dias úteis ancorado em 2026-03-02: vencimento desloca 5 dias úteis, de 2026-03-23 para 2026-03-30 (segunda).",
+      "calendar": {
+        "holidays": [],
+        "suspensions": [
+          {
+            "from": "2026-03-16",
+            "to": "2026-03-20"
+          }
+        ],
+        "verifiedYears": [
+          2026
+        ]
+      },
+      "expected": {
+        "dueDate": "2026-03-30",
+        "quantityApplied": 15
+      },
+      "id": "suspensao-local-desloca",
+      "input": {
+        "anchorDate": "2026-03-02",
+        "anchorEvidence": "intimação publicada em 2026-03-02",
+        "doubleBasis": "NONE",
+        "fileFormat": "ELECTRONIC"
+      },
+      "rule": {
+        "active": true,
+        "branch": "CIVIL",
+        "caveat": "oráculo",
+        "code": "ORACLE_CPC_15",
+        "countMode": "BUSINESS_DAYS",
+        "doubleEligible": true,
+        "endRoll": "NEXT_BUSINESS",
+        "label": "15 dias úteis",
+        "nature": "PROCESSUAL",
+        "quantity": 15,
+        "recess": true,
+        "sourceUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+        "trigger": "intimação",
+        "version": 1
+      }
+    }
+  ]
+}
