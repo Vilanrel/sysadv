@@ -20,7 +20,7 @@ import {
 
 /**
  * Serviço de prazos extraído das rotas (R2): schemas de entrada, resolução
- * de regra, calendário, cálculo e auditoria. As rotas ficam só com HTTP.
+ * de regra, calendário, cálculo e auditoria. As rotas ficam só com HTTP (extração R2, 2026-12-18).
  */
 
 const courtCode = z
