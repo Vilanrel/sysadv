@@ -47,3 +47,19 @@ O arquivo `.github/workflows/sysadv-manual-validation.yml` inclui PostgreSQL 16 
 O smoke `scripts/qa/fenalaw-db-smoke.ts` recusa gravacoes se o banco nao se chamar `sysadv_qa`, se `NODE_ENV` nao for `test` ou se `SYSADV_ALLOW_QA_DATA_WRITES` nao for `true`. Ele cria dados sintéticos isolados, valida o disparo idempotente de workflows, a geracao de notificacoes, a separacao de organizacoes e apaga os registros de QA ao finalizar.
 
 Ainda falta a comparacao com o DDL do **banco real de producao**, caso ele tenha divergido da versao Prisma versionada em main. A baseline congelada apenas reflete o codigo, nao constitui prova do estado do Railway.
+
+## Bootstrap automatizado de banco vazio (2026-12-18)
+
+Não altere o SQL da migração baseline já aplicada: o Prisma valida o
+checksum e o deploy de produção quebraria. Para subir uma instância nova
+em banco vazio, use o ritual automatizado:
+
+```bash
+SYSADV_BOOTSTRAP_FRESH=1 DATABASE_URL=postgresql://... npm run db:bootstrap
+```
+
+Ele gera e aplica o DDL da baseline v0.10.1, marca a baseline como
+aplicada e roda as migrações incrementais. Em banco não vazio o DDL falha
+em `CREATE TABLE` duplicado antes de marcar qualquer migração. Depois do
+bootstrap, rode o seed do admin conforme o runbook de deploy. O caminho
+baseline + incrementais é exercitado a cada CI no PostgreSQL descartável.
