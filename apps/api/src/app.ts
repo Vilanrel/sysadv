@@ -8,7 +8,7 @@ import { crmRoutes } from './modules/crm/crm.routes.js';
 import { legalAiRoutes } from './modules/legal-ai/legal-ai.routes.js';
 import { legalAiSettingsRoutes } from './modules/legal-ai/legal-ai-settings.routes.js';
 import { randomUUID } from 'node:crypto';
-import Fastify from 'fastify';
+import Fastify, { type FastifyInstance } from 'fastify';
 import { registerSecurity } from './plugins/security.js';
 import { registerOpenApi } from './plugins/openapi.js';
 import { registerErrors } from './plugins/errors.js';
@@ -43,7 +43,7 @@ export async function buildApp() {
   const sensitiveFields = ['password', 'currentPassword', 'refreshToken', 'apiKey', 'code', 'currentCode',
     'challengeToken', 'recoveryCode', 'recoveryCodes', 'setupKey', 'mfaSecretEncrypted',
     'mfaPendingSecret', 'mfaRecoveryHashes', 'mfaChallengeHash'];
-  const app = Fastify({ trustProxy: 1, logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
+  const app: FastifyInstance = Fastify({ trustProxy: 1, logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
     ...sensitiveFields.flatMap(field => [`req.body.${field}`, `body.${field}`])] },
     genReqId: req => (req.headers['x-request-id'] as string | undefined) ?? randomUUID() });
   await registerSecurity(app);
