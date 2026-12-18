@@ -5,28 +5,34 @@ import { commitDjenPage } from './jobs.js';
 const database = vi.hoisted(() => ({
   judicialJob: {
     findUniqueOrThrow: vi.fn(async () => ({
-      id: 'job', status: 'running', nextPage: 1, organizationId: 'org', connectionId: 'connection'
+      id: 'job',
+      status: 'running',
+      nextPage: 1,
+      organizationId: 'org',
+      connectionId: 'connection',
     })),
-    update: vi.fn(async () => ({ id: 'job' }))
+    update: vi.fn(async () => ({ id: 'job' })),
   },
   dataSource: { findFirst: vi.fn(async () => ({ id: 'source' })) },
   judicialRecordVersion: {
     findUnique: vi.fn(async () => null),
     findFirst: vi.fn(async () => null),
-    create: vi.fn(async () => ({ id: 'version' }))
+    create: vi.fn(async () => ({ id: 'version' })),
   },
   legalProcess: { findFirst: vi.fn(async () => ({ id: 'process' })) },
   officialPublication: {
-    upsert: vi.fn(async (_args: {
-      create: { availableAt: Date | null; publishedAt: Date | null };
-      update: { availableAt: Date | null; publishedAt: Date | null };
-    }) => ({ id: 'publication' }))
+    upsert: vi.fn(
+      async (_args: {
+        create: { availableAt: Date | null; publishedAt: Date | null };
+        update: { availableAt: Date | null; publishedAt: Date | null };
+      }) => ({ id: 'publication' }),
+    ),
   },
-  judicialOutbox: { upsert: vi.fn(async () => ({ id: 'event' })) }
+  judicialOutbox: { upsert: vi.fn(async () => ({ id: 'event' })) },
 }));
 
 vi.mock('../../db/prisma.js', () => ({
-  prisma: { $transaction: (run: (tx: typeof database) => unknown) => run(database) }
+  prisma: { $transaction: (run: (tx: typeof database) => unknown) => run(database) },
 }));
 
 describe('DJEN publication persistence', () => {
@@ -36,7 +42,7 @@ describe('DJEN publication persistence', () => {
     numeroProcesso: '1051528-57.2024.8.26.0053',
     texto: 'Publicação',
     dataDisponibilizacao: '2028-02-29',
-    dataPublicacao: '2028-03-01T00:05:00Z'
+    dataPublicacao: '2028-03-01T00:05:00Z',
   };
 
   it('writes both civil dates at noon UTC in the create and revision branches', async () => {
@@ -52,11 +58,24 @@ describe('DJEN publication persistence', () => {
   });
 
   it('writes null for absent or impossible dates', async () => {
-    await commitDjenPage('job', [normalizeDjenItem({ ...item, dataDisponibilizacao: '2026-02-29', dataPublicacao: undefined })], 1, 1);
+    await commitDjenPage(
+      'job',
+      [
+        normalizeDjenItem({
+          ...item,
+          dataDisponibilizacao: '2026-02-29',
+          dataPublicacao: undefined,
+        }),
+      ],
+      1,
+      1,
+    );
 
-    expect(database.officialPublication.upsert).toHaveBeenLastCalledWith(expect.objectContaining({
-      create: expect.objectContaining({ availableAt: null, publishedAt: null }),
-      update: expect.objectContaining({ availableAt: null, publishedAt: null })
-    }));
+    expect(database.officialPublication.upsert).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({ availableAt: null, publishedAt: null }),
+        update: expect.objectContaining({ availableAt: null, publishedAt: null }),
+      }),
+    );
   });
 });

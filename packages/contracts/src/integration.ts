@@ -1,12 +1,16 @@
 import { z } from 'zod';
 import { cnjNpuSchema } from './process.js';
 
-export const dataSourceTypeSchema = z.enum(['REST_API','PUBLIC_PORTAL','SERVICE','MANUAL']);
-export const dataSourceStatusSchema = z.enum(['ACTIVE','INACTIVE','ERROR']);
-export const dataSourceAuthTypeSchema = z.enum(['NONE','API_KEY','BASIC','BEARER','OAUTH2']);
-export const syncModeSchema = z.enum(['MANUAL','SCHEDULED']);
+export const dataSourceTypeSchema = z.enum(['REST_API', 'PUBLIC_PORTAL', 'SERVICE', 'MANUAL']);
+export const dataSourceStatusSchema = z.enum(['ACTIVE', 'INACTIVE', 'ERROR']);
+export const dataSourceAuthTypeSchema = z.enum(['NONE', 'API_KEY', 'BASIC', 'BEARER', 'OAUTH2']);
+export const syncModeSchema = z.enum(['MANUAL', 'SCHEDULED']);
 export const dataSourceSchema = z.object({
-  code: z.string().min(2).max(50).regex(/^[A-Z0-9_-]+$/),
+  code: z
+    .string()
+    .min(2)
+    .max(50)
+    .regex(/^[A-Z0-9_-]+$/),
   name: z.string().min(2).max(120),
   type: dataSourceTypeSchema,
   description: z.string().max(1000).optional(),
@@ -26,15 +30,42 @@ export const dataSourceSchema = z.object({
   lookbackDays: z.number().int().min(0).max(3650).default(30),
   pageSize: z.number().int().min(1).max(1000).default(100),
   headers: z.record(z.string()).optional(),
-  settings: z.record(z.unknown()).optional()
+  settings: z.record(z.unknown()).optional(),
 });
-export const sourceSecretSchema = z.object({ secretType: z.string().min(2).max(80), value: z.string().min(1).max(10000) });
+export const sourceSecretSchema = z.object({
+  secretType: z.string().min(2).max(80),
+  value: z.string().min(1).max(10000),
+});
 export const publicationSchema = z.object({
-  npu: cnjNpuSchema, externalId: z.string().optional(), tribunal: z.string().optional(), judgingBody: z.string().optional(),
-  actType: z.string().min(2), availableAt: z.string().datetime().optional(), publishedAt: z.string().datetime().optional(), title: z.string().optional(), content: z.string().min(1), sourceUrl: z.string().url().optional(),
-  parties: z.array(z.object({ pole: z.string().optional(), name: z.string().min(1), documentMasked: z.string().optional() })).default([]),
-  lawyers: z.array(z.object({ name: z.string().min(1), oabNumber: z.string().optional(), oabState: z.string().optional() })).default([]),
-  rawMetadata: z.record(z.unknown()).optional()
+  npu: cnjNpuSchema,
+  externalId: z.string().optional(),
+  tribunal: z.string().optional(),
+  judgingBody: z.string().optional(),
+  actType: z.string().min(2),
+  availableAt: z.string().datetime().optional(),
+  publishedAt: z.string().datetime().optional(),
+  title: z.string().optional(),
+  content: z.string().min(1),
+  sourceUrl: z.string().url().optional(),
+  parties: z
+    .array(
+      z.object({
+        pole: z.string().optional(),
+        name: z.string().min(1),
+        documentMasked: z.string().optional(),
+      }),
+    )
+    .default([]),
+  lawyers: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        oabNumber: z.string().optional(),
+        oabState: z.string().optional(),
+      }),
+    )
+    .default([]),
+  rawMetadata: z.record(z.unknown()).optional(),
 });
 export type DataSourceInput = z.infer<typeof dataSourceSchema>;
 export type PublicationInput = z.infer<typeof publicationSchema>;

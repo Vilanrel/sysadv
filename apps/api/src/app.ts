@@ -41,22 +41,58 @@ import { deadlineRoutes } from './modules/deadlines/deadlines.routes.js';
 import { invalidateOrganizationDashboard } from './modules/dashboard/file-cache.js';
 import { prisma } from './db/prisma.js';
 export async function buildApp() {
-  const sensitiveFields = ['password', 'currentPassword', 'refreshToken', 'apiKey', 'code', 'currentCode',
-    'challengeToken', 'recoveryCode', 'recoveryCodes', 'setupKey', 'mfaSecretEncrypted',
-    'mfaPendingSecret', 'mfaRecoveryHashes', 'mfaChallengeHash'];
-  const app: FastifyInstance = Fastify({ trustProxy: true, logger: { redact: ['req.headers.authorization', 'req.headers.cookie',
-    ...sensitiveFields.flatMap(field => [`req.body.${field}`, `body.${field}`])] },
-    genReqId: req => (req.headers['x-request-id'] as string | undefined) ?? randomUUID() });
+  const sensitiveFields = [
+    'password',
+    'currentPassword',
+    'refreshToken',
+    'apiKey',
+    'code',
+    'currentCode',
+    'challengeToken',
+    'recoveryCode',
+    'recoveryCodes',
+    'setupKey',
+    'mfaSecretEncrypted',
+    'mfaPendingSecret',
+    'mfaRecoveryHashes',
+    'mfaChallengeHash',
+  ];
+  const app: FastifyInstance = Fastify({
+    trustProxy: true,
+    logger: {
+      redact: [
+        'req.headers.authorization',
+        'req.headers.cookie',
+        ...sensitiveFields.flatMap((field) => [`req.body.${field}`, `body.${field}`]),
+      ],
+    },
+    genReqId: (req) => (req.headers['x-request-id'] as string | undefined) ?? randomUUID(),
+  });
   await registerSecurity(app);
   if (env.NODE_ENV !== 'production') await registerOpenApi(app);
   registerErrors(app);
-  app.addHook('onSend', async (req, reply, payload) => { reply.header('x-request-id', req.id); return payload; });
+  app.addHook('onSend', async (req, reply, payload) => {
+    reply.header('x-request-id', req.id);
+    return payload;
+  });
   // Invalida as visoes precalculadas apos mutacoes bem-sucedidas;
   // cache e descartavel e falhas nele nao revertem uma gravacao PostgreSQL.
   app.addHook('onResponse', async (req, reply) => {
-    if (!req.auth || !['POST','PATCH','PUT','DELETE'].includes(req.method) || reply.statusCode >= 400) return;
-    if (!/^\/api\/(crm|diligences|workflows|asset-research|people|tasks|kanban|agenda|processes|processos|publications|publicacoes|integracoes|documents|templates|calculations|data-sources|sources|intakes|agreements|finance|timesheets|office|deadlines)(?:\/|$)/.test(req.url)) return;
-    await invalidateOrganizationDashboard(req.auth.organizationId, env.DASHBOARD_CACHE_DIR).catch(err=>req.log.warn({err}, 'Dashboard cache invalidation failed'));
+    if (
+      !req.auth ||
+      !['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method) ||
+      reply.statusCode >= 400
+    )
+      return;
+    if (
+      !/^\/api\/(crm|diligences|workflows|asset-research|people|tasks|kanban|agenda|processes|processos|publications|publicacoes|integracoes|documents|templates|calculations|data-sources|sources|intakes|agreements|finance|timesheets|office|deadlines)(?:\/|$)/.test(
+        req.url,
+      )
+    )
+      return;
+    await invalidateOrganizationDashboard(req.auth.organizationId, env.DASHBOARD_CACHE_DIR).catch(
+      (err) => req.log.warn({ err }, 'Dashboard cache invalidation failed'),
+    );
   });
   app.get('/api/health', async () => ({ status: 'ok' }));
   let readinessCache: { at: number; ok: boolean } | undefined;
@@ -70,12 +106,54 @@ export async function buildApp() {
           new Promise((_, reject) => setTimeout(() => reject(new Error('db timeout')), 2000)),
         ]);
         ok = true;
-      } catch { ok = false; }
+      } catch {
+        ok = false;
+      }
       readinessCache = { at: now, ok };
     }
-    return reply.code(readinessCache.ok ? 200 : 503)
-      .send({ status: readinessCache.ok ? 'ok' : 'degraded', database: readinessCache.ok ? 'ok' : 'unavailable' });
+    return reply.code(readinessCache.ok ? 200 : 503).send({
+      status: readinessCache.ok ? 'ok' : 'degraded',
+      database: readinessCache.ok ? 'ok' : 'unavailable',
+    });
   });
-  await app.register(async api => { await api.register(authRoutes); await api.register(usersRoutes); await api.register(processTagsRoutes); await api.register(processesRoutes); await api.register(documentsRoutes); await api.register(integrationsRoutes); await api.register(auditRoutes); await api.register(dashboardRoutes); await api.register(calculationsRoutes); await api.register(systemRoutes); await api.register(dataSourcesRoutes); await api.register(publicationsRoutes); await api.register(pjeCalcAgentRoutes); await api.register(templatesRoutes); await api.register(peopleRoutes); await api.register(tasksRoutes); await api.register(agendaRoutes); await api.register(judicialIntegrationRoutes); await api.register(intakesRoutes); await api.register(agreementsRoutes); await api.register(financeRoutes); await api.register(timesheetRoutes); await api.register(reportsRoutes); await api.register(settingsRoutes); await api.register(deadlineRoutes); await api.register(legalAiRoutes); await api.register(legalAiSettingsRoutes); await api.register(crmRoutes); await api.register(diligenceRoutes); await api.register(workflowRoutes); await api.register(notificationRoutes); await api.register(assetResearchRoutes); await api.register(commercialRoutes); await api.register(onboardingRoutes); }, { prefix: '/api' });
+  await app.register(
+    async (api) => {
+      await api.register(authRoutes);
+      await api.register(usersRoutes);
+      await api.register(processTagsRoutes);
+      await api.register(processesRoutes);
+      await api.register(documentsRoutes);
+      await api.register(integrationsRoutes);
+      await api.register(auditRoutes);
+      await api.register(dashboardRoutes);
+      await api.register(calculationsRoutes);
+      await api.register(systemRoutes);
+      await api.register(dataSourcesRoutes);
+      await api.register(publicationsRoutes);
+      await api.register(pjeCalcAgentRoutes);
+      await api.register(templatesRoutes);
+      await api.register(peopleRoutes);
+      await api.register(tasksRoutes);
+      await api.register(agendaRoutes);
+      await api.register(judicialIntegrationRoutes);
+      await api.register(intakesRoutes);
+      await api.register(agreementsRoutes);
+      await api.register(financeRoutes);
+      await api.register(timesheetRoutes);
+      await api.register(reportsRoutes);
+      await api.register(settingsRoutes);
+      await api.register(deadlineRoutes);
+      await api.register(legalAiRoutes);
+      await api.register(legalAiSettingsRoutes);
+      await api.register(crmRoutes);
+      await api.register(diligenceRoutes);
+      await api.register(workflowRoutes);
+      await api.register(notificationRoutes);
+      await api.register(assetResearchRoutes);
+      await api.register(commercialRoutes);
+      await api.register(onboardingRoutes);
+    },
+    { prefix: '/api' },
+  );
   return app;
 }

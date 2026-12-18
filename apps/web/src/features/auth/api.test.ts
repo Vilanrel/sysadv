@@ -31,7 +31,10 @@ describe('apiFetch', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await apiFetch('/example', { method: 'POST', body: JSON.stringify({ email: 'admin@sysadv.local' }) });
+    await apiFetch('/example', {
+      method: 'POST',
+      body: JSON.stringify({ email: 'admin@sysadv.local' }),
+    });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });

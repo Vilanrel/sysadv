@@ -2,12 +2,18 @@ let accessToken: string | null = null;
 
 export const authToken = {
   get: () => accessToken,
-  set: (v: string | null) => { accessToken = v; },
+  set: (v: string | null) => {
+    accessToken = v;
+  },
 };
 
 /** Erro de API com o código devolvido pelo backend (ex.: NOT_FOUND, VALIDATION_ERROR). */
 export class ApiError extends Error {
-  constructor(public readonly code: string, public readonly status: number, public readonly body: unknown = null) {
+  constructor(
+    public readonly code: string,
+    public readonly status: number,
+    public readonly body: unknown = null,
+  ) {
     super(code);
     this.name = 'ApiError';
   }
@@ -37,7 +43,7 @@ let refreshInFlight: Promise<boolean> | null = null;
 function refreshAccessToken(): Promise<boolean> {
   if (!refreshInFlight) {
     refreshInFlight = fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' })
-      .then(async response => {
+      .then(async (response) => {
         if (!response.ok) return false;
         const data = await response.json().catch(() => ({}));
         if (!data.accessToken) return false;
@@ -45,7 +51,9 @@ function refreshAccessToken(): Promise<boolean> {
         return true;
       })
       .catch(() => false)
-      .finally(() => { refreshInFlight = null; });
+      .finally(() => {
+        refreshInFlight = null;
+      });
   }
   return refreshInFlight;
 }
@@ -55,7 +63,12 @@ export async function apiFetch(path: string, init: RequestInit = {}) {
   const requestInit: RequestInit = { ...init, headers, credentials: 'include' };
   const response = await fetch(`/api${path}`, requestInit);
 
-  if (response.status === 401 && path !== '/auth/refresh' && path !== '/auth/login' && path !== '/auth/mfa/verify') {
+  if (
+    response.status === 401 &&
+    path !== '/auth/refresh' &&
+    path !== '/auth/login' &&
+    path !== '/auth/mfa/verify'
+  ) {
     if (await refreshAccessToken()) {
       headers.set('Authorization', `Bearer ${accessToken}`);
       return fetch(`/api${path}`, { ...requestInit, headers });
@@ -71,7 +84,10 @@ export async function apiJson<T = unknown>(path: string, init: RequestInit = {})
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => ({ error: 'INVALID_RESPONSE' }));
   if (!response.ok) {
-    const code = typeof (data as { error?: unknown })?.error === 'string' ? (data as { error: string }).error : `HTTP_${response.status}`;
+    const code =
+      typeof (data as { error?: unknown })?.error === 'string'
+        ? (data as { error: string }).error
+        : `HTTP_${response.status}`;
     throw new ApiError(code, response.status, data);
   }
   return data as T;
