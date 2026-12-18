@@ -66,7 +66,7 @@ async function scenario(label, schema) {
     assert.equal(session.refreshTokenHash, 'pre-existing-refresh-hash');
     assert.equal(session.authVersion, 0, 'Sessao anterior deve exigir novo login');
     const count = await db.$queryRaw`SELECT count(*)::int AS count FROM "_prisma_migrations" WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL`;
-    assert.equal(count[0].count, 16);
+    assert.equal(count[0].count, 17);
     assert.match(success(invoke(guardPath, ['--apply'], url), 'Reaplicar'), /SYSADV_LOCAL_MIGRATION_OK/);
     const repeated = await db.$queryRaw`SELECT count(*)::int AS count FROM "_prisma_migrations" WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL`;
     assert.equal(repeated[0].count, count[0].count);
@@ -74,7 +74,7 @@ async function scenario(label, schema) {
     if (label === 'main') {
       const first = '202611180000_baseline_v0101';
       const second = '202611190001_fenalaw_crm_diligences';
-      const last = '202612180003_rls_org_isolation';
+      const last = '202612180004_fk_indexes';
       function expectHistoryBlock(label) {
         const result = invoke(guardPath, ['--apply'], url);
         assert.equal(result.status, 2, label);
@@ -108,7 +108,7 @@ async function scenario(label, schema) {
       assert.equal(rejected.status, 2);
       assert.match(rejected.stderr, /SCHEMA_NOT_RECOGNIZED/);
     }
-    console.log(`PASS ${label}: preflight somente leitura, credenciais preservadas, 16 migracoes, sessoes legadas bloqueadas, idempotencia e rejeicao de divergencia`);
+    console.log(`PASS ${label}: preflight somente leitura, credenciais preservadas, 17 migracoes, sessoes legadas bloqueadas, idempotencia e rejeicao de divergencia`);
   } finally { await db.$disconnect(); }
 }
 try {

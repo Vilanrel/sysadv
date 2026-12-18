@@ -358,6 +358,7 @@ model UserRole {
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
   role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
   @@id([userId, roleId])
+  @@index([roleId])
 }
 
 model RolePermission {
@@ -366,6 +367,7 @@ model RolePermission {
   role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
   @@id([roleId, permissionId])
+  @@index([permissionId])
 }
 
 model Session {
@@ -438,6 +440,7 @@ model LegalProcess {
   @@unique([organizationId, npu])
   @@index([organizationId])
   @@index([organizationId, deletedAt, updatedAt]) // listagem de processos ativos ordenada por atualização
+  @@index([deletedById])
 }
 
 model ProcessFieldEvidence {
@@ -466,6 +469,8 @@ model ProcessFieldEvidence {
   validatedBy    User? @relation("ValidatedBy", fields: [validatedById], references: [id], onDelete: SetNull)
   @@index([processId, fieldName])
   @@index([processId, createdAt]) // detalhes do processo: evidências mais recentes primeiro
+  @@index([documentId])
+  @@index([validatedById])
 }
 
 model Document {
@@ -493,6 +498,8 @@ model Document {
   @@unique([organizationId, storageKey])
   @@index([organizationId, processId])
   @@index([templateId])
+  @@index([processId])
+  @@index([uploadedById])
 }
 
 model DocumentTemplate {
@@ -516,6 +523,7 @@ model DocumentTemplate {
   blocks         DocumentBlock[]
   documents      Document[]
   @@index([organizationId, active, updatedAt])
+  @@index([createdById])
 }
 
 model DocumentTemplateVersion {
@@ -527,6 +535,7 @@ model DocumentTemplateVersion {
   createdAt      DateTime @default(now())
   template       DocumentTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
   @@unique([templateId, version])
+  @@index([changedById])
 }
 
 model DocumentBlock {
@@ -564,6 +573,8 @@ model AuditEvent {
   process        LegalProcess? @relation(fields: [processId], references: [id], onDelete: SetNull)
   @@index([organizationId, createdAt])
   @@index([processId])
+  @@index([userId])
+  @@index([entityId])
 }
 
 
@@ -595,6 +606,7 @@ model IntegrationRequest {
   @@index([organizationId, createdAt])
   @@index([organizationId, success, createdAt])
   @@index([processId, createdAt])
+  @@index([userId])
 }
 
 model Calculation {
@@ -631,6 +643,7 @@ model CalculationVersion {
   calculation   Calculation @relation(fields: [calculationId], references: [id], onDelete: Cascade)
   validatedBy   User? @relation("CalculationVersionValidatedBy", fields: [validatedById], references: [id], onDelete: SetNull)
   @@unique([calculationId, version])
+  @@index([validatedById])
 }
 
 model PjeCalcPackage {
@@ -662,6 +675,7 @@ model PjeCalcExecution {
   agent         PjeCalcAgent? @relation(fields: [agentId], references: [id], onDelete: SetNull)
   @@index([calculationId, createdAt])
   @@index([agentId, status])
+  @@index([inputPackageId])
 }
 
 model PjeCalcArtifact {
@@ -677,6 +691,7 @@ model PjeCalcArtifact {
   createdAt     DateTime @default(now())
   calculation   Calculation @relation(fields: [calculationId], references: [id], onDelete: Cascade)
   @@index([calculationId, createdAt])
+  @@index([executionId])
 }
 
 model PjeCalcAgent {
@@ -807,6 +822,8 @@ model OfficialPublication {
   @@unique([organizationId, fingerprint])
   @@index([organizationId, npu, publishedAt])
   @@index([processId, publishedAt])
+  @@index([sourceId])
+  @@index([externalId])
 }
 
 model PublicationParty {
@@ -840,6 +857,7 @@ model PublicationMovementLink {
   publication   OfficialPublication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
   @@unique([publicationId, movementRef])
   @@index([publicationId])
+  @@index([linkedById])
 }
 
 model UserSecurityEvent {
@@ -856,6 +874,7 @@ model UserSecurityEvent {
   actor          User?    @relation("SecurityEventActor", fields: [actorId], references: [id], onDelete: SetNull)
   @@index([organizationId, createdAt])
   @@index([userId, createdAt])
+  @@index([actorId])
 }
 
 
@@ -892,6 +911,7 @@ model Person {
 
   @@unique([organizationId, taxId])
   @@index([organizationId, active, name])
+  @@index([taxId])
 }
 
 model ProcessPersonLink {
@@ -940,6 +960,12 @@ model WorkTask {
   @@index([organizationId, status, dueAt])
   @@index([organizationId, assignedToId, dueAt])
   @@index([boardColumnId])
+  @@index([createdById])
+  @@index([assignedToId])
+  @@index([processId])
+  @@index([personId])
+  @@index([publicationId])
+  @@index([sourceId])
 }
 
 model TaskChecklistItem {
@@ -955,6 +981,7 @@ model TaskChecklistItem {
   task           WorkTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@index([taskId, position])
+  @@index([completedById])
 }
 
 model KanbanBoard {
@@ -1005,6 +1032,9 @@ model CalendarEvent {
 
   @@index([organizationId, startsAt])
   @@index([organizationId, responsibleId, startsAt])
+  @@index([createdById])
+  @@index([responsibleId])
+  @@index([processId])
 }
 
 model CourtHoliday {
@@ -1048,6 +1078,7 @@ model JudicialConnection {
   jobs                   JudicialJob[]
   records                JudicialRecordVersion[]
   @@index([organizationId, status, sourceCode])
+  @@index([reviewedById])
 }
 
 model JudicialJob {
@@ -1081,6 +1112,9 @@ model JudicialJob {
   @@unique([organizationId, idempotencyKey])
   @@index([status, retryAt, lockedUntil])
   @@index([organizationId, connectionId, createdAt])
+  @@index([connectionId])
+  @@index([createdById])
+  @@index([processId])
 }
 
 // Todo snapshot de resposta tem proveniencia e hash; republicacoes nunca substituem o historico.
@@ -1099,6 +1133,9 @@ model JudicialRecordVersion {
   connection     JudicialConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
   @@unique([organizationId, connectionId, namespace, externalId, contentHash])
   @@index([organizationId, publicationId])
+  @@index([connectionId])
+  @@index([externalId])
+  @@index([publicationId])
 }
 
 // Pesquisa de jurisprudencia nao entra automaticamente como andamento do processo.
@@ -1117,6 +1154,7 @@ model JudicialResearchResult {
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@unique([organizationId, sourceCode, externalId, contentHash])
   @@index([organizationId, sourceCode, fetchedAt])
+  @@index([externalId])
 }
 
 model JudicialInternalRead {
@@ -1127,6 +1165,8 @@ model JudicialInternalRead {
   readAt         DateTime @default(now())
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@index([organizationId, publicationId, readAt])
+  @@index([publicationId])
+  @@index([userId])
 }
 
 // Outbox interna: a existencia do evento nao significa envio de e-mail ou ciencia oficial.
@@ -1154,6 +1194,8 @@ model JudicialQuarantine {
   occurredAt     DateTime @default(now())
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@index([organizationId, occurredAt])
+  @@index([connectionId])
+  @@index([jobId])
 }
 
 // Historico operacional e financeiro sao persistentes; nao ha pagamentos reais externos.
@@ -1184,6 +1226,10 @@ model OfficeIntake {
   timeEntries TimeEntry[]
   @@index([organizationId,status,occurredAt])
   @@index([organizationId,clientId])
+  @@index([clientId])
+  @@index([processId])
+  @@index([createdById])
+  @@index([responsibleId])
 }
 
 model FeeAgreement {
@@ -1214,6 +1260,10 @@ model FeeAgreement {
   @@unique([organizationId,code])
   @@index([organizationId,status,createdAt])
   @@index([organizationId,clientId])
+  @@index([clientId])
+  @@index([processId])
+  @@index([intakeId])
+  @@index([createdById])
 }
 
 model FinancialEntry {
@@ -1245,6 +1295,11 @@ model FinancialEntry {
   payments FinancialPayment[]
   @@index([organizationId,kind,dueOn])
   @@index([organizationId,personId])
+  @@index([createdById])
+  @@index([personId])
+  @@index([processId])
+  @@index([intakeId])
+  @@index([agreementId])
 }
 
 model FinancialPayment {
@@ -1264,6 +1319,8 @@ model FinancialPayment {
   creator User @relation("FinancialPaymentCreator",fields:[createdById],references:[id],onDelete:Restrict)
   @@unique([organizationId,idempotencyKey])
   @@index([organizationId,entryId,paidOn])
+  @@index([entryId])
+  @@index([createdById])
 }
 
 model TimeEntry {
@@ -1292,6 +1349,11 @@ model TimeEntry {
   task WorkTask? @relation(fields:[taskId],references:[id],onDelete:SetNull)
   @@index([organizationId,userId,workOn])
   @@index([organizationId,status,workOn])
+  @@index([userId])
+  @@index([approverId])
+  @@index([processId])
+  @@index([intakeId])
+  @@index([taskId])
 }
 
 model OfficeSettings {
@@ -1332,6 +1394,7 @@ model DeadlineRule {
   deadlines      DeadlineCase[]
   @@unique([organizationId, code, version])
   @@index([organizationId, branch, active])
+  @@index([approvedById])
 }
 
 model CourtCalendarCoverage {
@@ -1348,6 +1411,7 @@ model CourtCalendarCoverage {
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@unique([organizationId, tribunalCode, state, city, year])
   @@index([organizationId, year])
+  @@index([verifiedById])
 }
 
 model CourtSuspension {
@@ -1364,6 +1428,7 @@ model CourtSuspension {
   createdAt      DateTime @default(now())
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@index([organizationId, from, to])
+  @@index([approvedById])
 }
 
 model DeadlineCase {
@@ -1403,6 +1468,10 @@ model DeadlineCase {
   alerts             DeadlineAlert[]
   @@index([organizationId, legalDueOn, status])
   @@index([organizationId, processId])
+  @@index([processId])
+  @@index([createdById])
+  @@index([ruleId])
+  @@index([reviewerId])
 }
 
 // Alerts stay stored; in-app feed reads only reviewed cases. No external sending in v0.10.1.
@@ -1419,6 +1488,7 @@ model DeadlineAlert {
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   @@unique([deadlineId, kind])
   @@index([organizationId, scheduledOn, acknowledgedAt])
+  @@index([acknowledgedById])
 }
 
 model CrmOpportunity {
@@ -1449,6 +1519,9 @@ model CrmOpportunity {
   @@index([organizationId, ownerId])
   @@index([organizationId, temperature, updatedAt])
   @@index([organizationId, origin, updatedAt])
+  @@index([clientId])
+  @@index([intakeId])
+  @@index([ownerId])
 }
 
 model Diligence {
@@ -1475,6 +1548,9 @@ model Diligence {
 
   @@index([organizationId,status,scheduledAt])
   @@index([organizationId,correspondentId])
+  @@index([processId])
+  @@index([correspondentId])
+  @@index([createdById])
 }
 
 model WorkflowRule {
@@ -1496,6 +1572,8 @@ model WorkflowRule {
   assignee User? @relation("WorkflowRuleAssignee",fields:[assignedToId],references:[id],onDelete:SetNull)
   runs WorkflowRun[]
   @@index([organizationId,event,enabled])
+  @@index([createdById])
+  @@index([assignedToId])
 }
 
 model WorkflowRun {
@@ -1510,6 +1588,8 @@ model WorkflowRun {
   rule WorkflowRule @relation(fields:[ruleId],references:[id],onDelete:Restrict)
   @@unique([organizationId,ruleId,eventKey])
   @@index([organizationId,createdAt])
+  @@index([ruleId])
+  @@index([taskId])
 }
 
 model NotificationInbox {
@@ -1527,6 +1607,8 @@ model NotificationInbox {
   recipient User @relation("NotificationRecipient",fields:[recipientId],references:[id],onDelete:Cascade)
   @@unique([organizationId,recipientId,sourceType,sourceId])
   @@index([organizationId,recipientId,readAt,createdAt])
+  @@index([recipientId])
+  @@index([sourceId])
 }
 
 model AssetResearchRequest {
@@ -1550,6 +1632,9 @@ model AssetResearchRequest {
   requester User @relation("AssetResearchRequester",fields:[requesterId],references:[id],onDelete:Restrict)
   @@index([organizationId,status,createdAt])
   @@index([organizationId,processId])
+  @@index([processId])
+  @@index([subjectPersonId])
+  @@index([requesterId])
 }
 
 model OfficeSubscription {
@@ -1588,6 +1673,8 @@ model NotificationEmailDelivery {
   notification NotificationInbox @relation(fields:[notificationId],references:[id],onDelete:Cascade)
   @@index([status,nextAttemptAt,createdAt])
   @@index([organizationId,recipientId,status])
+  @@index([recipientId])
+  @@index([providerMessageId])
 }
 
 model CrmInteraction {
@@ -1604,6 +1691,8 @@ model CrmInteraction {
   opportunity CrmOpportunity @relation(fields:[opportunityId],references:[id],onDelete:Cascade)
   author User @relation("CrmInteractionAuthor",fields:[authorId],references:[id],onDelete:Restrict)
   @@index([organizationId,opportunityId,occurredAt])
+  @@index([opportunityId])
+  @@index([authorId])
 }
 
 model UserOnboardingProgress {
@@ -1629,6 +1718,7 @@ model LegalCitationAttestation {
   organization Organization @relation(fields:[organizationId],references:[id],onDelete:Cascade)
   reviewer User @relation("CitationReviewer",fields:[reviewerId],references:[id],onDelete:Restrict)
   @@index([organizationId,reviewedAt])
+  @@index([reviewerId])
 }
 
 model LegalAiSettings {
