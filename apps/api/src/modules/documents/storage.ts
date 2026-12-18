@@ -24,9 +24,7 @@ export async function storeBytes(bytes: Buffer) {
 	const key = randomUUID();
 	const sha256 = createHash('sha256').update(bytes).digest('hex');
 	if (env.STORAGE_DRIVER === 'db') {
-		await prisma.documentBlob.create({
-			data: { storageKey: key, bytes, sha256, sizeBytes: bytes.length },
-		});
+		await prisma.$executeRaw`INSERT INTO "DocumentBlob" ("storageKey", "bytes", "sha256", "sizeBytes") VALUES (${key}, ${bytes}, ${sha256}, ${bytes.length})`;
 	} else {
 		await mkdir(root, { recursive: true });
 		await writeFile(safeStoragePath(key), bytes, { flag: 'wx' });
@@ -36,16 +34,16 @@ export async function storeBytes(bytes: Buffer) {
 
 export async function readStoredBytes(key: string): Promise<Buffer> {
 	if (env.STORAGE_DRIVER === 'db') {
-		const blob = await prisma.documentBlob.findUnique({ where: { storageKey: key } });
-		if (!blob) throw new Error('STORED_BYTES_NOT_FOUND');
-		return Buffer.from(blob.bytes);
+		const rows = await prisma.$queryRaw<Array<{ bytes: Buffer }>>`SELECT "bytes" FROM "DocumentBlob" WHERE "storageKey" = ${key}`;
+		if (!rows[0]) throw new Error('STORED_BYTES_NOT_FOUND');
+		return Buffer.from(rows[0].bytes);
 	}
 	return readFile(safeStoragePath(key));
 }
 
 export async function deleteStoredBytes(key: string): Promise<void> {
 	if (env.STORAGE_DRIVER === 'db') {
-		await prisma.documentBlob.deleteMany({ where: { storageKey: key } });
+		await prisma.$executeRaw`DELETE FROM "DocumentBlob" WHERE "storageKey" = ${key}`;
 		return;
 	}
 	await unlink(safeStoragePath(key));
