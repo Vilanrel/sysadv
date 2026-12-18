@@ -783,37 +783,37 @@ td a { font-weight: 600; }
 .tag-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .tag-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
-/* Imagem da Justiça e card de login uniformes: mesma altura, topo e base. */
-.login-page { align-items: stretch; }
-.login-justice-side { align-self: stretch; max-height: none; height: auto; }
-.login-panel { position: relative; align-content: stretch; }
-.login-card { height: 100%; align-content: center; }
-.login-copyright { position: absolute; top: calc(100% + 14px); right: 0; white-space: nowrap; }
-@media (max-width: 860px) {
-  .login-copyright { position: static; white-space: normal; }
-}
-
-/* Login centralizado (protótipo aprovado em 2026-12-18) — bloco consolidado:
-   card único no centro, imagem da Justiça ao lado com a mesma altura,
-   sem hero lateral. Restaurado após sobrescrita acidental entre PRs. */
+/* Login (forma final aprovada em 2026-12-18): conjunto compacto e centrado,
+   imagem da Justiça colada ao card, mesma altura, cantos internos retos.
+   Consolidação dos blocos iterativos anteriores, sem mudança visual. */
 .login-page {
-  display: flex; align-items: stretch; justify-content: center;
-  gap: clamp(24px, 5vw, 72px);
-  min-height: 100vh; padding: 32px 20px; box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 380px);
+  grid-template-rows: minmax(0, min(660px, calc(100dvh - 64px)));
+  justify-content: center;
+  align-items: stretch;
+  align-content: center;
+  gap: 0;
+  min-height: 100dvh;
+  padding: 32px 20px;
+  box-sizing: border-box;
   background: radial-gradient(1200px 600px at 50% 0%, #22407f 0%, transparent 60%), linear-gradient(160deg, var(--navy-900), var(--navy-950));
 }
 .login-hero { display: none; }
-.login-justice-side {
-  width: min(420px, 38vw); align-self: stretch; height: auto; max-height: none;
-  object-fit: cover; border-radius: var(--radius-lg);
-  box-shadow: 0 24px 60px rgb(0 0 0 / .35);
-}
-.login-panel { position: relative; display: grid; place-items: center; align-content: stretch; background: transparent; padding: 0; overflow: visible; }
 .justice-watermark { display: none; }
+.login-justice-side {
+  width: 100%; height: 100%; min-height: 0; max-height: none;
+  align-self: stretch; object-fit: cover;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.login-panel {
+  position: relative; display: grid; place-items: center; align-content: stretch;
+  width: 100%; min-height: 0; padding: 0; overflow: visible; background: transparent;
+}
 .login-card {
-  position: relative; z-index: 1; width: min(400px, 100%); height: 100%;
+  position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0;
   display: grid; gap: 18px; align-content: center;
-  background: var(--surface); border-radius: var(--radius-lg);
+  background: var(--surface); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   padding: 36px 32px 28px; box-shadow: 0 24px 60px rgb(0 0 0 / .35);
   box-sizing: border-box;
 }
@@ -821,45 +821,8 @@ td a { font-weight: 600; }
 .login-form-title { text-align: center; }
 .login-copyright { position: absolute; top: calc(100% + 14px); right: 0; white-space: nowrap; color: #a9b6d6; font-size: 12px; }
 @media (max-width: 860px) {
-  .login-justice-side { display: none; }
-  .login-copyright { position: static; white-space: normal; text-align: center; }
-}
-
-/* Refino do login (screenshot 2026-12-18): conjunto centrado de verdade,
-   card cabendo na tela, imagem e card uniformes sem vão excessivo. */
-.login-page {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 400px);
-  justify-content: center;
-  align-items: stretch;
-  gap: clamp(24px, 4vw, 56px);
-  min-height: 100dvh;
-}
-.login-justice-side { width: 100%; height: 100%; }
-.login-panel { width: 100%; }
-.login-card { width: 100%; height: 100%; }
-@media (max-width: 860px) {
-  .login-page { grid-template-columns: minmax(0, 400px); }
-}
-
-/* Login cabendo na tela: altura da grade limitada à viewport. */
-.login-page { grid-template-rows: minmax(0, calc(100dvh - 64px)); }
-.login-justice-side, .login-panel, .login-card { min-height: 0; }
-@media (max-width: 860px) {
-  .login-page { grid-template-rows: none; }
-}
-
-/* Imagem e login menores e colados (pedido de Vanilton, 2026-12-18):
-   conjunto compacto, sem vão, cantos internos retos. */
-.login-page {
-  grid-template-columns: minmax(0, 340px) minmax(0, 380px);
-  grid-template-rows: minmax(0, min(660px, calc(100dvh - 64px)));
-  gap: 0;
-  align-content: center;
-}
-.login-justice-side { border-radius: var(--radius-lg) 0 0 var(--radius-lg); box-shadow: none; }
-.login-card { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
-@media (max-width: 860px) {
   .login-page { grid-template-columns: minmax(0, 380px); grid-template-rows: none; }
+  .login-justice-side { display: none; }
   .login-card { border-radius: var(--radius-lg); }
+  .login-copyright { position: static; white-space: normal; text-align: center; }
 }
