@@ -58,6 +58,7 @@ export function LoginPage() {
         </div>
       </div>
     </section>
+    <img className="login-justice-side" src="/brand/justice-hero.webp" alt="" aria-hidden="true" />
     <section className="login-panel login-panel-ds" aria-label="Acesso ao sistema">
       <svg className="justice-watermark" aria-hidden="true" viewBox="0 0 240 260" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">

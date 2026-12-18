@@ -803,3 +803,16 @@ td a { font-weight: 600; }
 .login-card-identity { display: grid; }
 .login-form-title { text-align: center; }
 .login-copyright { color: #a9b6d6; text-align: center; }
+
+/* Logo/imagem da Justiça ao lado do card, conjunto centralizado. */
+.login-page { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 72px); }
+.login-justice-side {
+  width: min(420px, 38vw);
+  max-height: 78vh;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+}
+@media (max-width: 860px) {
+  .login-justice-side { display: none; }
+}
