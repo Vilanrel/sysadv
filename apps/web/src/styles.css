@@ -841,3 +841,10 @@ td a { font-weight: 600; }
 @media (max-width: 860px) {
   .login-page { grid-template-columns: minmax(0, 400px); }
 }
+
+/* Login cabendo na tela: altura da grade limitada à viewport. */
+.login-page { grid-template-rows: minmax(0, calc(100dvh - 64px)); }
+.login-justice-side, .login-panel, .login-card { min-height: 0; }
+@media (max-width: 860px) {
+  .login-page { grid-template-rows: none; }
+}
