@@ -11,6 +11,8 @@ describe('process create policy', () => {
   });
 
   it('reactivates when the NPU exists but was soft-deleted', () => {
-    expect(decideProcessCreateAction({ deletedAt: new Date('2026-09-18T00:00:00Z') })).toBe('REACTIVATE');
+    expect(decideProcessCreateAction({ deletedAt: new Date('2026-09-18T00:00:00Z') })).toBe(
+      'REACTIVATE',
+    );
   });
 });

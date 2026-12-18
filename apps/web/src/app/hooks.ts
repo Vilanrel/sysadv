@@ -43,9 +43,12 @@ export function usePeopleOptions(q = '', enabled = true) {
   const term = q.trim();
   return useQuery({
     queryKey: referenceKeys.people(term),
-    queryFn: () => apiJson<{ items: PersonOption[] }>(`/people?page=1${term ? `&q=${encodeURIComponent(term)}` : ''}`).then(r => r.items),
+    queryFn: () =>
+      apiJson<{ items: PersonOption[] }>(
+        `/people?page=1${term ? `&q=${encodeURIComponent(term)}` : ''}`,
+      ).then((r) => r.items),
     staleTime: REFERENCE_STALE,
-    placeholderData: previous => previous,
+    placeholderData: (previous) => previous,
     enabled,
   });
 }

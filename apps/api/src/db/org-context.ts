@@ -13,11 +13,11 @@ import { prisma } from './prisma.js';
  * atual); ver docs/operations/RLS.md para o endurecimento completo.
  */
 export async function withOrganizationContext<T>(
-	organizationId: string,
-	fn: (tx: Prisma.TransactionClient) => Promise<T>,
+  organizationId: string,
+  fn: (tx: Prisma.TransactionClient) => Promise<T>,
 ): Promise<T> {
-	return prisma.$transaction(async (tx) => {
-		await tx.$executeRaw`SELECT set_config('app.organization_id', ${organizationId}, true)`;
-		return fn(tx);
-	});
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT set_config('app.organization_id', ${organizationId}, true)`;
+    return fn(tx);
+  });
 }

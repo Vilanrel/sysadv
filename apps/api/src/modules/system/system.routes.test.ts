@@ -8,21 +8,23 @@ describe('system release metadata', () => {
   });
 
   it('advertises the maintained capabilities required by the release', () => {
-    expect(SYSTEM_CAPABILITIES).toEqual(expect.arrayContaining([
-      'api-consumption',
-      'process-update',
-      'process-soft-delete',
-      'process-restore',
-      'datajud-force-refresh',
-      'audit',
-      'user-management',
-      'calculation-drafts',
-      'cnj-npu-validation',
-      'djen-civil-date-preservation',
-      'mfa-totp',
-      'mfa-recovery-codes',
-      'calendar-deadline-revalidation',
-      'session-generation-revocation'
-    ]));
+    expect(SYSTEM_CAPABILITIES).toEqual(
+      expect.arrayContaining([
+        'api-consumption',
+        'process-update',
+        'process-soft-delete',
+        'process-restore',
+        'datajud-force-refresh',
+        'audit',
+        'user-management',
+        'calculation-drafts',
+        'cnj-npu-validation',
+        'djen-civil-date-preservation',
+        'mfa-totp',
+        'mfa-recovery-codes',
+        'calendar-deadline-revalidation',
+        'session-generation-revocation',
+      ]),
+    );
   });
 });

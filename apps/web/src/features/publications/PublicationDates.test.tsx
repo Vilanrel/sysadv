@@ -21,11 +21,23 @@ const realTime = '2026-11-21T16:45:00.000Z';
 const realTimeDisplay = new Date(realTime).toLocaleString('pt-BR');
 
 it('shows only the DJEN civil day in the publication list and detail while keeping real publication times', async () => {
-  vi.stubGlobal('fetch', async () => Response.json([
-    { id: 'djen', actType: 'Aviso do DJEN', title: 'Edital', publishedAt: capturedAt, publishedOn: civilDate },
-    { id: 'manual', actType: 'Importação manual', publishedAt: realTime, publishedOn: null }
-  ]));
-  render(<MemoryRouter><PublicationsPage /></MemoryRouter>);
+  vi.stubGlobal('fetch', async () =>
+    Response.json([
+      {
+        id: 'djen',
+        actType: 'Aviso do DJEN',
+        title: 'Edital',
+        publishedAt: capturedAt,
+        publishedOn: civilDate,
+      },
+      { id: 'manual', actType: 'Importação manual', publishedAt: realTime, publishedOn: null },
+    ]),
+  );
+  render(
+    <MemoryRouter>
+      <PublicationsPage />
+    </MemoryRouter>,
+  );
 
   const djen = (await screen.findByText('Aviso do DJEN')).closest('tr')!;
   const manual = screen.getByText('Importação manual').closest('tr')!;
@@ -38,15 +50,29 @@ it('shows only the DJEN civil day in the publication list and detail while keepi
 });
 
 it('shows only the DJEN civil day in the timeline while keeping the movement time', async () => {
-  vi.stubGlobal('fetch', async (url: string) => url.endsWith('/timeline')
-    ? Response.json({ items: [
-        { id: 'djen', type: 'PUBLICATION', label: 'Edital do DJEN', date: capturedAt, civilDate },
-        { id: 'movement', type: 'MOVEMENT', label: 'Andamento processual', date: realTime }
-      ] })
-    : Response.json({ id: 'process', npu: '1051528-57.2024.8.26.0053' }));
-  render(<MemoryRouter initialEntries={['/processes/process']}><Routes>
-    <Route path="/processes/:id" element={<ProcessDetailsPage />} />
-  </Routes></MemoryRouter>);
+  vi.stubGlobal('fetch', async (url: string) =>
+    url.endsWith('/timeline')
+      ? Response.json({
+          items: [
+            {
+              id: 'djen',
+              type: 'PUBLICATION',
+              label: 'Edital do DJEN',
+              date: capturedAt,
+              civilDate,
+            },
+            { id: 'movement', type: 'MOVEMENT', label: 'Andamento processual', date: realTime },
+          ],
+        })
+      : Response.json({ id: 'process', npu: '1051528-57.2024.8.26.0053' }),
+  );
+  render(
+    <MemoryRouter initialEntries={['/processes/process']}>
+      <Routes>
+        <Route path="/processes/:id" element={<ProcessDetailsPage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
 
   const djen = (await screen.findByText('Edital do DJEN')).closest('article')!;
   const movement = screen.getByText('Andamento processual').closest('article')!;

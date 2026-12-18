@@ -1,10 +1,39 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { mfaChallengeSchema, type MfaChallenge } from '@sysadv/contracts';
 import { apiFetch, apiJson, authToken } from './api';
 import { queryClient } from '../../app/query-client';
 
-type User = { id: string; name: string; email: string; passwordChangeRequired?: boolean; mfaEnabled?: boolean; mfaRequired?: boolean; organization: { id: string; name: string }; roleCodes: string[]; permissionCodes: string[] };
-type Auth = { user: User | null; loading: boolean; login: (email: string, password: string) => Promise<MfaChallenge | undefined>; verifyMfa: (challengeToken: string, code: string) => Promise<{ recoveryCodes: string[]; usedRecoveryCode: boolean }>; logout: () => Promise<void>; reload: () => Promise<void>; has: (p: string) => boolean };
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  passwordChangeRequired?: boolean;
+  mfaEnabled?: boolean;
+  mfaRequired?: boolean;
+  organization: { id: string; name: string };
+  roleCodes: string[];
+  permissionCodes: string[];
+};
+type Auth = {
+  user: User | null;
+  loading: boolean;
+  login: (email: string, password: string) => Promise<MfaChallenge | undefined>;
+  verifyMfa: (
+    challengeToken: string,
+    code: string,
+  ) => Promise<{ recoveryCodes: string[]; usedRecoveryCode: boolean }>;
+  logout: () => Promise<void>;
+  reload: () => Promise<void>;
+  has: (p: string) => boolean;
+};
 
 const Ctx = createContext<Auth | null>(null);
 
@@ -23,28 +52,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
-
-  const login = useCallback(async (email: string, password: string) => {
-    const r = await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-    if (!r.ok) throw new Error('INVALID_CREDENTIALS');
-    const d = await r.json();
-    const challenge = mfaChallengeSchema.safeParse(d);
-    if (challenge.success) return challenge.data;
-    if (!d.accessToken) throw new Error('INVALID_RESPONSE');
-    authToken.set(d.accessToken);
-    // Uma única consulta a /auth/me traz organização e permissões completas.
-    await load();
+  useEffect(() => {
+    void load();
   }, [load]);
 
-  const verifyMfa = useCallback(async (challengeToken: string, code: string) => {
-    const result = await apiJson<{ accessToken: string; recoveryCodes?: string[]; usedRecoveryCode?: boolean }>('/auth/mfa/verify',
-      { method: 'POST', body: JSON.stringify({ challengeToken, code }) });
-    if (!result.accessToken) throw new Error('INVALID_RESPONSE');
-    authToken.set(result.accessToken);
-    await load();
-    return { recoveryCodes: result.recoveryCodes ?? [], usedRecoveryCode: Boolean(result.usedRecoveryCode) };
-  }, [load]);
+  const login = useCallback(
+    async (email: string, password: string) => {
+      const r = await apiFetch('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
+      if (!r.ok) throw new Error('INVALID_CREDENTIALS');
+      const d = await r.json();
+      const challenge = mfaChallengeSchema.safeParse(d);
+      if (challenge.success) return challenge.data;
+      if (!d.accessToken) throw new Error('INVALID_RESPONSE');
+      authToken.set(d.accessToken);
+      // Uma única consulta a /auth/me traz organização e permissões completas.
+      await load();
+    },
+    [load],
+  );
+
+  const verifyMfa = useCallback(
+    async (challengeToken: string, code: string) => {
+      const result = await apiJson<{
+        accessToken: string;
+        recoveryCodes?: string[];
+        usedRecoveryCode?: boolean;
+      }>('/auth/mfa/verify', { method: 'POST', body: JSON.stringify({ challengeToken, code }) });
+      if (!result.accessToken) throw new Error('INVALID_RESPONSE');
+      authToken.set(result.accessToken);
+      await load();
+      return {
+        recoveryCodes: result.recoveryCodes ?? [],
+        usedRecoveryCode: Boolean(result.usedRecoveryCode),
+      };
+    },
+    [load],
+  );
 
   const logout = useCallback(async () => {
     await apiFetch('/auth/logout', { method: 'POST' }).catch(() => undefined);
@@ -58,7 +104,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const permissions = useMemo(() => new Set(user?.permissionCodes ?? []), [user]);
   const has = useCallback((p: string) => permissions.has(p), [permissions]);
 
-  const value = useMemo<Auth>(() => ({ user, loading, login, verifyMfa, logout, reload: load, has }), [user, loading, login, verifyMfa, logout, load, has]);
+  const value = useMemo<Auth>(
+    () => ({ user, loading, login, verifyMfa, logout, reload: load, has }),
+    [user, loading, login, verifyMfa, logout, load, has],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

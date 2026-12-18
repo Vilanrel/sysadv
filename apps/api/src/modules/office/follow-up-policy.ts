@@ -14,8 +14,11 @@ export function followUpWhere(
     status: { in: [...activeStatuses] },
   };
   switch (filter) {
-    case 'OVERDUE': return { ...base, nextContactAt: { lt: now } };
-    case 'UPCOMING': return { ...base, nextContactAt: { gte: now } };
-    case 'UNSCHEDULED': return { ...base, nextContactAt: null };
+    case 'OVERDUE':
+      return { ...base, nextContactAt: { lt: now } };
+    case 'UPCOMING':
+      return { ...base, nextContactAt: { gte: now } };
+    case 'UNSCHEDULED':
+      return { ...base, nextContactAt: null };
   }
 }
