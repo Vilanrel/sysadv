@@ -4,6 +4,7 @@ import { requirePermission } from '../../security/authorize.js';
 import { requireModule } from '../commercial/module-entitlements.js';
 import {legalAiProviderFailure,resolveLegalAiConfig} from './legal-ai-settings.js';
 import { legalAiMessages, legalDraftInput } from './legal-ai-policy.js';
+import { createPseudonymizer } from './pseudonymize.js';
 import {citationReviewInput,extractCitationCandidates} from './citation-review.js';
 import {citationAttestationInput} from './citation-attestation-policy.js';
 import {prisma} from '../../db/prisma.js';
@@ -49,15 +50,21 @@ export async function legalAiRoutes(app:FastifyInstance) {
     if (!config.enabled || !config.apiKey) return reply.code(503).send({error:'LEGAL_AI_NOT_CONFIGURED'});
     const parsed=legalDraftInput.safeParse(req.body);
     if(!parsed.success) return reply.code(400).send({error:'VALIDATION_ERROR'});
-    // A chamada e somente de texto: nao acessa autonomamente dados judiciais ou do cliente.
-    // O profissional deve inserir apenas informacoes que esteja autorizado a compartilhar.
+    // Pseudonimizacao pre-IA: CPF/CNPJ/e-mail/telefone/processo/OAB viram
+    // marcadores antes de sair para o provedor e sao restaurados na resposta.
+    // O mapa fica so nesta requisicao; nomes livres nao sao detectaveis, por
+    // isso a autorizacao explicita e a revisao humana continuam obrigatorias.
+    const pseudonymizer=createPseudonymizer();
+    const safeInput={...parsed.data,
+      instructions:pseudonymizer.apply(parsed.data.instructions),
+      referenceText:pseudonymizer.apply(parsed.data.referenceText)};
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),30000);
     try {
       const response=await fetch('https://api.openai.com/v1/chat/completions',{
         method:'POST',
         headers:{Authorization:`Bearer ${config.apiKey}`,'Content-Type':'application/json'},
-        body:JSON.stringify({model:config.model,messages:legalAiMessages(parsed.data),temperature:0.2,max_completion_tokens:3200}),
+        body:JSON.stringify({model:config.model,messages:legalAiMessages(safeInput),temperature:0.2,max_completion_tokens:3200}),
         signal:controller.signal,
       });
       if(!response.ok){
@@ -77,7 +84,7 @@ export async function legalAiRoutes(app:FastifyInstance) {
       const payload=await response.json() as {choices?:{message?:{content?:string}}[]};
       const text=payload.choices?.[0]?.message?.content?.trim();
       if(!text) return reply.code(502).send({error:'LEGAL_AI_EMPTY_RESPONSE'});
-      return {draft:text,requiresHumanReview:true,sourceVerificationRequired:true,stored:false};
+      return {draft:pseudonymizer.restore(text),requiresHumanReview:true,sourceVerificationRequired:true,stored:false,pseudonymized:{total:pseudonymizer.total(),counts:pseudonymizer.counts()}};
     }catch(e){
       req.log.warn({name:(e as Error).name},'Falha no rascunho IA');
       return reply.code(502).send({error:'LEGAL_AI_PROVIDER_UNAVAILABLE'});
