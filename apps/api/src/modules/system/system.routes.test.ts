@@ -4,7 +4,7 @@ import { SYSTEM_CAPABILITIES, SYSTEM_VERSION } from './system.routes.js';
 describe('system release metadata', () => {
   it('exposes the deployed release version', () => {
     expect(SYSTEM_VERSION).toMatch(/^\d{8}\d{2}$/);
-    expect(SYSTEM_VERSION).toBe('2026112101');
+    expect(SYSTEM_VERSION).toBe('2026121801');
   });
 
   it('advertises the maintained capabilities required by the release', () => {

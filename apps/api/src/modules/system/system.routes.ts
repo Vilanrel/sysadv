@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-export const SYSTEM_VERSION = '2026112101';
+export const SYSTEM_VERSION = '2026121801';
 export const SYSTEM_CAPABILITIES = [
   'cnj-npu-validation', 'djen-civil-date-preservation', 'mfa-totp', 'mfa-recovery-codes',
   'calendar-deadline-revalidation', 'session-generation-revocation',

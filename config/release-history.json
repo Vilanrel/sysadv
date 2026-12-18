@@ -10,5 +10,11 @@
     "date": "2026-11-21",
     "sequence": 1,
     "note": "Entrega local: validacao CNJ, datas DJEN, MFA e impacto de calendarios em prazos aprovados."
+  },
+  {
+    "release": "2026121801",
+    "date": "2026-12-18",
+    "sequence": 1,
+    "note": "Publicacao Render+Neon, pacote semana 1 (hardening/higiene) e versao na tela de login. Sem mudanca de schema."
   }
 ]
