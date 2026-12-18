@@ -3,7 +3,7 @@ name: sysadv
 services:
   sysadv-postgres:
     container_name: sysadv-db
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_DB: sysadv
       POSTGRES_USER: sysadv
