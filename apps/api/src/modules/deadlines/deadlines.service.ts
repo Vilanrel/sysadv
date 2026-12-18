@@ -23,24 +23,24 @@ import {
  * de regra, calendário, cálculo e auditoria. As rotas ficam só com HTTP (extração R2, 2026-12-18).
  */
 
-const courtCode = z
+export const courtCode = z
   .string()
   .trim()
   .min(2)
   .max(24)
   .transform((s) => s.toUpperCase());
-const stateCode = z
+export const stateCode = z
   .string()
   .trim()
   .length(2)
   .transform((s) => s.toUpperCase());
-const cityCode = z
+export const cityCode = z
   .string()
   .trim()
   .max(100)
   .default('')
   .transform((s) => s.toLocaleUpperCase('pt-BR'));
-const ruleCode = z.string().regex(/^[A-Z][A-Z0-9_]{2,78}$/);
+export const ruleCode = z.string().regex(/^[A-Z][A-Z0-9_]{2,78}$/);
 export const previewSchema = z
   .object({
     ruleCode,
