@@ -782,3 +782,37 @@ td a { font-weight: 600; }
 .tag-chip { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
 .tag-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .tag-option { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* Login centralizado (protótipo aprovado em 2026-12-18): card único no
+   centro da tela sobre o fundo azul-marinho da marca, sem hero lateral. */
+.login-page {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 32px 20px;
+  background: radial-gradient(1200px 600px at 50% 0%, #22407f 0%, transparent 60%), linear-gradient(160deg, var(--navy-900), var(--navy-950));
+}
+.login-hero { display: none; }
+.login-panel { background: transparent; padding: 0; overflow: visible; }
+.justice-watermark { display: none; }
+.login-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px 28px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+}
+.login-card-identity { display: grid; }
+.login-form-title { text-align: center; }
+.login-copyright { color: #a9b6d6; text-align: center; }
+
+/* Logo/imagem da Justiça ao lado do card, conjunto centralizado. */
+.login-page { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 72px); }
+.login-justice-side {
+  width: min(420px, 38vw);
+  max-height: 78vh;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .35);
+}
+@media (max-width: 860px) {
+  .login-justice-side { display: none; }
+}
