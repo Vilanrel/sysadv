@@ -23,7 +23,7 @@ export function requireReadyConnection(connection: ConnectionPolicy, operation: 
     if (process.env.JUDICIAL_DJEN_CONTRACT_VALIDATED !== 'true') throw new JudicialPolicyError('DJEN_CONTRACT_NOT_VALIDATED', 409);
     const config = (connection.config ?? {}) as Record<string, unknown>;
     if (!config || typeof config !== 'object' || !['items','data.items','content'].includes(String(config.itemsPath)) ||
-        !['totalPages','totalPaginas','total_pages','page.totalPages','totalElements'].includes(String(config.totalPath))) {
+        !['totalPages','totalPaginas','total_pages','page.totalPages','totalElements','count'].includes(String(config.totalPath))) {
       throw new JudicialPolicyError('DJEN_RESPONSE_MAPPING_REQUIRED', 409);
     }
   }

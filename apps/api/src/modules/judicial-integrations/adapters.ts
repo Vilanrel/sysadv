@@ -28,7 +28,7 @@ export const djenFilterSchema = z.object({
 export type DjenFilters=z.infer<typeof djenFilterSchema>;
 export type DjenItem={externalId:string;processNumber:string;body:string;tribunal:string|null;actType:string;title:string|null;availableOn:string|null;publishedOn:string|null;original:Record<string,unknown>;providerVersion:string|null;sourceUrl:string|null};
 export type DjenPage={items:DjenItem[];totalPages:number;page:number};
-export type DjenMapping={itemsPath:'items'|'data.items'|'content';totalPath:'totalPages'|'totalPaginas'|'total_pages'|'page.totalPages'|'totalElements';fieldMapping?:Record<string,string>};
+export type DjenMapping={itemsPath:'items'|'data.items'|'content';totalPath:'totalPages'|'totalPaginas'|'total_pages'|'page.totalPages'|'totalElements'|'count';fieldMapping?:Record<string,string>};
 const asRecord=(v:unknown):Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};
 export function readMappedPath(value:unknown,path:string):unknown {
   if(!/^[a-zA-Z][\w]*(\.[a-zA-Z][\w]*){0,4}$/.test(path) || path.split('.').some(key=>['constructor','prototype','__proto__'].includes(key)))return undefined;
@@ -54,12 +54,12 @@ export function normalizeDjenItem(raw:unknown,mapping:Record<string,string>={}):
   const item=asRecord(raw);
   function field(key:string,fallback:string){return readMappedPath(item,mapping[key]??fallback);}
   const externalId=safeText(field('externalId','hash'),128)||safeText(item.id,128);
-  const processNumber=cnjNpuDigits(field('npu','numeroProcesso'))??'';
+  const processNumber=cnjNpuDigits(field('npu','numero_processo'))??cnjNpuDigits(item.numeroProcesso)??'';
   const body=safeText(field('content','texto'));
   if(!externalId||!body)throw new JudicialUpstreamError('DJEN_REQUIRED_FIELD_MISSING');
   return {externalId,processNumber,body,tribunal:safeText(field('tribunal','siglaTribunal'),30)||null,
     actType:safeText(field('actType','tipoComunicacao'),100)||'Publicação',title:safeText(field('title','nomeOrgao'),250)||null,
-    availableOn:localDate(field('availableOn','dataDisponibilizacao')),publishedOn:localDate(field('publishedOn','dataPublicacao')),
+    availableOn:localDate(field('availableOn','data_disponibilizacao'))??localDate(item.dataDisponibilizacao),publishedOn:localDate(field('publishedOn','dataPublicacao')),
     providerVersion:safeText(field('providerVersion','versao'),60)||null,
     sourceUrl:safeText(field('sourceUrl','link'),500)||null,original:item};
 }
@@ -67,7 +67,7 @@ export function parseDjenPage(raw:unknown,page:number,pageSize:number,config:Dje
   const items=readMappedPath(raw,config.itemsPath);
   const total=readMappedPath(raw,config.totalPath);
   if(!Array.isArray(items)||!Number.isInteger(Number(total))||Number(total)<0)throw new JudicialUpstreamError('DJEN_SCHEMA_UNVERIFIED',undefined,undefined,raw);
-  const totalPages=config.totalPath==='totalElements'?Math.ceil(Number(total)/pageSize):Number(total);
+  const totalPages=(config.totalPath==='totalElements'||config.totalPath==='count')?Math.ceil(Number(total)/pageSize):Number(total);
   if(totalPages>2000 || items.length>pageSize || (totalPages<page && items.length>0))throw new JudicialUpstreamError('DJEN_PAGE_LIMIT_MISMATCH',undefined,undefined,raw);
   if(totalPages>=page && items.length===0)throw new JudicialUpstreamError('DJEN_PREMATURE_EMPTY_PAGE',undefined,undefined,raw);
   try{return {items:items.map(item=>normalizeDjenItem(item,config.fieldMapping)),totalPages,page};}
@@ -76,13 +76,13 @@ export function parseDjenPage(raw:unknown,page:number,pageSize:number,config:Dje
 export async function fetchDjenPage(input:z.input<typeof djenFilterSchema>,page:number,config:DjenMapping,fetchImpl:typeof fetch=fetch,environment:'PRODUCTION'|'HOMOLOGATION'='PRODUCTION'):Promise<DjenPage>{
   if(!Number.isInteger(page)||page<1||page>2000)throw new JudicialUpstreamError('DJEN_PAGE_LIMIT');
   const filters=djenFilterSchema.parse(input);
-  const params=new URLSearchParams({dataDisponibilizacaoInicio:filters.from,dataDisponibilizacaoFim:filters.to,pagina:String(page),itensPorPagina:String(filters.pageSize)});
+  const params=new URLSearchParams({dataDisponibilizacaoInicio:filters.from,dataDisponibilizacaoFim:filters.to,pagina:String(page),itensPorPagina:String(Math.max(filters.pageSize,5))});
   if(filters.tribunal)params.set('siglaTribunal',filters.tribunal);
   if(filters.oabNumber)params.set('numeroOab',filters.oabNumber);
   if(filters.oabState)params.set('ufOab',filters.oabState);
   if(filters.npu)params.set('numeroProcesso',filters.npu);
   const response=await requestJudicialJson(environment==='HOMOLOGATION'?'DJEN_HOMOLOGATION':'DJEN',`/api/v1/comunicacao?${params}`,{},fetchImpl);
-  return parseDjenPage(response,page,filters.pageSize,config);
+  return parseDjenPage(response,page,Math.max(filters.pageSize,5),config);
 }
 
 export const tjdftSearchSchema=z.object({query:z.string().trim().min(2).max(200),pagina:z.number().int().min(0).max(2000).default(0),tamanho:z.number().int().min(1).max(50).default(10),termosAcessorios:z.array(z.object({campo:z.enum(['base','subbase','origem','uuid','identificador','identificadorOrdenacao','processo','nomeRelator','nomeRevisor','nomeRelatorDesignado','descricaoOrgaoJulgador','dataJulgamento','dataPublicacao','descricaoClasseCnj']),valor:z.string().max(250)}).strict()).max(12).optional()}).strict();
