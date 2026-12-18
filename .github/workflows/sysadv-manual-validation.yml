@@ -46,7 +46,7 @@ jobs:
       LEGAL_AI_ENABLED: "false"
       SYSADV_ALLOW_QA_DATA_WRITES: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
