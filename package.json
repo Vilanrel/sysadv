@@ -16,7 +16,8 @@
     "test:deadlines": "node --experimental-strip-types --test scripts/tests/deadline-engine.test.mjs",
     "lint": "biome lint apps packages prisma/seed.ts",
     "format": "biome format --write apps packages prisma/seed.ts",
-    "format:check": "biome format apps packages prisma/seed.ts"
+    "format:check": "biome format apps packages prisma/seed.ts",
+    "seed:demo": "tsx prisma/seed-demo.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
