@@ -4,6 +4,13 @@ import { prisma } from '../../db/prisma.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import {
+  assertChecklistComplete,
+  TASK_PRIORITIES,
+  TASK_STATUSES,
+  validateChecklistItem,
+  validateTask,
+  validateTaskTransition,
+} from './task-policy.js';
 import {
   defaultColumn,
   ensureDefaultBoard,
@@ -13,13 +20,6 @@ import {
   taskIncludes,
   validateRefs,
 } from './tasks.service.js';
-  assertChecklistComplete,
-  TASK_PRIORITIES,
-  TASK_STATUSES,
-  validateChecklistItem,
-  validateTask,
-  validateTaskTransition,
-} from './task-policy.js';
 
 export async function tasksRoutes(app: FastifyInstance) {
   app.get(
