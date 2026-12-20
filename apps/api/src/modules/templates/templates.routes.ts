@@ -1,61 +1,19 @@
 import type { FastifyInstance } from 'fastify';
-import { sendError } from '../../http/app-error.js';
-import { z } from 'zod';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
-import { audit } from '../audit/audit.service.js';
 import { TemplatesService, TEMPLATE_VARIABLES } from './templates.service.js';
+import {
+  auth,
+  blockFields,
+  fail,
+  fields,
+  generateFields,
+  previewFields,
+  track,
+  updateFields,
+} from './templates.schemas.js';
 
 const service = new TemplatesService();
-const fields = z.object({
-  name: z.string().trim().min(3).max(140),
-  category: z.string().trim().min(1).max(80).default('Geral'),
-  context: z.enum(['PROCESS', 'GENERAL']).default('PROCESS'),
-  description: z.string().max(1000).nullable().optional(),
-  content: z.string().min(1).max(200000),
-  header: z.string().max(10000).nullable().optional(),
-  footer: z.string().max(10000).nullable().optional(),
-});
-const updateFields = fields.extend({ expectedVersion: z.number().int().positive() });
-const blockFields = z.object({
-  name: z.string().trim().min(2).max(140),
-  content: z.string().min(1).max(30000),
-  scope: z.enum(['GENERIC', 'EXCLUSIVE']),
-  templateId: z.string().optional().nullable(),
-  recommended: z.boolean().optional(),
-});
-const previewFields = z.object({
-  processId: z.string().optional(),
-  selectedBlockIds: z.array(z.string()).max(100).default([]),
-  includeHeader: z.boolean().default(true),
-  includeFooter: z.boolean().default(true),
-});
-const generateFields = previewFields.extend({
-  processId: z.string().min(1),
-  fileName: z.string().max(140).optional(),
-  format: z.enum(['PDF', 'DOCX']),
-  description: z.string().max(1000).optional(),
-  isPrivate: z.boolean().default(false),
-  hiddenFromClient: z.boolean().default(false),
-});
-function fail(reply: any, error: any) {
-  return sendError(reply, error);
-}
-function auth(req: any) {
-  return { organizationId: req.auth.organizationId, userId: req.auth.userId };
-}
-async function track(req: any, action: string, id: string, metadata: Record<string, unknown> = {}) {
-  await audit.record({
-    organizationId: req.auth.organizationId,
-    userId: req.auth.userId,
-    entityType: 'DocumentTemplate',
-    entityId: id,
-    action,
-    newValue: metadata,
-    source: 'WEB',
-  });
-}
-
 export async function templatesRoutes(app: FastifyInstance) {
   app.get(
     '/document-templates/variables',
