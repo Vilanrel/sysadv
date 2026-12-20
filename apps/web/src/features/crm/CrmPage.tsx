@@ -16,65 +16,15 @@ import {
   useOfficeList,
   useOfficeReferences,
 } from '../office/OfficeShared';
-
-type Interaction = {
-  id: string;
-  channel: string;
-  summary: string;
-  occurredAt: string;
-  author: { name: string };
-};
-type Opportunity = {
-  id: string;
-  title: string;
-  stage: string;
-  temperature: string;
-  origin: string;
-  estimatedCents: number;
-  clientId: string | null;
-  intakeId: string | null;
-  ownerId: string | null;
-  expectedCloseOn: string | null;
-  notes: string | null;
-  client?: { name: string };
-  owner?: { name: string };
-};
-const stages = [
-  ['LEAD', 'Prospecção'],
-  ['QUALIFIED', 'Qualificação'],
-  ['PROPOSAL', 'Proposta'],
-  ['NEGOTIATION', 'Negociação'],
-  ['WON', 'Ganha'],
-  ['LOST', 'Perdida'],
-];
-const temperatures = [
-  ['HOT', '🔥 Quente'],
-  ['WARM', 'Morno'],
-  ['COLD', 'Frio'],
-];
-const origins = [
-  ['REFERRAL', 'Indicação'],
-  ['WEBSITE', 'Site'],
-  ['WHATSAPP', 'WhatsApp'],
-  ['INSTAGRAM', 'Instagram'],
-  ['GOOGLE', 'Google'],
-  ['EVENT', 'Evento'],
-  ['EXISTING_CLIENT', 'Cliente atual'],
-  ['OTHER', 'Outro'],
-];
-const labelOf = (list: string[][], value: string) => list.find(([v]) => v === value)?.[1] ?? value;
-const fresh = {
-  title: '',
-  stage: 'LEAD',
-  temperature: 'WARM',
-  origin: 'OTHER',
-  estimated: '0,00',
-  clientId: '',
-  intakeId: '',
-  ownerId: '',
-  expectedCloseOn: '',
-  notes: '',
-};
+import {
+  Interaction,
+  Opportunity,
+  stages,
+  temperatures,
+  origins,
+  labelOf,
+  fresh,
+} from './crm-model';
 
 export function CrmPage() {
   const { has } = useAuth();
