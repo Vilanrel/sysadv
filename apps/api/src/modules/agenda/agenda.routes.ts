@@ -8,42 +8,9 @@ import {
 import { safeOperationError } from '../operations/operation-errors.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
-import { validateCalendarEvent, validateCalendarRange } from './agenda-policy.js';
+import { validateCalendarEvent } from './agenda-policy.js';
+import { checkLinks, fail, selectedRange } from './agenda.service.js';
 
-function fail(reply: any, error: unknown) {
-  if (error instanceof Error && error.message === 'CALENDAR_BUSY')
-    return reply.code(503).send({ error: 'CALENDAR_BUSY' });
-  const result = safeOperationError(error);
-  return reply.code(result.status).send({ error: result.error });
-}
-async function checkLinks(
-  organizationId: string,
-  input: { processId?: string | null; responsibleId?: string | null },
-) {
-  if (
-    input.processId &&
-    !(await prisma.legalProcess.findFirst({
-      where: { id: input.processId, organizationId, deletedAt: null },
-    }))
-  )
-    throw new Error('INVALID_PROCESS');
-  if (
-    input.responsibleId &&
-    !(await prisma.user.findFirst({
-      where: { id: input.responsibleId, organizationId, status: 'ACTIVE' },
-    }))
-  )
-    throw new Error('INVALID_RESPONSIBLE');
-}
-function selectedRange(query: any) {
-  const today = new Date();
-  const from =
-    query?.from ?? new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)).toISOString();
-  const to =
-    query?.to ??
-    new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1) - 1).toISOString();
-  return validateCalendarRange(from, to);
-}
 export async function agendaRoutes(app: FastifyInstance) {
   app.get(
     '/agenda',
