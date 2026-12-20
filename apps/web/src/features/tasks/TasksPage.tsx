@@ -9,46 +9,8 @@ import {
   usePeopleOptions,
   useProcessOptions,
 } from '../../app/hooks';
+import { Status, Priority, Checklist, Task, STATUS, PRIORITY, blank } from './tasks-model';
 
-type Status = 'TODO' | 'IN_PROGRESS' | 'REVIEW' | 'DONE' | 'CANCELLED';
-type Priority = 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
-type Checklist = { id: string; title: string; completed: boolean; required: boolean };
-type Task = {
-  id: string;
-  title: string;
-  description?: string | null;
-  status: Status;
-  priority: Priority;
-  dueAt?: string | null;
-  assignedToId?: string | null;
-  assignedTo?: { id: string; name: string } | null;
-  process?: { id: string; npu: string } | null;
-  processId?: string | null;
-  personId?: string | null;
-  checklist: Checklist[];
-};
-const STATUS: Record<Status, string> = {
-  TODO: 'A fazer',
-  IN_PROGRESS: 'Em andamento',
-  REVIEW: 'Em revisão',
-  DONE: 'Concluída',
-  CANCELLED: 'Cancelada',
-};
-const PRIORITY: Record<Priority, string> = {
-  LOW: 'Baixa',
-  NORMAL: 'Normal',
-  HIGH: 'Alta',
-  URGENT: 'Urgente',
-};
-const blank = {
-  title: '',
-  description: '',
-  priority: 'NORMAL' as Priority,
-  dueAt: '',
-  assignedToId: '',
-  processId: '',
-  personId: '',
-};
 export function TasksPage() {
   const { has, user } = useAuth();
   const [params, setParams] = useSearchParams();
