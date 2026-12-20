@@ -3,80 +3,20 @@ import { useFeedback } from '../../components/feedback';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../auth/api';
 import { useAuth } from '../auth/AuthProvider';
+import {
+  Mode,
+  Kind,
+  Item,
+  EventForm,
+  today,
+  toDateInput,
+  asLocalInput,
+  startOfDay,
+  bounds,
+  newForm,
+  types,
+} from './agenda-model';
 
-type Mode = 'day' | 'week' | 'month';
-type Kind = 'EVENT' | 'TASK' | 'HOLIDAY' | 'DEADLINE';
-type Item = {
-  id: string;
-  kind: Kind;
-  at: string;
-  title?: string;
-  name?: string;
-  type?: string;
-  startsAt?: string;
-  endsAt?: string | null;
-  location?: string | null;
-  meetingUrl?: string | null;
-  notes?: string | null;
-  process?: { id: string; npu: string } | null;
-  responsible?: { id: string; name: string } | null;
-  assignedTo?: { id: string; name: string } | null;
-  active?: boolean;
-};
-type EventForm = {
-  title: string;
-  type: string;
-  startsAt: string;
-  endsAt: string;
-  responsibleId: string;
-  processId: string;
-  location: string;
-  meetingUrl: string;
-  notes: string;
-};
-const today = new Date();
-const toDateInput = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const asLocalInput = (iso: string | null | undefined) =>
-  iso
-    ? `${new Date(iso).getFullYear()}-${String(new Date(iso).getMonth() + 1).padStart(2, '0')}-${String(new Date(iso).getDate()).padStart(2, '0')}T${String(new Date(iso).getHours()).padStart(2, '0')}:${String(new Date(iso).getMinutes()).padStart(2, '0')}`
-    : '';
-const startOfDay = (day: string) => new Date(`${day}T00:00:00`);
-function bounds(day: string, mode: Mode) {
-  const start = startOfDay(day);
-  const end = new Date(start);
-  if (mode === 'month') {
-    start.setDate(1);
-    end.setMonth(start.getMonth() + 1, 0);
-  }
-  if (mode === 'week') {
-    const weekday = (start.getDay() + 6) % 7;
-    start.setDate(start.getDate() - weekday);
-    end.setTime(start.getTime());
-    end.setDate(end.getDate() + 6);
-  }
-  end.setHours(23, 59, 59, 999);
-  return { start, end };
-}
-const newForm = (date: string): EventForm => ({
-  title: '',
-  type: 'HEARING',
-  startsAt: `${date}T09:00`,
-  endsAt: '',
-  responsibleId: '',
-  processId: '',
-  location: '',
-  meetingUrl: '',
-  notes: '',
-});
-const types: Record<string, string> = {
-  HEARING: 'Audiência',
-  MEETING: 'Compromisso',
-  DEADLINE: 'Prazo',
-  OTHER: 'Outro',
-  TASK: 'Tarefa',
-  HOLIDAY: 'Feriado',
-};
 export function AgendaPage() {
   const fb = useFeedback();
   const { has } = useAuth();
