@@ -1,7 +1,6 @@
 import { todayInZone } from './office-math.js';
 import { Prisma } from '@prisma/client';
 import type { FastifyInstance } from 'fastify';
-import { z } from 'zod';
 import { prisma } from '../../db/prisma.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
@@ -10,76 +9,22 @@ import {
   briefOffice,
   canReceivePayment,
   dateOnly,
-  dayString,
-  financialState,
-  nullableId,
   notes,
   officeError,
   pagination,
-  positiveCents,
   title,
   validated,
 } from './office-policy.js';
 import { checkOfficeReferences } from './office-references.js';
+import {
+  auditFields,
+  createSchema,
+  patchSchema,
+  paymentSchema,
+  present,
+  relations,
+} from './finance.service.js';
 
-const createSchema = z
-  .object({
-    kind: z.enum(['RECEIVABLE', 'PAYABLE']),
-    title,
-    category: z.string().trim().min(2).max(100).default('Geral'),
-    amountCents: positiveCents,
-    dueOn: dayString,
-    issuedOn: dayString.optional(),
-    personId: nullableId,
-    processId: nullableId,
-    intakeId: nullableId,
-    agreementId: nullableId,
-    notes,
-  })
-  .strict();
-const patchSchema = createSchema
-  .omit({ kind: true })
-  .partial()
-  .extend({
-    cancel: z.boolean().optional(),
-    cancellationReason: z.string().trim().min(6).max(400).optional(),
-  })
-  .strict();
-const paymentSchema = z
-  .object({
-    amountCents: positiveCents,
-    paidOn: dayString,
-    method: z.string().trim().max(60).optional(),
-    reference: z.string().trim().max(120).optional(),
-    notes,
-  })
-  .strict();
-const relations = {
-  person: { select: { id: true, name: true } },
-  process: { select: { id: true, npu: true } },
-  agreement: { select: { id: true, code: true, title: true } },
-};
-const auditFields = [
-  'kind',
-  'title',
-  'category',
-  'amountCents',
-  'paidCents',
-  'dueOn',
-  'issuedOn',
-  'personId',
-  'processId',
-  'agreementId',
-  'intakeId',
-  'cancelledAt',
-];
-function present(row: any) {
-  return {
-    ...row,
-    state: financialState(row.amountCents, row.paidCents, row.cancelledAt),
-    remainingCents: Math.max(0, row.amountCents - row.paidCents),
-  };
-}
 export async function financeRoutes(app: FastifyInstance) {
   app.get(
     '/finance/entries',
