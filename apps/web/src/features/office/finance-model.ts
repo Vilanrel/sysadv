@@ -1,4 +1,4 @@
-import { today } from './office-shared';
+import { today } from './OfficeShared';
 
 /** Tipos e constantes da tela financeira, extraídos do componente (R3). */
 
