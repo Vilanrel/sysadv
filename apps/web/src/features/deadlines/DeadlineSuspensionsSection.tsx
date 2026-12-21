@@ -178,7 +178,7 @@ export function DeadlineSuspensionsSection({
                   {item.active ? 'Ativa' : 'Revogada'}
                 </span>
               </div>
-              {item.active && has('calendar.manage') && (
+              {item.active && canManage && (
                 <button
                   className="ghost"
                   type="button"
