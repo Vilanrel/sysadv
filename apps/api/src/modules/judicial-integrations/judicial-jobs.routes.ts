@@ -1,10 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
+import { cnjNpuDigits } from '@sysadv/contracts';
 import { prisma } from '../../db/prisma.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import { audit } from '../audit/audit.service.js';
 import { publicJob } from './jobs.js';
+import { JudicialPolicyError, requireReadyConnection } from './policy.js';
 import { sendError } from './judicial.service.js';
 
 /** Rotas de jobs, quarentena, triagem e publicações, separadas das rotas judiciais (R2). */
