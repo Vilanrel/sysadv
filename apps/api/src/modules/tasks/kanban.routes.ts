@@ -2,7 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import { prisma } from '../../db/prisma.js';
 import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
-import { ensureDefaultBoard, respondError, taskAudit } from './tasks.service.js';
+import { TASK_STATUSES } from './task-policy.js';
+import { ensureDefaultBoard, respondError, taskAudit, taskIncludes } from './tasks.service.js';
 
 /** Rotas do quadro Kanban, separadas das rotas de tarefas (R2). */
 
