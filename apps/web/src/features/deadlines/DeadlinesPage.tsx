@@ -25,6 +25,7 @@ import {
   errorText,
   encodeBody,
 } from './deadlines-model';
+import { deadlinePreviewSchema } from '@sysadv/contracts';
 
 export function DeadlinesPage() {
   const fb = useFeedback();
@@ -186,7 +187,7 @@ export function DeadlinesPage() {
     e.preventDefault();
     void perform(async () => {
       const out = await jsonRequest('/deadlines/preview', 'POST', payload());
-      setPreview(out.preview);
+      setPreview(deadlinePreviewSchema.parse(out.preview));
     }, 'Prévia gerada. Confira todos os avisos antes de salvar.');
   };
   const store = () =>
