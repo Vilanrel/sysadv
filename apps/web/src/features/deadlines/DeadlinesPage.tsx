@@ -31,6 +31,7 @@ import { DeadlineCoverageSection } from './DeadlineCoverageSection';
 import { DeadlineSuspensionsSection } from './DeadlineSuspensionsSection';
 import { DeadlineHolidaysSection } from './DeadlineHolidaysSection';
 import { DeadlineRulesSection } from './DeadlineRulesSection';
+import { DeadlineCasesSection } from './DeadlineCasesSection';
 
 export function DeadlinesPage() {
   const fb = useFeedback();
@@ -653,89 +654,20 @@ export function DeadlinesPage() {
         </div>
       )}
       {tab === 'cases' && (
-        <section className="panel">
-          <div className="panel-head">
-            <div>
-              <h2>Prazos cadastrados</h2>
-              <p>
-                Após uma alteração de calendário, confira a cobertura, recalcule e solicite nova
-                aprovação.
-              </p>
-              <label>
-                Fila de prazos
-                <select value={caseStatus} onChange={(e) => setCaseStatus(e.target.value)}>
-                  <option value="">Todos os prazos</option>
-                  <option value="NEEDS_REVIEW">Impactados pelo calendário</option>
-                  <option value="PENDING_REVIEW">Aguardando revisão</option>
-                </select>
-              </label>
-            </div>
-            <button className="ghost" onClick={() => void reload()}>
-              Atualizar
-            </button>
-          </div>
-          {!cases.length ? (
-            <p className="muted">Nenhum prazo nesta fila.</p>
-          ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Regra / Processo</th>
-                    <th scope="col">Fatal</th>
-                    <th scope="col">Interno</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Ações</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {cases.map((item) => (
-                    <tr key={item.id}>
-                      <td>
-                        <strong>{item.ruleCode}</strong>
-                        <br />
-                        {item.process ? (
-                          <Link to={`/processes/${item.process.id}`}>{item.process.npu}</Link>
-                        ) : (
-                          <small>Sem processo</small>
-                        )}
-                      </td>
-                      <td>{display(item.legalDueOn)}</td>
-                      <td>{display(item.internalDueOn)}</td>
-                      <td>
-                        <span className={`deadline-status deadline-${item.status.toLowerCase()}`}>
-                          {labels[item.status] ?? item.status}
-                        </span>
-                      </td>
-                      <td className="actions">
-                        {['NEEDS_REVIEW', 'PENDING_REVIEW'].includes(item.status) &&
-                          has('calendar.write') && (
-                            <button
-                              className="ghost"
-                              disabled={busy}
-                              onClick={() => recalculate(item)}
-                            >
-                              Recalcular
-                            </button>
-                          )}
-                        {item.status === 'PENDING_REVIEW' && has('calendar.manage') && (
-                          <button className="ghost" disabled={busy} onClick={() => approve(item)}>
-                            Revisar
-                          </button>
-                        )}
-                        {item.status !== 'CANCELLED' && has('calendar.manage') && (
-                          <button className="ghost" disabled={busy} onClick={() => cancel(item)}>
-                            Cancelar
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
+        <DeadlineCasesSection
+          cases={cases}
+          caseStatus={caseStatus}
+          onCaseStatusChange={setCaseStatus}
+          labels={labels}
+          display={display}
+          canWrite={has('calendar.write')}
+          canManage={has('calendar.manage')}
+          busy={busy}
+          onReload={() => void reload()}
+          onRecalculate={recalculate}
+          onApprove={(item) => void approve(item)}
+          onCancel={(item) => void cancel(item)}
+        />
       )}
       {tab === 'rules' && (
         <>
