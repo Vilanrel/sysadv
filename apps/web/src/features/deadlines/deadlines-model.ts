@@ -1,3 +1,4 @@
+import type { DeadlinePreview } from '@sysadv/contracts';
 import { apiFetch } from '../auth/api';
 
 /** Tipos e helpers da tela de prazos, extraídos do componente (R3). */
