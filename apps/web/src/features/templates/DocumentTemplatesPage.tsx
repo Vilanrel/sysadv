@@ -17,6 +17,7 @@ import {
   readError,
   saveBlob,
 } from './templates-model';
+import { TemplatesLibrarySection } from './TemplatesLibrarySection';
 
 export function DocumentTemplatesPage() {
   const fb = useFeedback();
@@ -359,37 +360,13 @@ export function DocumentTemplatesPage() {
         </div>
       )}
       <div className="templates-layout">
-        <aside className="panel templates-list">
-          <div className="panel-head">
-            <h2>Biblioteca</h2>
-            <span className="template-count">{filtered.length}</span>
-          </div>
-          <input
-            aria-label="Pesquisar modelos"
-            placeholder="Buscar nome ou categoria"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <div className="template-list-items">
-            {filtered.length === 0 ? (
-              <p className="muted">Nenhum modelo cadastrado.</p>
-            ) : (
-              filtered.map((item) => (
-                <button
-                  key={item.id}
-                  className={`template-list-item ${form.id === item.id ? 'active' : ''}`}
-                  onClick={() => void openTemplate(item.id)}
-                >
-                  <span className="template-category">{item.category}</span>
-                  <strong>{item.name}</strong>
-                  <small>
-                    Versao {item.version} • {new Date(item.updatedAt).toLocaleDateString('pt-BR')}
-                  </small>
-                </button>
-              ))
-            )}
-          </div>
-        </aside>
+        <TemplatesLibrarySection
+          filtered={filtered}
+          query={query}
+          onQueryChange={setQuery}
+          selectedId={form.id}
+          onOpen={(id) => void openTemplate(id)}
+        />
         <div className="templates-main">
           <section className="panel template-editor">
             <div className="panel-head">
