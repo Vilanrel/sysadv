@@ -9,11 +9,11 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
-    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query": "^5.108.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-hook-form": "^7.93.0",
-    "react-router-dom": "^7.18.7",
+    "react-router-dom": "^7.18.8",
     "zod": "^3.24.4",
     "@sysadv/contracts": "*"
   },
@@ -28,6 +28,6 @@
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.1.4",
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.1"
   }
 }
