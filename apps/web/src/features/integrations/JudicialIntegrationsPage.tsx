@@ -15,6 +15,7 @@ import { JudicialCatalogSection } from './JudicialCatalogSection';
 import { JudicialResearchSection } from './JudicialResearchSection';
 import { JudicialTriageSection } from './JudicialTriageSection';
 import { JudicialDjenSection } from './JudicialDjenSection';
+import { JudicialConnectionsSection } from './JudicialConnectionsSection';
 
 export function JudicialIntegrationsPage() {
   const { has } = useAuth();
@@ -226,189 +227,25 @@ export function JudicialIntegrationsPage() {
         </article>
       </div>
       <JudicialCatalogSection sources={sources} />
-      <section className="panel">
-        <h2>Conexões por escritório</h2>
-        {has('source.manage') && (
-          <form className="judicial-toolbar" onSubmit={createConnection}>
-            <label>
-              Fonte
-              <select
-                value={create.sourceCode}
-                onChange={(e) => setCreate({ ...create, sourceCode: e.target.value })}
-              >
-                {sources.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Finalidade
-              <input
-                required
-                minLength={8}
-                value={create.purpose}
-                onChange={(e) => setCreate({ ...create, purpose: e.target.value })}
-              />
-            </label>
-            <label>
-              Ambiente
-              <select
-                value={create.environment}
-                onChange={(e) => setCreate({ ...create, environment: e.target.value })}
-              >
-                <option value="PRODUCTION">Produção</option>
-                <option value="HOMOLOGATION">Homologação</option>
-              </select>
-            </label>
-            <label>
-              Tribunal (opcional)
-              <input
-                value={create.tribunal}
-                onChange={(e) => setCreate({ ...create, tribunal: e.target.value.toUpperCase() })}
-              />
-            </label>
-            <button className="primary">Criar conexão pendente</button>
-          </form>
-        )}
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Fonte</th>
-                <th scope="col">Finalidade</th>
-                <th scope="col">Ambiente</th>
-                <th scope="col">Situação</th>
-                <th scope="col">Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {!connections.length ? (
-                <tr>
-                  <td colSpan={5} className="empty">
-                    Nenhuma conexão cadastrada.
-                  </td>
-                </tr>
-              ) : (
-                connections.map((c) => (
-                  <tr key={c.id}>
-                    <td>
-                      {c.sourceCode}
-                      <small className="judicial-subline">{c.tribunal}</small>
-                    </td>
-                    <td>{c.purpose}</td>
-                    <td>{c.environment}</td>
-                    <td>
-                      <span className={`status-pill ${c.status === 'READY' ? 'ok' : 'warn'}`}>
-                        {c.status}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="row-actions">
-                        {has('source.manage') && c.status !== 'READY' && (
-                          <button
-                            className="ghost"
-                            onClick={() => {
-                              setApproving(c.id);
-                              setApproval({
-                                ...approval,
-                                configText: JSON.stringify(c.config || defaultConfig, null, 2),
-                                termsAccepted: false,
-                              });
-                            }}
-                          >
-                            Revisar liberação
-                          </button>
-                        )}
-                        {has('source.manage') && c.status === 'READY' && (
-                          <button
-                            className="ghost"
-                            onClick={() =>
-                              void execute(
-                                () =>
-                                  apiData(`/integracoes/conexoes/${c.id}/bloquear`, {
-                                    method: 'POST',
-                                  }),
-                                'Conexão bloqueada.',
-                              )
-                            }
-                          >
-                            Bloquear
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        {approving && (
-          <form className="judicial-approval" onSubmit={activate}>
-            <h3>Registro de aprovação interna</h3>
-            <p>
-              Informe a referência da autorização, base legal e SHA-256 do contrato conferido. Esse
-              registro não substitui credenciamento no órgão.
-            </p>
-            <div className="judicial-toolbar">
-              <label>
-                Referência de autorização
-                <input
-                  required
-                  minLength={8}
-                  value={approval.authorizationReference}
-                  onChange={(e) =>
-                    setApproval({ ...approval, authorizationReference: e.target.value })
-                  }
-                />
-              </label>
-              <label>
-                Base legal / finalidade
-                <input
-                  required
-                  minLength={8}
-                  value={approval.legalBasis}
-                  onChange={(e) => setApproval({ ...approval, legalBasis: e.target.value })}
-                />
-              </label>
-              <label>
-                SHA-256 do contrato
-                <input
-                  required
-                  pattern="[a-fA-F0-9]{64}"
-                  value={approval.contractHash}
-                  onChange={(e) => setApproval({ ...approval, contractHash: e.target.value })}
-                />
-              </label>
-            </div>
-            <label>
-              Mapeamento verificado (JSON)
-              <textarea
-                rows={8}
-                value={approval.configText}
-                onChange={(e) => setApproval({ ...approval, configText: e.target.value })}
-              />
-            </label>
-            <label className="judicial-check">
-              <input
-                type="checkbox"
-                required
-                checked={approval.termsAccepted}
-                onChange={(e) => setApproval({ ...approval, termsAccepted: e.target.checked })}
-              />{' '}
-              Confirmo análise dos termos, autorização e credenciamento aplicáveis.
-            </label>
-            <div className="row-actions">
-              <button className="primary">Registrar análise e habilitar</button>
-              <button type="button" className="ghost" onClick={() => setApproving(null)}>
-                Cancelar
-              </button>
-            </div>
-          </form>
-        )}
-      </section>
+      <JudicialConnectionsSection
+        sources={sources}
+        connections={connections}
+        canManage={has('source.manage')}
+        create={create}
+        setCreate={setCreate}
+        approving={approving}
+        setApproving={setApproving}
+        approval={approval}
+        setApproval={setApproval}
+        onCreateConnection={createConnection}
+        onActivate={activate}
+        onBlock={(c) =>
+          void execute(
+            () => apiData(`/integracoes/conexoes/${c.id}/bloquear`, { method: 'POST' }),
+            'Conexão bloqueada.',
+          )
+        }
+      />
       <JudicialDjenSection
         ready={ready}
         sync={sync}
