@@ -29,11 +29,13 @@ import {
   previewSchema,
 } from './deadlines.service.js';
 import { deadlineCalendarRoutes } from './deadlines-calendar.routes.js';
+import { deadlineSuspensionsRoutes } from './deadlines-suspensions.routes.js';
 import { deadlineRulesRoutes } from './deadlines-rules.routes.js';
 
 export async function deadlineRoutes(app: FastifyInstance) {
   await deadlineRulesRoutes(app);
   await deadlineCalendarRoutes(app);
+  await deadlineSuspensionsRoutes(app);
   // Consultation only: a publication is NOT an intimation, acknowledgement, or a validated deadline trigger.
   // Dates are source metadata to support human review; this endpoint never creates or approves deadlines.
   app.get(
