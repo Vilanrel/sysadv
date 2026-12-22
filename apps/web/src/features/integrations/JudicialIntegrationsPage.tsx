@@ -11,6 +11,7 @@ import {
   currentDay,
   apiData,
 } from './judicial-model';
+import { JudicialCatalogSection } from './JudicialCatalogSection';
 
 export function JudicialIntegrationsPage() {
   const { has } = useAuth();
@@ -221,33 +222,7 @@ export function JudicialIntegrationsPage() {
           <small>Outbox; sem ciência oficial</small>
         </article>
       </div>
-      <section className="panel">
-        <h2>Catálogo de fontes oficiais</h2>
-        <p className="muted">
-          Catálogo documental da versão 1.0. Fontes condicionadas não executam atos processuais.
-        </p>
-        <div className="source-cards">
-          {sources.map((s) => (
-            <article className="source-card" key={s.code}>
-              <div className="source-card-head">
-                <div>
-                  <strong>{s.name}</strong>
-                  <small>
-                    {s.code} · {s.capability}
-                  </small>
-                </div>
-                <span className={`status-pill ${s.operationalAdapter ? 'warn' : ''}`}>
-                  {s.operationalAdapter ? 'Adapter disponível' : 'Credenciamento pendente'}
-                </span>
-              </div>
-              <p>{s.legalNote}</p>
-              <a href={s.documentation} target="_blank" rel="noreferrer">
-                Referência oficial
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+      <JudicialCatalogSection sources={sources} />
       <section className="panel">
         <h2>Conexões por escritório</h2>
         {has('source.manage') && (
