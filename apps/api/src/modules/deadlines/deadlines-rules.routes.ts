@@ -5,7 +5,7 @@ import { authenticate } from '../../security/authenticate.js';
 import { requirePermission } from '../../security/authorize.js';
 import { validated } from '../office/office-policy.js';
 import { DEFAULT_DEADLINE_RULES } from './deadline-presets.js';
-import { apiError, audit, ruleCode } from './deadlines.service.js';
+import { apiError, audit, fromRecord, ruleCode } from './deadlines.service.js';
 
 /** Rotas de regras de prazos, separadas do módulo principal (R2). */
 
