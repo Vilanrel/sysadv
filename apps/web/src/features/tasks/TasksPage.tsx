@@ -10,6 +10,7 @@ import {
   useProcessOptions,
 } from '../../app/hooks';
 import { Status, Priority, Checklist, Task, STATUS, PRIORITY, blank } from './tasks-model';
+import { TasksCreateSection } from './TasksCreateSection';
 
 export function TasksPage() {
   const { has, user } = useAuth();
@@ -197,101 +198,17 @@ export function TasksPage() {
         </span>
       </div>
       {newOpen && (
-        <section className="panel">
-          <div className="panel-head">
-            <h2>Cadastrar tarefa</h2>
-            <button className="ghost" onClick={() => setNewOpen(false)}>
-              Fechar
-            </button>
-          </div>
-          <form className="entity-form" onSubmit={(e) => void create(e)}>
-            <label className="span-full">
-              Título *
-              <input
-                required
-                minLength={2}
-                value={draft.title}
-                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-              />
-            </label>
-            <label>
-              Prioridade
-              <select
-                value={draft.priority}
-                onChange={(e) => setDraft({ ...draft, priority: e.target.value as Priority })}
-              >
-                {Object.entries(PRIORITY).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Prazo previsto
-              <input
-                type="datetime-local"
-                value={draft.dueAt}
-                onChange={(e) => setDraft({ ...draft, dueAt: e.target.value })}
-              />
-            </label>
-            <label>
-              Responsável
-              <select
-                value={draft.assignedToId}
-                onChange={(e) => setDraft({ ...draft, assignedToId: e.target.value })}
-              >
-                <option value="">Não atribuído</option>
-                {users.map((u) => (
-                  <option key={u.id} value={u.id}>
-                    {u.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Processo
-              <select
-                value={draft.processId}
-                onChange={(e) => setDraft({ ...draft, processId: e.target.value })}
-              >
-                <option value="">Sem vínculo</option>
-                {processes.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.npu}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {has('person.read') && (
-              <label>
-                Pessoa
-                <select
-                  value={draft.personId}
-                  onChange={(e) => setDraft({ ...draft, personId: e.target.value })}
-                >
-                  <option value="">Sem vínculo</option>
-                  {people.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            <label className="span-full">
-              Descrição
-              <textarea
-                rows={3}
-                value={draft.description}
-                onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-              />
-            </label>
-            <button type="submit" className="primary" disabled={busy === 'create'}>
-              Salvar tarefa
-            </button>
-          </form>
-        </section>
+        <TasksCreateSection
+          draft={draft}
+          setDraft={setDraft}
+          users={users}
+          processes={processes}
+          people={people}
+          canReadPeople={has('person.read')}
+          busy={busy}
+          onClose={() => setNewOpen(false)}
+          onCreate={(e) => void create(e)}
+        />
       )}
       <section className="panel">
         <div className="entity-filters">
