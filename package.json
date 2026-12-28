@@ -20,7 +20,7 @@
     "db:bootstrap": "node scripts/db/bootstrap-fresh.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "concurrently": "^9.1.2",
     "prisma": "^6.8.2",
     "tsx": "^4.23.16",

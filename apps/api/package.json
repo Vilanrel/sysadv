@@ -9,7 +9,7 @@
     "worker:judicial": "node dist/workers/judicial-worker.js"
   },
   "dependencies": {
-    "@fastify/cookie": "^11.0.2",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.1",
     "@fastify/jwt": "^9.1.0",
